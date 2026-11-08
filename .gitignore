@@ -1,0 +1,74 @@
+# Credentials and local environment files
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+*.key
+*.pem
+*.p12
+*.pfx
+*.credentials
+credentials/
+secrets/
+
+# Local Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local databases and memory stores
+*.sqlite
+*.sqlite3
+*.db
+knowledge/
+
+# Backups and historical snapshots
+backups/
+**/*-before-*.py
+**/*.bak
+**/*.backup
+
+# Model weights and generated model artifacts
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.model
+
+# Conversation history and generated runtime data
+conversations/
+conversation_history/
+chat_history/
+transcripts/
+logs/
+evals/results/
+*.jsonl
+*.log
+
+# Build and distribution artifacts
+build/
+dist/
+*.whl
+*.tar.gz
+
+# Historical local model configurations
+configs/ollama/Pmonio-v*.Modelfile
+
+# One-time local installation helpers
+agents/install_*.py
+
+# Operating-system files
+.DS_Store
+Thumbs.db
