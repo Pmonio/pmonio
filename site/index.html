@@ -531,7 +531,9 @@ $("shelves").innerHTML = shelf("Content", "watch · read", CV.links.content) + s
 $("pinned").innerHTML = CV.now.map(([h,t])=>`<div class="sticky"><b>${esc(h)}</b>${esc(t)}</div>`).join("");
 $("xLink").innerHTML = (CV.email ? `<a class="bigx sk" data-sk="under" href="mailto:${esc(CV.email)}">${esc(CV.email)}</a><p style="margin:6px 0 26px;font-size:16px;color:var(--lead)">email me, I read everything</p>` : "")
   + `<a class="bigx sk" data-sk="under" href="${esc(CV.x)}" target="_blank" rel="noopener">DM me on X ↗</a><p style="margin-top:6px;font-size:16px;color:var(--lead)">@${esc(CV.x.split("/").pop())}</p>`;
-if(!CV.formEndpoint){ $("formWrap").remove(); $("xLead").textContent = "Two ways to reach me:"; document.querySelector(".contact-grid").style.gridTemplateColumns = "1fr"; }
+$("xLead").textContent = "Or reach me directly:";
+// no form service yet: the note is handed to the visitor's email app, addressed to CV.email
+if(!CV.formEndpoint && !CV.email){ $("formWrap").remove(); document.querySelector(".contact-grid").style.gridTemplateColumns = "1fr"; }
 
 /* ---------- tiny hand-drawn line engine (no libraries) ---------- */
 let seed = 1;
@@ -866,11 +868,17 @@ $("eraseBtn").onclick = () => { strokes[cur] = []; redrawDoodles(); };
 $("printBtn").onclick = () => { pages.forEach(p=>prepare(p)); print(); };
 sizeDoodle();
 
-/* ---------- contact form (only shown when an endpoint is set) ---------- */
+/* ---------- contact form: posts to CV.formEndpoint, or opens an email to CV.email ---------- */
 $("form")?.addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, note = $("formnote");
   if(!f.name.value.trim() || !/\S+@\S+\.\S+/.test(f.email.value) || !f.message.value.trim()){ note.textContent = "Fill in all three lines first ✎"; return; }
+  const fly = () => { const p = $("plane"); p.classList.remove("go"); void p.offsetWidth; p.classList.add("go"); };
+  if(!CV.formEndpoint){
+    const body = `${f.message.value.trim()}\n\n— ${f.name.value.trim()} (${f.email.value.trim()})`;
+    location.href = `mailto:${CV.email}?subject=${encodeURIComponent("A note from " + f.name.value.trim())}&body=${encodeURIComponent(body)}`;
+    fly(); note.textContent = "Your email app should open with the note ready. Just press send ✈"; return;
+  }
   note.textContent = "folding…";
   try{
     const r = await fetch(CV.formEndpoint, {method:"POST", headers:{Accept:"application/json"}, body:new FormData(f)});
