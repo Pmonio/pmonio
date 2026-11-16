@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The House Edge · three brand directions</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#F3F2EE;--ink:#121212;--ink2:#5d5d58;--rule:#D9D7CF}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 24px}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.03em;line-height:1}
+.lede{color:var(--ink2);margin:14px 0 36px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--rule);border-radius:18px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08);outline:none}
+.sw{height:150px;display:flex;align-items:flex-end;padding:18px;gap:8px}
+.sw i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.k{font:600 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+h2{font-size:26px;letter-spacing:-.02em}
+p{color:var(--ink2);font-size:15.5px}
+.go{margin-top:auto;font-weight:600;padding-top:10px}
+.rec{display:inline-block;background:#121212;color:#fff;font:600 11px ui-monospace,monospace;padding:4px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>The House Edge: three brand directions</h1>
+ <p class="lede">Each is a single sample home page with its own logo, palette, type, hero and motion idea, plus a brand sheet at the bottom. Same real fixtures in all three, so you compare the look, not the content. Figures marked † are samples. Nothing here touches the live site.</p>
+ <div class="grid">
+  <a class="card" href="ledger/">
+   <div class="sw" style="background:#F4F0E6"><i style="background:#17150F"></i><i style="background:#C8372D"></i><i style="background:#2E6B4A"></i></div>
+   <div class="body"><span class="k">A · The Ledger</span><h2>Research journal <span class="rec">Recommended</span></h2>
+   <p>Paper, ink and one red. Serif headlines, mono numbers, a calibration chart as the hero, cards that flip to show the maths. Reads like a published study; the most credible and the least "betting".</p><span class="go">Open direction A →</span></div>
+  </a>
+  <a class="card" href="touchline/">
+   <div class="sw" style="background:#0F1714"><i style="background:#ECEFE4"></i><i style="background:#F2B23A"></i><i style="background:#3CC4B0"></i></div>
+   <div class="body"><span class="k">B · Touchline</span><h2>Tactics board</h2>
+   <p>Dark chalkboard with glowing probability zones on a live pitch, a needle edge meter and condensed sports type. The most football and the most dramatic.</p><span class="go">Open direction B →</span></div>
+  </a>
+  <a class="card" href="montecarlo/">
+   <div class="sw" style="background:#F6F6F2"><i style="background:#0B0C10"></i><i style="background:#2B44FF"></i><i style="background:#C6F24E"></i></div>
+   <div class="body"><span class="k">C · Monte Carlo</span><h2>Simulation lab</h2>
+   <p>Bright Swiss grid, signal blue and lime. The hero runs 10,000 simulated matches live and builds the scoreline heatmap. The most modern and the most "show, don't tell".</p><span class="go">Open direction C →</span></div>
+  </a>
+ </div>
+</div>
+</body>
+</html>
