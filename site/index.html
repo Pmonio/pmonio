@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PMONIO — field notebook</title>
-<meta name="description" content="PMONIO: builder and independent researcher. Where biology meets data, mathematical equations meet sport, a phone becomes a game controller, and an abstract concept becomes creative design.">
+<meta name="description" content="PMONIO: builder and independent researcher. Current builds, experiments, study and content links, kept in a pencil notebook.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PMONIO — field notebook">
-<meta property="og:description" content="Where biology meets data, mathematical equations meet sport, a phone becomes a game controller, and an abstract concept becomes creative design.">
+<meta property="og:description" content="Curiosity is my compass. I research, build, and question everything.">
 <meta property="og:image" content="https://pmonio.com/og.png">
 <meta property="og:url" content="https://pmonio.com/">
 <link rel="canonical" id="canon" href="https://pmonio.com/">
@@ -120,10 +120,11 @@ svg text{font-family:var(--script);fill:var(--lead)}
 .writing .pencilfly{opacity:1;animation:fly 2s .2s steps(30) forwards,gone .4s 2.3s forwards}
 @keyframes fly{to{left:100%}} @keyframes gone{to{opacity:0;transform:translate(30px,-30px) rotate(20deg)}}
 .what{font-size:clamp(20px,2.4vw,24px);line-height:1.45;max-width:620px;font-weight:600}
-.meets-wrap{margin:8px 0 26px}
+.tagline{font-family:var(--script);font-size:clamp(26px,3vw,32px);line-height:1.2;margin:10px 0 26px;color:var(--lead)}
+.meets-wrap{margin:4px 0 18px}
 .meets-k{font-family:var(--script);font-size:28px;color:var(--lead);display:inline-block;transform:rotate(-3deg);margin-left:-4px}
 .meets{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px}
-.meets li{display:flex;align-items:center;gap:14px;font-family:var(--script);font-size:clamp(23px,2.7vw,30px);line-height:1.15;color:var(--graphite);opacity:0;transform:translateX(-8px);transition:opacity .45s,transform .45s}
+.meets li{display:flex;align-items:center;gap:14px;font-family:var(--script);font-size:clamp(21px,2.2vw,26px);line-height:1.15;color:var(--graphite);opacity:0;transform:translateX(-8px);transition:opacity .45s,transform .45s}
 .meets li.in{opacity:1;transform:none}
 .meets li b{font-weight:700;color:var(--ink)}
 .meets .mi{position:relative;flex:0 0 62px;height:38px}
@@ -300,7 +301,7 @@ form{display:grid;gap:16px}
         <svg class="pencilfly" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(40 32 32)"><rect x="27" y="4" width="10" height="40" fill="#f2b632" stroke="#2b2b2e" stroke-width="2"/><rect x="27" y="0" width="10" height="6" fill="#e58a8a" stroke="#2b2b2e" stroke-width="2"/><path d="M27 44 L32 60 L37 44Z" fill="#f3d9a8" stroke="#2b2b2e" stroke-width="2"/><path d="M30.5 54 L32 60 L33.5 54Z" fill="#2b2b2e"/></g></svg>
       </div>
       <p class="what" id="what"></p>
-      <div class="meets-wrap"><span class="meets-k">where…</span><ul class="meets" id="meets"></ul></div>
+      <p class="tagline" id="tagline"></p>
       <div class="livebar" id="livebar"></div>
       <button class="turnhint" data-go="contents">turn the page for the contents →</button>
       <div class="pno">1</div>
@@ -434,8 +435,9 @@ form{display:grid;gap:16px}
    ===================================================================== */
 const CV = {
   name: "PMONIO",
-  what: "Builder & independent researcher. I make things at the edges between fields:",
-  // the "where…" lines on the first page. [doodle, words]; <b> marks the second half.
+  what: "Builder & independent researcher. I make products where health, data, sport, AI and games overlap.",
+  tagline: "Curiosity is my compass. I research, build, and <span class='circled sk' data-sk='circle'>question everything</span>.",
+  // the "where…" lines on the About page. [doodle, words]; <b> marks the second half.
   meets: [
     ["bio",   "biology meets <b>data</b>"],
     ["math",  "mathematical equations meet <b>sport</b>"],
@@ -444,7 +446,7 @@ const CV = {
   ],
   about: [
     "I am <span class='realname'>Heritage Ajiboye</span>. You probably know me as <span class='hl'>Patrimonio</span>, <span class='hl'>Pmonio</span> or <span class='hl'>Patrimonio.defi</span>. And yeah, you found me.",
-    "I hold a <span class='hl'>B.Sc. in Human Physiology</span>, with a <span class='hl'>Master of Public Health</span> in view. Then curiosity took over: markets, content, software, AI, gaming, and so on. I like problems that sit <span class='hl pink'>between fields</span>. Curiosity is my compass: I research, build, and <span class='circled sk' data-sk='circle'>question everything</span>.",
+    "I hold a <span class='hl'>B.Sc. in Human Physiology</span>, with a <span class='hl'>Master of Public Health</span> in view. Then curiosity took over: markets, content, software, AI, gaming, and so on. I like problems that sit <span class='hl pink'>between fields</span>:",
     "On here you can find my builds, my experiments, my random musings, some worthy study links and some more valuables."
   ],
   interests: ["human physiology", "healthcare", "artificial intelligence", "robotics", "financial systems", "sports analytics", "creative technology", "independent research"],
@@ -509,9 +511,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const host = u => u.replace(/^https?:\/\//,'').replace(/\/$/,'');
 $("name").innerHTML = esc(CV.name) + '<span class="dot">.</span>';
 $("what").textContent = CV.what;
-$("meets").innerHTML = CV.meets.map(([d,t],i)=>`<li><span class="mi sk" data-sk="doodle" data-d="m_${d}" aria-hidden="true"></span><span>${t}</span></li>`).join("");
+$("tagline").innerHTML = CV.tagline;
+const meetsHTML = `<div class="meets-wrap"><span class="meets-k">where…</span><ul class="meets">` + CV.meets.map(([d,t],i)=>`<li><span class="mi sk" data-sk="doodle" data-d="m_${d}" aria-hidden="true"></span><span>${t}</span></li>`).join("") + `</ul></div>`;
 $("livebar").innerHTML = `<span class="k">current builds</span>` + CV.live.map(b=>`<a class="chip sk" data-sk="box" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)} ↗</a>`).join("");
-$("aboutText").innerHTML = CV.about.map(p=>`<p>${p}</p>`).join("") + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
+$("aboutText").innerHTML = CV.about.map((p,i)=>`<p>${p}</p>` + (i===1 ? meetsHTML : "")).join("") + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
 $("builds").innerHTML = CV.live.map(b=>`<a class="card" href="${esc(b.url)}" target="_blank" rel="noopener">
   <div class="shot sk" data-sk="shot" data-art="${b.art}" data-host="${esc(host(b.url))}"></div>
   <div class="status"><i class="live">● live</i></div><h3>${esc(b.name)}</h3>${b.text?`<p>${esc(b.text)}</p>`:""}<span class="url">${esc(host(b.url))} ↗</span></a>`).join("");
@@ -784,8 +787,8 @@ function prepare(p){
 function settle(p, i){
   p.classList.add("seen");
   p.querySelectorAll(".sk:not(.mi)").forEach((s,k)=>setTimeout(()=>inkIn(s), 250 + k*90));
-  if(p.dataset.id==="hello"){ // write out the where… lines one by one, each with its doodle
-    const base = reduced ? 0 : p.classList.contains("written") ? 200 : 2500;
+  if(p.querySelector(".meets")){ // write out the where… lines one by one, each with its doodle
+    const base = reduced ? 0 : 500;
     p.querySelectorAll(".meets li").forEach((li,k)=>setTimeout(()=>{ li.classList.add("in"); inkIn(li.querySelector(".mi")); }, base + k*(reduced?0:600)));
   }
   if(p.dataset.id==="hello" && !p.classList.contains("written")){
