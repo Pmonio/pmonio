@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMONIO — notebook</title>
+<meta name="description" content="PMONIO: builder and independent researcher. Curiosity is my compass. I research, build, and question everything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&family=Special+Elite&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   PALETTE — change these to your approved PMONIO colours.
+   ===================================================================== */
+:root{
+  --desk:#cfc6ae;          /* the table behind the notebook */
+  --paper:#f6f1e3;         /* page colour */
+  --paper2:#efe8d4;        /* pages underneath */
+  --graphite:#2b2b2e;      /* main pencil */
+  --lead:#56565c;          /* softer pencil */
+  --faint:#9a968a;         /* lightest pencil */
+  --rule:#bfd0e0;          /* ruled lines */
+  --margin:#e08a84;        /* red margin line */
+  --accent:#c8442e;        /* red pencil: circles, dates */
+  --ink:#3550c4;           /* blue biro: margin notes */
+  --marker:#fff06b;        /* yellow highlighter */
+  --marker2:#ffb7cf;       /* pink highlighter */
+
+  --hand:'Kalam',cursive; --script:'Caveat',cursive; --type:'Special Elite',monospace; --marker-f:'Permanent Marker',cursive;
+  --pencil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(45 16 16)'%3E%3Crect x='13' y='2' width='6' height='20' fill='%23f2b632' stroke='%232b2b2e'/%3E%3Crect x='13' y='0' width='6' height='3' fill='%23e58a8a' stroke='%232b2b2e'/%3E%3Cpath d='M13 22 L16 30 L19 22Z' fill='%23f3d9a8' stroke='%232b2b2e'/%3E%3Cpath d='M15 28 L16 30 L17 28Z' fill='%232b2b2e'/%3E%3C/g%3E%3C/svg%3E") 4 28, auto;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--desk);color:var(--graphite);font-family:var(--hand);font-size:19px;line-height:1.55;overflow-x:hidden;cursor:var(--pencil)}
+a,button,input,textarea{cursor:var(--pencil)}
+button{font:inherit;color:inherit;background:none;border:0}
+a{color:inherit}
+
+/* desk + notebook */
+.desk{overflow-x:hidden;padding:40px 16px 120px;background:
+  radial-gradient(1200px 600px at 20% 0%,#ffffff2a,transparent),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--desk)}
+.book{position:relative;max-width:1000px;margin:0 auto;background-color:var(--paper);border-radius:4px 10px 10px 4px;
+  box-shadow:6px 8px 0 -2px var(--paper2),8px 10px 0 -2px #d9d0b8,12px 18px 40px #0003;
+  padding:60px 60px 80px 130px;
+  background-image:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+   linear-gradient(90deg,transparent 94px,var(--margin) 94px,var(--margin) 96px,transparent 96px),
+   repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px);
+  background-position:0 0,0 0,0 14px}
+.spiral{position:absolute;left:-14px;top:30px;bottom:30px;width:56px;
+  background:radial-gradient(circle at 40px 50%,var(--desk) 7px,#0000 8px) 0 0/56px 44px repeat-y}
+.spiral::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(170deg,#0000 38%,#77777a 40%,#d9d9dc 46%,#58585c 52%,#0000 54%) 0 6px/34px 44px repeat-y;left:12px;width:34px}
+
+/* guide pencil in the margin: it draws a line as you read */
+.guide{position:absolute;left:104px;top:0;width:14px;pointer-events:none;z-index:3}
+.guide .trail{position:absolute;left:6px;top:40px;width:2px;background:var(--lead);opacity:.55;border-radius:2px;
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 9px,#0007 9px 11px);mask:repeating-linear-gradient(180deg,#000 0 9px,#0007 9px 11px)}
+.guide svg{position:absolute;left:-12px;width:38px;height:38px;transition:transform .2s}
+
+section{position:relative;margin-bottom:96px}
+.label{font-family:var(--type);font-size:14px;letter-spacing:.12em;color:var(--lead);text-transform:uppercase;display:inline-flex;gap:10px;align-items:center}
+.label b{font-family:var(--marker-f);font-weight:400;font-size:13px;color:var(--paper);background:var(--graphite);padding:1px 8px;border-radius:3px 10px 3px 8px;transform:rotate(-3deg)}
+h2{font-family:var(--script);font-weight:700;font-size:clamp(46px,7vw,78px);line-height:1;margin:6px 0 22px;letter-spacing:-.01em}
+.mnote{position:absolute;left:-124px;width:84px;font-family:var(--script);font-size:20px;line-height:1.05;color:var(--ink);transform:rotate(-6deg);text-align:right}
+.lead{font-size:21px;max-width:640px;margin-bottom:26px}
+
+.sk{position:relative}
+.sk>svg.ink{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-family:var(--script);fill:var(--lead)}
+
+/* margin doodles */
+.doodle{position:absolute;right:-10px;top:-20px;width:190px;height:150px;opacity:.9;pointer-events:none;transform:rotate(var(--r,4deg))}
+.doodle .cap{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-family:var(--script);font-size:18px;color:var(--ink)}
+
+/* hero */
+.hero{min-height:440px;display:grid;grid-template-columns:1fr 240px;gap:30px;align-items:start;margin-bottom:120px}
+.hello{font-family:var(--script);font-size:32px;color:var(--lead);transform:rotate(-2deg);display:inline-block}
+.namewrap{position:relative;display:inline-block}
+.name{font-family:var(--marker-f);font-weight:400;font-size:clamp(70px,12.5vw,148px);line-height:.95;letter-spacing:-.01em;display:inline-block;margin:6px 0 10px;
+  color:var(--graphite);text-shadow:1px 1px 0 #0001,-1px 0 0 #0001;
+  clip-path:inset(-20% 100% -20% 0);animation:write 2.1s .4s steps(30) forwards}
+.name .dot{color:var(--accent)}
+@keyframes write{to{clip-path:inset(-20% -5% -20% 0)}}
+.pencilfly{position:absolute;width:70px;height:70px;top:20px;left:0;animation:fly 2.1s .4s steps(30) forwards,gone .4s 2.6s forwards;pointer-events:none}
+@keyframes fly{to{left:100%}} @keyframes gone{to{opacity:0;transform:translate(30px,-30px) rotate(20deg)}}
+.tagline{font-size:26px;max-width:600px;line-height:1.45}
+.sub{font-family:var(--type);font-size:15px;color:var(--lead);margin-top:14px;letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.chip{position:relative;padding:6px 16px;font-family:var(--script);font-size:24px;font-weight:700;text-decoration:none;display:inline-block}
+.chip:hover{transform:rotate(-2deg) scale(1.04)}
+.circled,.underlined{position:relative;display:inline-block;white-space:nowrap}
+.hl{background:linear-gradient(100deg,#0000 2%,var(--marker) 3%,var(--marker) 96%,#0000 98%) no-repeat 0 70%/0% 60%;transition:background-size 1.1s .3s cubic-bezier(.3,.7,.3,1);padding:0 3px}
+.hl.pink{background-image:linear-gradient(100deg,#0000 2%,var(--marker2) 3%,var(--marker2) 96%,#0000 98%)}
+.hl.seen{background-size:100% 60%}
+
+/* flipbook */
+.flip{position:relative;margin-top:24px;text-align:center}
+.flipcard{width:220px;height:250px;background:#fffdf5;position:relative;transform:rotate(3deg);box-shadow:3px 4px 0 #0001,0 10px 22px #0002;padding:10px}
+.flipcard::before,.flipcard::after{content:"";position:absolute;inset:0;background:#fffdf5;z-index:-1;transform:rotate(-3deg);box-shadow:0 2px 8px #0002}
+.flipcard::after{transform:rotate(-6deg) translate(-4px,4px);background:#fbf7ea}
+.flipcard svg{width:100%;height:196px}
+.flipcard .cap{font-family:var(--script);font-size:22px;color:var(--lead);line-height:1}
+.tape{position:absolute;width:90px;height:26px;background:#f2e3a0bb;top:-12px;left:50%;margin-left:-45px;transform:rotate(-4deg);box-shadow:0 1px 2px #0002;z-index:2}
+.arrow-note{font-family:var(--script);font-size:23px;color:var(--ink);margin-top:18px;transform:rotate(-5deg)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:start}
+.portrait{position:relative;background:#fffdf6;padding:12px 12px 46px;transform:rotate(-3deg);box-shadow:0 12px 24px -8px #0004,0 1px 3px #0002;transition:transform .3s}
+.portrait:hover{transform:rotate(0) scale(1.02)}
+.portrait img{display:block;width:100%;aspect-ratio:600/805;object-fit:cover;filter:contrast(1.05);mix-blend-mode:multiply}
+.portrait .tape{top:-14px}
+.portrait figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--script);font-size:22px;line-height:1.1;color:var(--graphite)}
+.about p{font-size:21px;max-width:620px;margin-bottom:14px}
+.about .realname{font-family:var(--script);font-size:34px;font-weight:700;line-height:1.1}
+.interests{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-family:var(--script);font-size:24px;color:var(--ink)}
+.interests span::before{content:"✓ ";color:var(--accent)}
+.stamp{position:absolute;right:0;top:0;font-family:var(--type);color:var(--accent);border:3px double var(--accent);padding:6px 12px;transform:rotate(9deg);opacity:.75;font-size:14px;letter-spacing:.1em;text-align:center;line-height:1.25}
+
+/* project board */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.frame{transition:transform .25s;position:relative}
+.frame:nth-child(3n+1){transform:rotate(-1.2deg)} .frame:nth-child(3n+2){transform:rotate(1deg)} .frame:nth-child(3n){transform:rotate(-.5deg)}
+.frame:hover{transform:rotate(0) translateY(-6px)}
+.shot{height:170px;margin-bottom:12px}
+.frame h3{font-family:var(--script);font-size:32px;line-height:1;margin-bottom:4px}
+.frame p{font-size:17px;line-height:1.42}
+.status{font-family:var(--type);font-size:12px;letter-spacing:.08em;color:var(--lead);margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.status i{font-style:normal;padding:0 6px;border:1.5px solid currentColor;border-radius:8px 3px 8px 3px}
+.status i.live{color:#2f7a3d} .status i.dev{color:var(--accent)} .status i.exp{color:var(--ink)}
+.frame .go{display:inline-block;margin-top:8px;font-family:var(--script);font-size:22px;font-weight:700;text-decoration:none}
+
+/* skills: areas of practice */
+.scale-key{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--type);font-size:12px;color:var(--lead);letter-spacing:.06em;margin:-8px 0 18px}
+.skills{display:grid;gap:10px;max-width:760px}
+.skill{display:grid;grid-template-columns:1fr 150px 150px;align-items:center;gap:16px;padding-bottom:6px;border-bottom:1px dashed #0000001a}
+.skill span{font-size:20px;line-height:1.25}
+.boxes{height:28px}
+.skill em{font-family:var(--script);font-size:23px;font-style:normal;color:var(--accent)}
+.fine{font-family:var(--script);font-size:20px;color:var(--lead);margin-top:14px}
+
+/* journey */
+.log{position:relative;padding-left:60px;max-width:760px}
+.log .path{position:absolute;left:0;top:0;bottom:0;width:52px}
+.entry{position:relative;margin-bottom:34px}
+.entry time{font-family:var(--script);font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+.entry h3{font-family:var(--script);font-size:30px;line-height:1.05;margin:2px 0 4px}
+.entry p{font-size:19px}
+.entry.open h3{color:var(--lead)}
+
+/* sticky notes */
+.notes{display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start}
+.sticky{width:250px;min-height:210px;padding:26px 22px 22px;font-family:var(--script);font-size:25px;line-height:1.15;position:relative;
+  box-shadow:0 14px 18px -10px #0004,0 1px 2px #0002;background:#fff3a0}
+.sticky:nth-child(1){transform:rotate(-3deg)} .sticky:nth-child(2){transform:rotate(2deg);background:#ffd0de} .sticky:nth-child(3){transform:rotate(-1deg);background:#c9e9fb}
+.sticky:hover{transform:rotate(0) scale(1.03);z-index:2}
+.sticky b{display:block;font-family:var(--type);font-weight:400;font-size:13px;letter-spacing:.12em;margin-bottom:8px;color:#0009}
+.sticky::after{content:"";position:absolute;right:0;bottom:0;border:14px solid;border-color:#0000 var(--paper) var(--paper) #0000;filter:drop-shadow(-2px -2px 1px #0002)}
+
+/* contact */
+.contact h2{font-size:clamp(54px,9vw,104px)}
+.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:start}
+form{display:grid;gap:18px}
+.field label{display:block;font-family:var(--type);font-size:13px;letter-spacing:.1em;color:var(--lead);text-transform:uppercase}
+.field input,.field textarea{width:100%;font:inherit;font-family:var(--script);font-size:28px;color:var(--graphite);background:transparent;border:0;border-bottom:2px solid var(--graphite);padding:2px 4px;outline:0}
+.field textarea{border:0;min-height:160px;line-height:32px;resize:vertical;
+  background:repeating-linear-gradient(180deg,transparent 0 31px,var(--lead) 31px 32px);background-attachment:local}
+.field input:focus,.field textarea:focus{background-color:#fff06b33}
+.send{justify-self:start;font-family:var(--script);font-weight:700;font-size:28px;padding:6px 22px}
+.formnote{font-family:var(--script);font-size:22px;color:var(--ink);min-height:30px}
+.links{display:grid;gap:12px;font-family:var(--script);font-size:32px;font-weight:700}
+.links a{text-decoration:none;justify-self:start}
+.links .soon{color:var(--faint);font-weight:500}
+.links .soon small{font-family:var(--type);font-size:12px;letter-spacing:.08em;margin-left:8px;border:1px dashed currentColor;padding:1px 6px;vertical-align:middle}
+.plane{position:fixed;left:-80px;top:70%;width:70px;z-index:50;pointer-events:none;opacity:0}
+.plane.go{animation:plane 2.6s cubic-bezier(.4,.1,.5,1) forwards}
+@keyframes plane{0%{opacity:1;transform:translate(0,0) rotate(-10deg)}35%{transform:translate(40vw,-28vh) rotate(-25deg)}55%{transform:translate(55vw,-18vh) rotate(160deg)}75%{transform:translate(70vw,-30vh) rotate(-20deg)}100%{opacity:1;transform:translate(115vw,-60vh) rotate(-30deg)}}
+.sign{font-family:var(--script);font-size:30px;margin-top:60px;color:var(--lead)}
+.coffee{position:absolute;right:-30px;bottom:-40px;width:170px;height:170px;border-radius:50%;pointer-events:none;
+  border:9px solid #a0723a22;box-shadow:inset 0 0 0 3px #a0723a18;transform:scaleX(1.05) rotate(20deg);
+  -webkit-mask:conic-gradient(#000 0 300deg,#0000 300deg);mask:conic-gradient(#000 0 300deg,#0000 300deg)}
+
+/* toolbar */
+.tools{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;gap:6px;background:var(--paper);padding:8px;border-radius:14px 6px 14px 8px;box-shadow:0 8px 20px #0003;border:2px solid var(--graphite)}
+.tools button{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;font-size:22px}
+.tools button.on{background:var(--marker)}
+.tools button:hover{background:#0000000d}
+.tools .tip{position:absolute;bottom:64px;right:0;font-family:var(--script);font-size:22px;color:var(--ink);white-space:nowrap;transform:rotate(-4deg);transition:opacity .4s}
+#doodle{position:absolute;left:0;top:0;z-index:40;pointer-events:none}
+.drawing #doodle{pointer-events:auto;touch-action:none}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.seen{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .board{grid-template-columns:repeat(2,1fr)}
+  .doodle{width:140px;height:110px}
+}
+@media (max-width:820px){
+  body{font-size:17px}
+  .desk{padding:14px 8px 110px}
+  .book{padding:40px 18px 60px 54px;background-position:0 0,-56px 0,0 14px}
+  .spiral{left:-18px;transform:scale(.8);transform-origin:left top}
+  .guide{left:44px} .guide svg{width:28px;height:28px;left:-8px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .tagline{font-size:22px}
+  .flip{justify-self:center;margin-top:10px}
+  .mnote,.doodle{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}
+  .portrait{max-width:240px;justify-self:center}
+  .board{grid-template-columns:1fr}
+  .skill{grid-template-columns:1fr 100px;gap:4px 10px}
+  .skill span{grid-column:1/-1;font-size:18px}
+  .stamp{position:static;display:inline-block;margin-bottom:14px}
+  .sticky{width:100%}
+  .circled{white-space:normal}
+  .coffee{right:0;width:120px;height:120px}
+  .tools .tip{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.name{clip-path:none}.pencilfly{display:none}.rv{opacity:1;transform:none}}
+@media print{.desk{background:none;padding:0}.book{box-shadow:none}.tools,#doodle,.spiral,.plane,.guide{display:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="desk">
+<main class="book" id="book">
+  <div class="spiral" aria-hidden="true"></div>
+  <div class="guide" id="guide" aria-hidden="true"><div class="trail" id="trail"></div>
+    <svg id="guidePencil" viewBox="0 0 64 64"><g transform="rotate(20 32 32)"><rect x="27" y="4" width="10" height="40" fill="#f2b632" stroke="#2b2b2e" stroke-width="2"/><rect x="27" y="0" width="10" height="6" fill="#e58a8a" stroke="#2b2b2e" stroke-width="2"/><path d="M27 44 L32 60 L37 44Z" fill="#f3d9a8" stroke="#2b2b2e" stroke-width="2"/><path d="M30.5 54 L32 60 L33.5 54Z" fill="#2b2b2e"/></g></svg></div>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div>
+      <span class="hello">from the notebook of</span><br>
+      <div class="namewrap">
+        <h1 class="name" id="name"></h1>
+        <svg class="pencilfly" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(40 32 32)"><rect x="27" y="4" width="10" height="40" fill="#f2b632" stroke="#2b2b2e" stroke-width="2"/><rect x="27" y="0" width="10" height="6" fill="#e58a8a" stroke="#2b2b2e" stroke-width="2"/><path d="M27 44 L32 60 L37 44Z" fill="#f3d9a8" stroke="#2b2b2e" stroke-width="2"/><path d="M30.5 54 L32 60 L33.5 54Z" fill="#2b2b2e"/></g></svg>
+      </div>
+      <p class="tagline" id="tagline"></p>
+      <p class="sub" id="sub"></p>
+      <div class="chips">
+        <a class="chip sk" data-sk="box" href="#work">open the notebook</a>
+        <a class="chip sk" data-sk="box" href="#write">write to me →</a>
+      </div>
+    </div>
+    <div class="flip">
+      <div class="flipcard" id="flipcard" title="hover or tap to flip">
+        <div class="tape"></div>
+        <svg id="flipsvg" viewBox="0 0 200 196"></svg>
+        <div class="cap">flip me ↻</div>
+      </div>
+      <div class="arrow-note">every idea starts as a doodle</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about rv" id="about">
+    <div class="mnote" style="top:70px">p.1<br>who's<br>writing this</div>
+    <div class="label"><b>01</b> about</div>
+    <h2>Notes on me</h2>
+    <div class="stamp">INDEPENDENT<br>RESEARCHER</div>
+    <div class="about-grid">
+      <figure class="portrait"><div class="tape"></div><img src="assets/portrait.jpg" alt="Pencil sketch portrait of PMONIO in a cap and round glasses"><figcaption>that's me ✎</figcaption></figure>
+      <div id="aboutText"></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="rv">
+    <div class="doodle sk" data-sk="doodle" data-d="bell" style="--r:5deg"><span class="cap">P(curious) ≈ 1</span></div>
+    <div class="mnote" style="top:80px">pp.2–7<br>experiments</div>
+    <div class="label"><b>02</b> projects</div>
+    <h2>Experiments &amp; <span class="circled sk" data-sk="circle">builds</span></h2>
+    <p class="lead">Some are live, some are half-built, all of them started on paper.</p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="rv">
+    <div class="doodle sk" data-sk="doodle" data-d="arm" style="--r:-4deg"><span class="cap">fig. 3: a grabby arm</span></div>
+    <div class="label"><b>03</b> practice</div>
+    <h2>Areas of practice</h2>
+    <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
+    <div class="skills" id="skillList"></div>
+    <p class="fine">* self-described and provisional, pencil not pen.</p>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" class="rv">
+    <div class="doodle sk" data-sk="doodle" data-d="dna" style="--r:8deg"><span class="cap">where it started</span></div>
+    <div class="mnote" style="top:90px">field<br>notes ↓</div>
+    <div class="label"><b>04</b> journey</div>
+    <h2>Field notes</h2>
+    <div class="log"><div class="path sk" data-sk="path"></div><div id="logList"></div></div>
+  </section>
+
+  <!-- NOW -->
+  <section id="now" class="rv">
+    <div class="doodle sk" data-sk="doodle" data-d="pitch" style="--r:-3deg"><span class="cap">4-3-3, probably</span></div>
+    <div class="label"><b>05</b> right now</div>
+    <h2>Pinned to the desk</h2>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact rv" id="write">
+    <div class="doodle sk" data-sk="doodle" data-d="code" style="--r:3deg"></div>
+    <div class="label"><b>06</b> contact</div>
+    <h2>Write <span class="underlined sk" data-sk="under">to me</span>.</h2>
+    <div class="contact-grid">
+      <form id="form" novalidate>
+        <div class="field"><label for="f-name">your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-mail">your email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-msg">your note</label><textarea id="f-msg" name="message" required></textarea></div>
+        <button class="send sk" data-sk="box" type="submit">fold &amp; send ✈</button>
+        <div class="formnote" id="formnote" aria-live="polite"></div>
+      </form>
+      <div>
+        <p class="lead" style="font-size:19px">Or find me here:</p>
+        <div class="links" id="links"></div>
+      </div>
+    </div>
+    <div class="sign">— PMONIO, still investigating</div>
+    <div class="coffee" aria-hidden="true"></div>
+  </section>
+
+  <canvas id="doodle"></canvas>
+</main>
+</div>
+
+<svg class="plane" id="plane" viewBox="0 0 70 50" aria-hidden="true"><path d="M2 24 L68 4 L30 34 Z M30 34 L36 48 L42 26" fill="#fffdf5" stroke="#2b2b2e" stroke-width="2" stroke-linejoin="round"/><path d="M30 34 L68 4" stroke="#2b2b2e" stroke-width="1.5" fill="none"/></svg>
+
+<div class="tools" role="toolbar" aria-label="Sketch tools">
+  <span class="tip" id="tip">psst, you can draw on my page ↓</span>
+  <button id="penBtn" title="Draw on the page" aria-label="Pencil">✏️</button>
+  <button id="eraseBtn" title="Erase your doodles" aria-label="Eraser">🧽</button>
+  <button id="printBtn" title="Print or save as PDF" aria-label="Print">🖨️</button>
+</div>
+
+<script>
+/* =====================================================================
+   EDIT ME — all the words on the page live in this object.
+   ===================================================================== */
+const CV = {
+  name: "PMONIO",
+  fullName: "Heritage Ajiboye",
+  tagline: "Curiosity is my compass. I research, build, and <span class='circled sk' data-sk='circle'>question everything</span>.",
+  sub: "Builder & independent researcher",
+  about: [
+    "I am <span class='realname'>Heritage Ajiboye</span>. You probably know me as <span class='hl'>Patrimonio</span>, <span class='hl'>Pmonio</span> or <span class='hl'>Patrimonio.defi</span>. And yeah, you found me.",
+    "I hold a <span class='hl'>B.Sc. in Human Physiology</span>, with a <span class='hl'>Master of Public Health</span> in view. Then curiosity took over: markets, content, software, AI, gaming, and so on. I like problems that sit <span class='hl pink'>between fields</span>: where biology meets data, where probability meets sport, where a phone becomes a game controller.",
+    "On here you can find my builds, my experiments, my random musings, some worthy study links and some more valuables."
+  ],
+  interests: ["human physiology", "healthcare", "artificial intelligence", "robotics", "financial systems", "sports analytics", "creative technology", "independent research"],
+  // status: "live" | "dev" | "exp". art: which sketch to draw in the frame.
+  projects: [
+    { name: "The House Edge", status: "live", label: "live", art: "edge", url: "https://thehouseedge.app",
+      text: "A probabilistic sports intelligence platform combining mathematical modelling, data analysis and forecasting." },
+    { name: "Mediqit", status: "dev", label: "in development", art: "med",
+      text: "An early-stage healthcare commerce venture focused on improving access to medical supplies and home diagnostic products." },
+    { name: "Vanta Run", status: "exp", label: "experiment", art: "run",
+      text: "A motion-controlled racing and combat game where your smartphone's sensors are the controller." },
+    { name: "TrenchBot", status: "exp", label: "experiment", art: "chain",
+      text: "An experimental blockchain intelligence and paper-trading system exploring on-chain data, token discovery and automated analysis." },
+    { name: "Pmonio AI", status: "exp", label: "experiment", art: "ai",
+      text: "A local-first AI assistant exploring personalised intelligence, research automation and independent computing." },
+    { name: "PMONIO", status: "live", label: "you're reading it", art: "book",
+      text: "My personal digital home for independent research, experiments, writing and creative work." }
+  ],
+  // levels: 1 academic foundation, 2 developing, 3 proficient, 4 advanced
+  skills: [
+    ["Research & analytical thinking", 4], ["AI prompting & agent workflows", 4], ["Content strategy & digital communication", 4],
+    ["Financial & technical analysis", 3], ["Data analysis & probabilistic modelling", 3], ["Product ideation & prototyping", 3],
+    ["AI systems & local LLM experimentation", 2], ["Software engineering", 2], ["Game development", 2],
+    ["Human physiology & biomedical research", 1]
+  ],
+  levelNames: ["", "academic foundation", "developing", "proficient", "advanced"],
+  log: [
+    ["2019", "The scientific foundation", "Began studying Human Physiology at Ekiti State University, and fell for biological systems, scientific investigation and evidence-based reasoning."],
+    ["2022–24", "Markets, education & leadership", "Built experience in financial markets, technical analysis and crypto education. Taught more than 400 students and took part in student leadership."],
+    ["2024", "Academic milestone", "B.Sc. Human Physiology, Second Class Upper. Undergraduate research on the effects of camel milk on liver enzymes in MSG-exposed male Wistar rats."],
+    ["2025", "Professional content & Web3", "Content strategy at Lunar Strategy, contributing to communications and digital growth across Web3 and technology projects."],
+    ["2026", "Building independent systems", "Software products, probabilistic sports analytics, AI experiments, healthcare entrepreneurship and interactive games: The House Edge, Mediqit, TrenchBot, Vanta Run and Pmonio AI."],
+    ["2026", "PMONIO", "A single home for my research, creative experiments, projects, ideas and continuing development."],
+    ["beyond", "The unfinished work", "Future experiments, publications, discoveries and projects. This page is left blank on purpose."]
+  ],
+  now: [
+    ["building", "The House Edge, Mediqit and Vanta Run, one experiment at a time."],
+    ["thinking about", "AI, robotics, science, sport, health and what happens where they overlap."],
+    ["coming soon", "Videos on research and behind-the-scenes building. Channels launching soon."]
+  ],
+  // Only confirmed profiles get a url. Leave url empty to show "coming soon".
+  links: [
+    ["X  @I_am_patrimonio", "https://x.com/I_am_patrimonio"],
+    ["YouTube", ""],
+    ["TikTok", ""]
+  ],
+  // Paste a form endpoint (e.g. Formspree or Netlify Forms) to make the form send for real.
+  formEndpoint: ""
+};
+
+/* ---------- fill the page ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$("name").innerHTML = esc(CV.name) + '<span class="dot">.</span>';
+$("tagline").innerHTML = CV.tagline;
+$("sub").textContent = CV.sub;
+$("aboutText").innerHTML = CV.about.map(p => `<p>${p}</p>`).join("") + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
+$("board").innerHTML = CV.projects.map(p => `<article class="frame">
+  <div class="shot sk" data-sk="shot" data-art="${p.art}"></div>
+  <div class="status"><i class="${p.status}">${esc(p.label)}</i></div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>
+  ${p.url ? `<a class="go sk" data-sk="under" href="${esc(p.url)}" target="_blank" rel="noopener">visit ${esc(p.url.replace(/^https?:\/\//,''))} ↗</a>` : ""}</article>`).join("");
+$("skillList").innerHTML = CV.skills.map(([s,l]) => `<div class="skill"><span>${esc(s)}</span><div class="boxes sk" data-sk="boxes" data-lvl="${l}"></div><em>${esc(CV.levelNames[l])}</em></div>`).join("");
+$("logList").innerHTML = CV.log.map(([y,h,t],i) => `<div class="entry${i===CV.log.length-1?' open':''}"><time>${esc(y)}</time><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("");
+$("notes").innerHTML = CV.now.map(([h,t]) => `<div class="sticky"><b>${esc(h)}</b>${esc(t)}</div>`).join("");
+$("links").innerHTML = CV.links.map(([l,u]) => u
+  ? `<a class="sk" data-sk="under" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`
+  : `<span class="soon">${esc(l)}<small>COMING SOON</small></span>`).join("");
+
+/* ---------- tiny hand-drawn line engine (no libraries) ---------- */
+let seed = 1;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const j = a => (rnd() - .5) * 2 * a;
+const NS = "http://www.w3.org/2000/svg";
+const C = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function line(x1,y1,x2,y2,r=1.4){
+  const len = Math.hypot(x2-x1,y2-y1), a = Math.min(r*2.2, len*.04+.6);
+  const bx = x1+(x2-x1)*.3+j(a*1.6), by = y1+(y2-y1)*.3+j(a*1.6), cx = x1+(x2-x1)*.7+j(a*1.6), cy = y1+(y2-y1)*.7+j(a*1.6);
+  return `M${x1+j(a)} ${y1+j(a)} C${bx} ${by} ${cx} ${cy} ${x2+j(a)} ${y2+j(a)}`;
+}
+function poly(pts,r=1){ let d=""; for(let i=0;i<pts.length-1;i++) d += " " + line(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],r); return d; }
+function curve(pts){
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+    d += ` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+}
+function ellipse(cx,cy,w,h,r=1){
+  const a0 = rnd()*Math.PI*2, n = 18, pts = [];
+  for(let i=0;i<=n+2;i++){ const a = a0 + i/n*Math.PI*2*1.04; const k = 1 + j(.05*r) + i*.004;
+    pts.push([cx+Math.cos(a)*w/2*k, cy+Math.sin(a)*h/2*k]); }
+  return curve(pts);
+}
+function rect(x,y,w,h,r){ const o=3; return [line(x-o,y,x+w+o,y+j(1),r),line(x+w,y-o,x+w+j(1),y+h+o,r),line(x+w+o,y+h,x-o,y+h+j(1),r),line(x,y+h+o,x+j(1),y-o,r)]; }
+function hachure(x,y,w,h,gap=6){
+  const out=[];
+  for(let c=gap; c<w+h; c+=gap){
+    let x1=x+c, y1=y, x2=x+c-h, y2=y+h;
+    if(x1>x+w){ y1 = y + (x1-(x+w)); x1 = x+w; }
+    if(x2<x){ y2 = y + h - (x-x2); x2 = x; }
+    if(y2>y1+1) out.push(line(x1,y1,x2,y2,.5));
+  }
+  return out;
+}
+function add(svg, d, o={}){
+  const p = document.createElementNS(NS,"path");
+  p.setAttribute("d", d); p.setAttribute("stroke", o.c || C("--graphite")); p.setAttribute("stroke-width", o.w || 1.8);
+  if(o.op) p.setAttribute("opacity", o.op);
+  svg.appendChild(p); return p;
+}
+function txt(svg, x, y, s, size=18, o={}){
+  const t = document.createElementNS(NS,"text"); t.setAttribute("x",x); t.setAttribute("y",y); t.setAttribute("font-size",size);
+  if(o.c) t.style.fill = o.c; if(o.anchor) t.setAttribute("text-anchor",o.anchor); if(o.rot) t.setAttribute("transform",`rotate(${o.rot} ${x} ${y})`);
+  t.textContent = s; t.classList.add("tx"); svg.appendChild(t); return t;
+}
+function twice(svg, ds, o){ [].concat(ds).forEach(d=>add(svg,d,o)); }
+const shade = (svg,x,y,w,h,g=5,c) => hachure(x,y,w,h,g).forEach(d=>add(svg,d,{w:1,c:c||C("--lead"),op:.6}));
+
+/* ---------- sketches: project frames + margin doodles ---------- */
+const ART = {
+  edge(s,w,h){ // probability curve over a pitch
+    add(s, line(w*.08,h*.84,w*.92,h*.84,.8),{w:1.6}); add(s, line(w*.1,h*.88,w*.1,h*.12,.8),{w:1.6});
+    const pts=[]; for(let i=0;i<=24;i++){ const x=i/24; pts.push([w*(.12+x*.78), h*(.82 - .62*Math.exp(-((x-.55)**2)/.035))]); }
+    add(s, curve(pts),{w:2.4,c:C("--accent")});
+    const pts2=[]; for(let i=0;i<=24;i++){ const x=i/24; pts2.push([w*(.12+x*.78), h*(.82 - .38*Math.exp(-((x-.35)**2)/.05))]); }
+    add(s, curve(pts2),{w:1.6,c:C("--ink")});
+    add(s, line(w*.55,h*.2,w*.55,h*.84,.4),{w:1.2,c:C("--lead"),op:.7});
+    txt(s,w*.58,h*.22,"μ",20); txt(s,w*.66,h*.5,"edge →",19,{c:C("--accent")});
+    shade(s,w*.47,h*.5,w*.16,h*.33,5,C("--accent"));
+  },
+  med(s,w,h){ // medical box + cross + thermometer
+    twice(s, rect(w*.18,h*.3,w*.42,h*.5,1),{w:2});
+    add(s, poly([[w*.18,h*.3],[w*.27,h*.16],[w*.69,h*.16],[w*.6,h*.3]]),{w:1.8}); add(s, line(w*.69,h*.16,w*.69,h*.66),{w:1.8}); add(s, line(w*.69,h*.66,w*.6,h*.8),{w:1.8});
+    add(s, line(w*.39,h*.42,w*.39,h*.68,.6),{w:5,c:C("--accent")}); add(s, line(w*.31,h*.55,w*.47,h*.55,.6),{w:5,c:C("--accent")});
+    add(s, line(w*.8,h*.18,w*.8,h*.66,.4),{w:7}); add(s, line(w*.8,h*.18,w*.8,h*.66,.4),{w:4,c:"#fffdf5"}); add(s, ellipse(w*.8,h*.72,16,16),{w:2});
+    add(s, line(w*.8,h*.45,w*.8,h*.7,.2),{w:3,c:C("--accent")});
+    txt(s,w*.7,h*.95,"37.0°",16);
+  },
+  run(s,w,h){ // phone tilting + road
+    add(s, curve([[w*.05,h*.9],[w*.3,h*.55],[w*.42,h*.42]]),{w:1.6}); add(s, curve([[w*.95,h*.9],[w*.7,h*.55],[w*.58,h*.42]]),{w:1.6});
+    [.55,.7,.86].forEach(y=>add(s, line(w*.5,h*y,w*.5,h*(y+.06),.3),{w:2.2}));
+    const g = document.createElementNS(NS,"g"); g.setAttribute("transform",`rotate(-18 ${w*.5} ${h*.3})`); s.appendChild(g);
+    twice(g, rect(w*.36,h*.12,w*.28,h*.36,.8),{w:2}); add(g, ellipse(w*.5,h*.43,6,6),{w:1.4});
+    add(g, poly([[w*.44,h*.32],[w*.5,h*.2],[w*.56,h*.32],[w*.44,h*.32]]),{w:1.6,c:C("--accent")});
+    add(s, curve([[w*.2,h*.25],[w*.24,h*.12],[w*.32,h*.08]]),{w:1.4,c:C("--ink")}); add(s, curve([[w*.8,h*.35],[w*.76,h*.48],[w*.68,h*.52]]),{w:1.4,c:C("--ink")});
+    txt(s,w*.06,h*.2,"tilt",18,{c:C("--ink")});
+  },
+  chain(s,w,h){ // candles + chain links
+    [[.14,.4,.28,1],[.26,.3,.24,0],[.38,.42,.2,1],[.5,.22,.26,1],[.62,.18,.18,0],[.74,.1,.22,1]].forEach(([x,y,hh,up])=>{
+      add(s, line(w*(x+.03),h*(y-.06),w*(x+.03),h*(y+hh+.06),.3),{w:1.2});
+      twice(s, rect(w*x,h*y,w*.06,h*hh,.4),{w:1.5}); if(up) shade(s,w*x,h*y,w*.06,h*hh,3,C("--graphite"));
+    });
+    [.2,.38,.56].forEach((x,i)=>add(s, ellipse(w*(x+.08),h*.86,w*.16,h*.12),{w:1.8,c:i%2?C("--accent"):C("--graphite")}));
+    txt(s,w*.82,h*.86,"0x…",16);
+  },
+  ai(s,w,h){ // node graph inside a laptop
+    twice(s, rect(w*.16,h*.12,w*.68,h*.56,1),{w:2});
+    add(s, poly([[w*.08,h*.84],[w*.16,h*.68],[w*.84,h*.68],[w*.92,h*.84],[w*.08,h*.84]]),{w:1.8});
+    const N=[[.3,.25],[.3,.4],[.3,.55],[.5,.3],[.5,.5],[.7,.4]];
+    [[0,3],[1,3],[1,4],[2,4],[0,4],[3,5],[4,5],[2,3]].forEach(([a,b])=>add(s, line(w*N[a][0],h*N[a][1],w*N[b][0],h*N[b][1],.4),{w:1,c:C("--lead")}));
+    N.forEach(([x,y],i)=>add(s, ellipse(w*x,h*y,11,11),{w:1.8,c:i===5?C("--accent"):C("--graphite")}));
+    txt(s,w*.5,h*.8,"local-first",15,{anchor:"middle"});
+  },
+  book(s,w,h){ // open notebook with notes
+    add(s, curve([[w*.5,h*.22],[w*.32,h*.14],[w*.1,h*.2]]),{w:2}); add(s, curve([[w*.5,h*.22],[w*.68,h*.14],[w*.9,h*.2]]),{w:2});
+    add(s, line(w*.1,h*.2,w*.1,h*.82),{w:2}); add(s, line(w*.9,h*.2,w*.9,h*.82),{w:2}); add(s, line(w*.5,h*.22,w*.5,h*.86),{w:2});
+    add(s, curve([[w*.1,h*.82],[w*.32,h*.76],[w*.5,h*.86]]),{w:2}); add(s, curve([[w*.9,h*.82],[w*.68,h*.76],[w*.5,h*.86]]),{w:2});
+    [.34,.44,.54,.64].forEach(y=>add(s, line(w*.16,h*y,w*(.3+rnd()*.14),h*(y-.01),.4),{w:1.1,c:C("--lead")}));
+    txt(s,w*.56,h*.42,"?  →  !",20,{c:C("--accent")}); add(s, ellipse(w*.7,h*.6,w*.16,h*.14),{w:1.4,c:C("--ink")});
+  },
+  /* margin doodles */
+  bell(s,w,h){ ART.edge(s,w,h); txt(s,w*.12,h*.08,"P(A|B) = P(B|A)·P(A) / P(B)",14); },
+  arm(s,w,h){ // robot arm
+    twice(s, rect(w*.1,h*.82,w*.34,h*.1,.6),{w:1.8});
+    const J=[[w*.27,h*.8],[w*.42,h*.38],[w*.72,h*.24]];
+    add(s, line(...J[0],...J[1],.6),{w:6,c:C("--lead"),op:.5}); add(s, line(...J[0],...J[1],.6),{w:1.8});
+    add(s, line(...J[1],...J[2],.6),{w:6,c:C("--lead"),op:.5}); add(s, line(...J[1],...J[2],.6),{w:1.8});
+    J.forEach(p=>add(s, ellipse(p[0],p[1],14,14),{w:2}));
+    add(s, poly([[J[2][0],J[2][1]],[w*.84,h*.16],[w*.9,h*.24]]),{w:1.8}); add(s, poly([[J[2][0],J[2][1]],[w*.84,h*.34],[w*.9,h*.28]]),{w:1.8});
+    add(s, curve([[w*.5,h*.6],[w*.6,h*.55],[w*.62,h*.45]]),{w:1.2,c:C("--ink")}); txt(s,w*.6,h*.66,"θ₂",17,{c:C("--ink")});
+    add(s, ellipse(w*.9,h*.6,w*.12,w*.12),{w:1.6,c:C("--accent")});
+  },
+  dna(s,w,h){ // DNA helix + neuron
+    const a=[],b=[]; for(let i=0;i<=16;i++){ const y=h*(.06+i/16*.86); a.push([w*.3+Math.sin(i*.75)*w*.14,y]); b.push([w*.3-Math.sin(i*.75)*w*.14,y]); }
+    add(s, curve(a),{w:2}); add(s, curve(b),{w:2,c:C("--accent")});
+    a.forEach((p,i)=>{ if(i%2) add(s, line(p[0],p[1],b[i][0],b[i][1],.3),{w:1.1,c:C("--lead")}); });
+    const cx=w*.74, cy=h*.36; add(s, ellipse(cx,cy,26,22),{w:2}); shade(s,cx-8,cy-6,16,12,4);
+    [[-1,-1],[1,-1.2],[-1.2,.3],[.4,-1.5]].forEach(([dx,dy])=>add(s, curve([[cx+dx*12,cy+dy*10],[cx+dx*26,cy+dy*22],[cx+dx*36+j(4),cy+dy*34]]),{w:1.4}));
+    add(s, curve([[cx+4,cy+11],[cx+8,h*.6],[cx-6,h*.78],[cx+4,h*.92]]),{w:1.8});
+    [.62,.72,.82].forEach(y=>add(s, ellipse(cx+2+Math.sin(y*9)*4,h*y,9,6),{w:1.2,c:C("--lead")}));
+  },
+  pitch(s,w,h){ // football tactics
+    twice(s, rect(w*.06,h*.08,w*.88,h*.84,.8),{w:1.6,c:"#3d7a4a"});
+    add(s, line(w*.5,h*.08,w*.5,h*.92,.5),{w:1.4,c:"#3d7a4a"}); add(s, ellipse(w*.5,h*.5,w*.2,w*.2),{w:1.4,c:"#3d7a4a"});
+    twice(s, rect(w*.06,h*.3,w*.12,h*.4,.5),{w:1.3,c:"#3d7a4a"}); twice(s, rect(w*.82,h*.3,w*.12,h*.4,.5),{w:1.3,c:"#3d7a4a"});
+    [[.3,.25],[.3,.5],[.3,.75],[.48,.35],[.48,.65]].forEach(([x,y])=>txt(s,w*x,h*y+6,"o",20,{anchor:"middle"}));
+    [[.62,.3],[.62,.7],[.7,.5]].forEach(([x,y])=>txt(s,w*x,h*y+6,"x",20,{anchor:"middle",c:C("--accent")}));
+    add(s, curve([[w*.48,h*.38],[w*.56,h*.22],[w*.7,h*.2],[w*.8,h*.36]]),{w:1.6,c:C("--ink")});
+    add(s, poly([[w*.76,h*.33],[w*.8,h*.37],[w*.81,h*.31]],.3),{w:1.6,c:C("--ink")});
+  },
+  code(s,w,h){ // code snippet + system boxes
+    txt(s,w*.02,h*.16,"while (curious) {",17); txt(s,w*.1,h*.32,"research();",17); txt(s,w*.1,h*.48,"build();",17); txt(s,w*.1,h*.64,"question(everything);",17,{c:C("--accent")}); txt(s,w*.02,h*.8,"}",17);
+    add(s, line(w*.62,h*.4,w*.9,h*.4,.4),{w:1.2,c:C("--lead")});
+    add(s, ellipse(w*.86,h*.26,w*.2,h*.22),{w:1.4,c:C("--ink")});
+  }
+};
+
+function drawSketch(el){
+  let svg = el.querySelector(":scope > svg.ink");
+  if(!svg){ svg = document.createElementNS(NS,"svg"); svg.setAttribute("class","ink"); el.prepend(svg); }
+  svg.innerHTML = "";
+  const w = el.offsetWidth, h = el.offsetHeight, t = el.dataset.sk;
+  if(!w || !h) return;
+  seed = (el.dataset.seed = el.dataset.seed || Math.floor(Math.random()*1e6)) | 0;
+  if(t==="box") twice(svg, rect(2,2,w-4,h-4,1.2), {w:2});
+  if(t==="circle") add(svg, ellipse(w/2,h/2+2,w+28,h+16,1.2),{w:2.4,c:C("--accent")});
+  if(t==="under"){ add(svg, line(-2,h-2,w+4,h-4+j(2),1.2),{w:2.6,c:C("--ink")}); add(svg, line(4,h+3,w-6,h+1,1),{w:1.6,c:C("--ink"),op:.7}); }
+  if(t==="shot"){ twice(svg, rect(2,2,w-4,h-4,1.3),{w:2.2}); ART[el.dataset.art]?.(svg,w,h); }
+  if(t==="doodle") ART[el.dataset.d]?.(svg,w,h);
+  if(t==="boxes"){
+    const lv = +el.dataset.lvl, sz = h-6, gap = 10;
+    for(let i=0;i<4;i++){ const x = 3+i*(sz+gap);
+      twice(svg, rect(x,3,sz,sz,.6),{w:1.6});
+      if(i<lv){ add(svg, poly([[x+4,3+sz*.55],[x+sz*.42,3+sz-3],[x+sz+4,-4]],.6),{w:2.6,c:C("--accent")}); }
+    }
+  }
+  if(t==="path"){
+    const pts=[]; for(let y=8;y<h-8;y+=40) pts.push([22+Math.sin(y/55)*12+j(3), y]);
+    add(svg, curve(pts),{w:2.2,c:C("--lead")});
+    document.querySelectorAll(".entry").forEach((en,i,all)=>{ const y = en.offsetTop+14, x = 22+Math.sin(y/55)*12;
+      add(svg, ellipse(x, y, 18, 18, 1.4),{w:2,c:C("--accent")});
+      if(i===all.length-1) add(svg, ellipse(x, y, 30, 30, 1.4),{w:1.4,c:C("--accent"),op:.6});
+      add(svg, line(x+10,y,52,y+2,.8),{w:1.5,c:C("--lead")}); });
+  }
+  [...svg.querySelectorAll("path")].forEach((p,i)=>{
+    const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = el.classList.contains("drawn") ? 0 : L;
+    p.style.transition = `stroke-dashoffset ${Math.min(1.1,.25+L/600)}s ${Math.min(i*.03,1.4)}s ease-out`;
+  });
+  svg.querySelectorAll(".tx").forEach(t=>{ t.style.transition="opacity .6s 1s"; t.style.opacity = el.classList.contains("drawn") ? 1 : 0; });
+}
+function inkIn(el){ el.classList.add("drawn"); el.querySelectorAll(":scope > svg.ink path").forEach(p=>p.style.strokeDashoffset=0); el.querySelectorAll(":scope > svg.ink .tx").forEach(t=>t.style.opacity=1); }
+
+/* ---------- flipbook: a researcher who kicks a ball ---------- */
+const flipsvg = $("flipsvg"); let fFrame = 0, fTimer = null;
+function drawFlip(){
+  flipsvg.innerHTML = ""; seed = 1000 + fFrame*7;
+  const f = fFrame % 14, cx = 82, gy = 160;
+  add(flipsvg, line(14,gy+6,186,gy+6,1),{w:2});
+  const kick = f<5 ? f/5 : f<7 ? 1 : Math.max(0,1-(f-7)/4);
+  add(flipsvg, ellipse(cx,gy-102,24,24,1.2),{w:2.2});
+  add(flipsvg, line(cx-11,gy-110,cx+9,gy-108,.4),{w:2.2}); // cap brim
+  add(flipsvg, ellipse(cx-4,gy-102,7,7,.6)+ellipse(cx+5,gy-102,7,7,.6),{w:1.3}); // glasses
+  add(flipsvg, line(cx,gy-89,cx+2,gy-46,1),{w:2.2});
+  add(flipsvg, line(cx+1,gy-46,cx-10,gy+4,1),{w:2.2});
+  const lx = cx+1 + Math.sin(-.5+kick*1.9)*40, ly = gy-46 + Math.cos(-.5+kick*1.9)*46;
+  add(flipsvg, line(cx+1,gy-46,lx,ly,1),{w:2.2});
+  add(flipsvg, line(cx+1,gy-78,cx-24,gy-60+kick*-12,1),{w:2.2}); add(flipsvg, line(cx+1,gy-78,cx+24,gy-62-kick*8,1),{w:2.2});
+  const bt = Math.max(0,f-5)/8, bx = f<=5 ? cx+38 : cx+38 + bt*90, by = f<=5 ? gy-2 : gy-2 - Math.sin(bt*Math.PI)*90;
+  add(flipsvg, ellipse(bx,by,15,15,1),{w:2,c:C("--accent")});
+  if(f>5) add(flipsvg, line(bx-20,by+8,bx-34,by+14,.4),{w:1.2,c:C("--faint")});
+  if(f>=11){ txt(flipsvg,150,40,"p = 0.73",15,{c:C("--ink")}).style.opacity=1; }
+}
+function playFlip(n=28){ clearInterval(fTimer); let k=0; fTimer = setInterval(()=>{ fFrame++; drawFlip(); if(++k>=n) clearInterval(fTimer); }, 90); }
+$("flipcard").addEventListener("pointerenter", ()=>playFlip(28));
+$("flipcard").addEventListener("click", ()=>playFlip(28));
+drawFlip();
+
+/* ---------- reveal on scroll ---------- */
+function drawAll(){ document.querySelectorAll(".sk").forEach(drawSketch); }
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return;
+  const el = e.target; el.classList.add("seen");
+  el.querySelectorAll(".sk").forEach((s,i)=>setTimeout(()=>inkIn(s), 200 + i*110));
+  el.querySelectorAll(".hl").forEach(h=>h.classList.add("seen"));
+  io.unobserve(el);
+}), {threshold:.12});
+function start(){
+  drawAll();
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+  setTimeout(()=>document.querySelectorAll(".hero .sk").forEach((s,i)=>setTimeout(()=>inkIn(s), i*250)), 2500);
+  setTimeout(()=>playFlip(14), 2900);
+  guide();
+}
+let rt; addEventListener("resize", ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ drawAll(); sizeDoodle(); guide(); }, 200); });
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+
+/* ---------- guide pencil: follows you down the margin ---------- */
+const book = $("book");
+function guide(){
+  const r = book.getBoundingClientRect();
+  const y = Math.max(40, Math.min(book.offsetHeight-60, innerHeight*.55 - r.top));
+  $("trail").style.height = (y-40)+"px";
+  $("guidePencil").style.top = (y-34)+"px";
+  $("guidePencil").style.transform = `rotate(${Math.sin(y/90)*8}deg)`;
+}
+addEventListener("scroll", guide, {passive:true});
+
+/* ---------- doodle on the page ---------- */
+const cv = $("doodle"), ctx = cv.getContext("2d"); let strokes = [], cur = null, pen = false;
+function sizeDoodle(){
+  const r = devicePixelRatio || 1; cv.width = book.offsetWidth*r; cv.height = book.offsetHeight*r;
+  cv.style.width = book.offsetWidth+"px"; cv.style.height = book.offsetHeight+"px";
+  ctx.setTransform(r,0,0,r,0,0); redraw();
+}
+function redraw(){
+  ctx.clearRect(0,0,cv.width,cv.height); ctx.lineCap = ctx.lineJoin = "round";
+  for(const s of strokes){ ctx.strokeStyle = "rgba(43,43,46,.82)"; ctx.lineWidth = 2.2; ctx.beginPath();
+    s.forEach(([x,y],i)=> i ? ctx.lineTo(x,y) : ctx.moveTo(x,y)); ctx.stroke(); }
+}
+const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+cv.addEventListener("pointerdown", e=>{ if(!pen) return; cur=[pos(e)]; strokes.push(cur); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e=>{ if(!cur) return; const p = pos(e); p[0]+=j(.4); p[1]+=j(.4); cur.push(p); redraw(); });
+addEventListener("pointerup", ()=>cur=null);
+$("penBtn").onclick = () => { pen = !pen; document.body.classList.toggle("drawing", pen); $("penBtn").classList.toggle("on", pen); $("tip").style.opacity = 0; };
+$("eraseBtn").onclick = () => { strokes = []; redraw(); };
+$("printBtn").onclick = () => print();
+sizeDoodle(); new ResizeObserver(sizeDoodle).observe(book);
+setTimeout(()=>$("tip").style.opacity = 0, 9000);
+
+/* ---------- contact form ---------- */
+function flyPlane(){ const p = $("plane"); p.classList.remove("go"); void p.offsetWidth; p.classList.add("go"); }
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, note = $("formnote");
+  if(!f.name.value.trim() || !/\S+@\S+\.\S+/.test(f.email.value) || !f.message.value.trim()){ note.textContent = "Fill in all three lines first ✎"; return; }
+  if(!CV.formEndpoint){ note.textContent = "This form isn't connected yet. Please reach me on X for now."; return; }
+  note.textContent = "folding…";
+  try{
+    const r = await fetch(CV.formEndpoint, {method:"POST", headers:{Accept:"application/json"}, body:new FormData(f)});
+    if(!r.ok) throw 0;
+    flyPlane(); f.reset(); note.textContent = "Sent! Your note is on its way.";
+  }catch{ note.textContent = "That didn't send. Please try again, or reach me on X."; }
+});
+</script>
+</body>
+</html>
