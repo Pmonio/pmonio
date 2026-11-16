@@ -485,6 +485,7 @@ const CV = {
     ["coming soon", "Videos on research and behind-the-scenes building."]
   ],
   x: "https://x.com/I_am_patrimonio",
+  email: "pmonio@pmonio.com",
   // Paste a form endpoint (e.g. Formspree) to switch the contact form on. Empty = form hidden.
   formEndpoint: ""
 };
@@ -512,8 +513,9 @@ const shelf = (title, note, items) => `<div class="shelf"><h3>${title} <small>${
 const buildLinks = CV.links.builds === "live" ? CV.live.map(b=>[b.name, b.url, host(b.url)]) : CV.links.builds;
 $("shelves").innerHTML = shelf("Content", "watch · read", CV.links.content) + shelf("Study", "learn", CV.links.study) + shelf("Products &amp; builds", "use", buildLinks);
 $("pinned").innerHTML = CV.now.map(([h,t])=>`<div class="sticky"><b>${esc(h)}</b>${esc(t)}</div>`).join("");
-$("xLink").innerHTML = `<a class="bigx sk" data-sk="under" href="${esc(CV.x)}" target="_blank" rel="noopener">DM me on X ↗</a><p style="margin-top:14px;font-size:16px;color:var(--lead)">@${esc(CV.x.split("/").pop())}</p>`;
-if(!CV.formEndpoint){ $("formWrap").remove(); $("xLead").textContent = "The best way to reach me right now:"; document.querySelector(".contact-grid").style.gridTemplateColumns = "1fr"; }
+$("xLink").innerHTML = (CV.email ? `<a class="bigx sk" data-sk="under" href="mailto:${esc(CV.email)}">${esc(CV.email)}</a><p style="margin:6px 0 26px;font-size:16px;color:var(--lead)">email me, I read everything</p>` : "")
+  + `<a class="bigx sk" data-sk="under" href="${esc(CV.x)}" target="_blank" rel="noopener">DM me on X ↗</a><p style="margin-top:6px;font-size:16px;color:var(--lead)">@${esc(CV.x.split("/").pop())}</p>`;
+if(!CV.formEndpoint){ $("formWrap").remove(); $("xLead").textContent = "Two ways to reach me:"; document.querySelector(".contact-grid").style.gridTemplateColumns = "1fr"; }
 
 /* ---------- tiny hand-drawn line engine (no libraries) ---------- */
 let seed = 1;
