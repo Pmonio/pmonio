@@ -421,11 +421,6 @@ form{display:grid;gap:16px}
     <button class="arrow" id="prevBtn" aria-label="Previous page">‹</button>
     <button class="where" id="where" title="Go to contents"></button>
     <button class="arrow" id="nextBtn" aria-label="Next page">›</button>
-    <div class="tools" role="toolbar" aria-label="Sketch tools">
-      <button id="penBtn" title="Draw on this page" aria-label="Pencil">✏️</button>
-      <button id="eraseBtn" title="Erase your doodles" aria-label="Eraser">🧽</button>
-      <button id="printBtn" title="Print or save as PDF" aria-label="Print">🖨️</button>
-    </div>
   </div>
 </div>
 
@@ -865,9 +860,6 @@ const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX-r.lef
 cv.addEventListener("pointerdown", e=>{ if(!pen) return; curStroke=[pos(e)]; (strokes[cur] ||= []).push(curStroke); cv.setPointerCapture(e.pointerId); });
 cv.addEventListener("pointermove", e=>{ if(!curStroke) return; const p=pos(e); p[0]+=j(.4); p[1]+=j(.4); curStroke.push(p); redrawDoodles(); });
 addEventListener("pointerup", ()=>curStroke=null);
-$("penBtn").onclick = () => { pen = !pen; document.body.classList.toggle("drawing", pen); $("penBtn").classList.toggle("on", pen); };
-$("eraseBtn").onclick = () => { strokes[cur] = []; redrawDoodles(); };
-$("printBtn").onclick = () => { pages.forEach(p=>prepare(p)); print(); };
 sizeDoodle();
 
 /* ---------- contact form: posts to CV.formEndpoint, or opens an email to CV.email ---------- */
