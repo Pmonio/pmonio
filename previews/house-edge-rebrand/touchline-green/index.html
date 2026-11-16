@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Touchline · The House Edge direction B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--board:#0A2216;--board2:#0F2E1E;--line:#1F4A33;--chalk:#F4F7F1;--chalk2:#A9C4B2;--amber:#F2B23A;--teal:#9BE3B8;--coral:#F06A4F;--cond:'Barlow Condensed',Impact,sans-serif;--sans:'Barlow',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--board);color:var(--chalk);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(1200px 600px at 70% -10%,#12402A 0,transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mockbar{background:var(--amber);color:#1A1307;font:600 12px/1 var(--mono);letter-spacing:.04em;text-align:center;padding:8px 16px}
+.mockbar a{color:#1A1307}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.word{font:800 26px/0.9 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.word span{color:var(--amber)}
+nav{display:flex;gap:6px}
+nav a{font:600 14px/1 var(--cond);text-transform:uppercase;letter-spacing:.12em;text-decoration:none;padding:10px 14px;border:1px solid transparent;border-radius:999px;color:var(--chalk2)}
+nav a[aria-current]{color:var(--chalk);border-color:var(--line);background:var(--board2)}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;padding:40px 0 64px}
+.tag{display:inline-flex;gap:8px;align-items:center;font:600 12px var(--mono);letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(155,227,184,.18);animation:blink 2s infinite}
+@keyframes blink{50%{box-shadow:0 0 0 8px rgba(155,227,184,0)}}
+h1{font:800 clamp(50px,6vw,86px)/.88 var(--cond);text-transform:uppercase;letter-spacing:-.005em;margin:16px 0 20px}
+h1 span{color:var(--amber)}
+.lede{color:var(--chalk2);font-size:19px;max-width:28em}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{font:700 15px/1 var(--cond);text-transform:uppercase;letter-spacing:.12em;padding:15px 22px;border-radius:999px;text-decoration:none;border:1.5px solid var(--chalk)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1A1307}
+.board{position:relative;border:1px solid var(--line);border-radius:18px;background:#0D2819;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.board svg{display:block;width:100%;height:auto}
+.chalk{fill:none;stroke:var(--chalk);stroke-opacity:.55;stroke-width:2;stroke-linecap:round}
+.zone{mix-blend-mode:screen;animation:breathe 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.zone.b{animation-delay:-2.5s}
+@keyframes breathe{50%{transform:scale(1.08);opacity:.75}}
+.arrow{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-dasharray:6 7;stroke-linecap:round;animation:march 1.6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-26}}
+.dot{fill:var(--chalk)}
+.lbl{font:700 13px var(--mono);fill:var(--chalk)}
+.lbl2{font:400 11px var(--mono);fill:var(--chalk2)}
+.score{position:absolute;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+.score div{background:rgba(15,23,20,.86);border:1px solid var(--line);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px)}
+.score b{display:block;font:700 30px/1 var(--mono)}
+.score small{font:500 11px var(--mono);color:var(--chalk2);text-transform:uppercase;letter-spacing:.08em}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:800 44px/.95 var(--cond);text-transform:uppercase;letter-spacing:.005em}
+.sub{color:var(--chalk2);font-size:15px;margin-top:8px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 12px var(--mono);padding:8px 12px;border-radius:999px;border:1px solid var(--line);color:var(--chalk2)}
+.chip.on{background:var(--chalk);color:var(--board);border-color:var(--chalk)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fx{background:var(--board2);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,border-color .25s}
+.fx:hover{transform:translateY(-3px);border-color:#2E6447}
+.fxm{display:flex;justify-content:space-between;font:500 11.5px var(--mono);color:var(--chalk2);letter-spacing:.06em;text-transform:uppercase}
+.teams{font:700 26px/1 var(--cond);text-transform:uppercase}
+.teams i{font-style:normal;color:var(--chalk2);font-weight:500;padding:0 6px}
+.mini{border-radius:10px;background:#0D2819;border:1px solid var(--line)}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;font:700 12px/34px var(--mono);text-align:center}
+.split span{display:block}
+.edgecard{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.gauge text{font:700 46px var(--mono);fill:var(--chalk)}
+.gauge .s{font:500 12px var(--mono);fill:var(--chalk2);letter-spacing:.08em}
+.needle{transform-origin:200px 200px;animation:swing 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes swing{from{transform:rotate(-90deg)}}
+.legend{display:grid;gap:12px;margin-top:20px}
+.legend div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:10px;font:500 14px var(--mono)}
+.legend span{color:var(--chalk2)}
+.ledger{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:110px 1.4fr 1fr 70px 80px;gap:12px;align-items:center;background:var(--board2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:500 14px var(--mono)}
+.row .t{color:var(--chalk2);font-size:12px}
+.pill{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:6px 10px;border-radius:999px;text-align:center}
+.won{background:rgba(155,227,184,.15);color:var(--teal)}.lost{background:rgba(240,106,79,.15);color:var(--coral)}
+.sheet .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sw div{height:110px;border-radius:12px;border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font:600 11px var(--mono)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.types div{background:var(--board2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.types b{display:block;font:500 11px var(--mono);color:var(--chalk2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.marks{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
+.marks div{flex:1 1 200px;height:130px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font:400 12.5px var(--mono);color:var(--chalk2)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:920px){nav{display:none}.hero,.edgecard{grid-template-columns:1fr}.grid,.types{grid-template-columns:1fr}.sheet .sw{grid-template-columns:repeat(3,1fr)}
+ .row{grid-template-columns:1fr auto;}.row .t,.row .c{display:none}.score b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mockbar">DIRECTION B2 · TOUCHLINE IN GREEN · design mock, sample data marked † · <a href="../">compare all directions</a></div>
+<header><div class="wrap">
+ <a class="brand" href="#" aria-label="The House Edge">
+  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#0F2E1E" stroke="#1F4A33"/><path d="M10 33V19l12-9 12 9v14" fill="none" stroke="#F4F7F1" stroke-width="2.4" stroke-linejoin="round"/><circle cx="22" cy="26" r="5" fill="none" stroke="#F4F7F1" stroke-width="2"/><path d="M22 10v28" stroke="#F4F7F1" stroke-width="1.4" stroke-opacity=".5"/><circle cx="29" cy="22" r="3.2" fill="#F2B23A"/></svg>
+  <span class="word">The House<br><span>Edge</span></span>
+ </a>
+ <nav aria-label="Primary"><a href="#" aria-current="page">Today</a><a href="#">Forecasts</a><a href="#">Track record</a><a href="#">Method</a><a href="#">Lab notes</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+ <div class="hero">
+  <div>
+   <span class="tag">Model live · 239 open forecasts</span>
+   <h1>Read the game <span>before</span> it's played.</h1>
+   <p class="lede">We turn match data into probabilities you can see: where the goals are likely to come from, how often each result happens, and where the price is wrong.</p>
+   <div class="cta"><a class="btn primary" href="#">Today's board</a><a class="btn" href="#">How the model works</a></div>
+  </div>
+  <div class="board">
+   <svg viewBox="0 0 600 390" role="img" aria-label="Tactics board for Bayern München against Köln with probability zones showing where Bayern's chances are likely to come from">
+    <defs>
+     <radialGradient id="za"><stop offset="0" stop-color="#F2B23A" stop-opacity=".85"/><stop offset=".55" stop-color="#F2B23A" stop-opacity=".25"/><stop offset="1" stop-color="#F2B23A" stop-opacity="0"/></radialGradient>
+     <radialGradient id="zt"><stop offset="0" stop-color="#9BE3B8" stop-opacity=".7"/><stop offset=".6" stop-color="#9BE3B8" stop-opacity=".18"/><stop offset="1" stop-color="#9BE3B8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="20" y="20" width="560" height="350" rx="4" class="chalk"/>
+    <path d="M300 20v350" class="chalk"/><circle cx="300" cy="195" r="48" class="chalk"/>
+    <rect x="20" y="105" width="86" height="180" class="chalk"/><rect x="494" y="105" width="86" height="180" class="chalk"/>
+    <rect x="20" y="150" width="30" height="90" class="chalk"/><rect x="550" y="150" width="30" height="90" class="chalk"/>
+    <path d="M106 160a40 40 0 0 1 0 70M494 160a40 40 0 0 0 0 70" class="chalk"/>
+    <ellipse class="zone" cx="520" cy="195" rx="95" ry="80" fill="url(#za)"/>
+    <ellipse class="zone b" cx="455" cy="110" rx="70" ry="50" fill="url(#za)" opacity=".7"/>
+    <ellipse class="zone b" cx="90" cy="215" rx="70" ry="60" fill="url(#zt)"/>
+    <path class="arrow" d="M330 260C400 300 450 270 500 215"/>
+    <path class="arrow" d="M300 120C360 90 420 95 460 120"/>
+    <g class="dot"><circle cx="330" cy="260" r="6"/><circle cx="300" cy="120" r="6"/><circle cx="410" cy="190" r="6"/><circle cx="250" cy="200" r="6"/></g>
+    <g fill="none" stroke="#9BE3B8" stroke-width="2"><circle cx="470" cy="180" r="6"/><circle cx="480" cy="230" r="6"/><circle cx="505" cy="150" r="6"/><circle cx="455" cy="260" r="6"/></g>
+    <text class="lbl" x="520" y="60" text-anchor="middle">62% of Bayern's xG†</text>
+    <text class="lbl2" x="520" y="76" text-anchor="middle">from this zone</text>
+    <text class="lbl2" x="40" y="44">1. FC KÖLN</text><text class="lbl2" x="560" y="44" text-anchor="end">FC BAYERN →</text>
+   </svg>
+   <div class="score">
+    <div><small>Bayern win</small><b style="color:var(--amber)">73%</b></div>
+    <div><small>Draw</small><b>15%</b></div>
+    <div><small>Köln win</small><b style="color:var(--teal)">12%</b></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section><div class="wrap">
+ <div class="head"><div><h2>Today's board</h2><p class="sub">Highest-confidence calls across 15 competitions</p></div>
+  <div class="chips"><span class="chip on">All</span><span class="chip">Football</span><span class="chip">Basketball</span><span class="chip">60%+</span></div></div>
+ <div class="grid">
+  <article class="fx"><div class="fxm"><span>Bundesliga</span><span>Fri 20:30</span></div>
+   <div class="teams">Bayern <i>v</i> Köln</div>
+   <svg class="mini" viewBox="0 0 300 110" aria-hidden="true"><rect x="8" y="8" width="284" height="94" rx="3" class="chalk" stroke-width="1.4"/><path d="M150 8v94" class="chalk" stroke-width="1.4"/><ellipse cx="262" cy="55" rx="48" ry="34" fill="url(#za)"/></svg>
+   <div class="split"><span style="width:73%;background:var(--amber);color:#1A1307">73</span><span style="width:15%;background:#1F4A33">15</span><span style="width:12%;background:var(--teal);color:#0A2216">12</span></div>
+  </article>
+  <article class="fx"><div class="fxm"><span>Süper Lig</span><span>Sun 17:00</span></div>
+   <div class="teams">Trabzonspor <i>v</i> Eyüpspor</div>
+   <svg class="mini" viewBox="0 0 300 110" aria-hidden="true"><rect x="8" y="8" width="284" height="94" rx="3" class="chalk" stroke-width="1.4"/><path d="M150 8v94" class="chalk" stroke-width="1.4"/><ellipse cx="250" cy="40" rx="44" ry="30" fill="url(#za)"/><ellipse cx="60" cy="70" rx="30" ry="24" fill="url(#zt)"/></svg>
+   <div class="split"><span style="width:68%;background:var(--amber);color:#1A1307">68</span><span style="width:19%;background:#1F4A33">19†</span><span style="width:13%;background:var(--teal);color:#0A2216">13†</span></div>
+  </article>
+  <article class="fx"><div class="fxm"><span>Bundesliga</span><span>Sun 17:30</span></div>
+   <div class="teams">Werder <i>v</i> Hamburg</div>
+   <svg class="mini" viewBox="0 0 300 110" aria-hidden="true"><rect x="8" y="8" width="284" height="94" rx="3" class="chalk" stroke-width="1.4"/><path d="M150 8v94" class="chalk" stroke-width="1.4"/><ellipse cx="255" cy="62" rx="40" ry="30" fill="url(#za)"/><ellipse cx="50" cy="50" rx="34" ry="26" fill="url(#zt)"/></svg>
+   <div class="split"><span style="width:65%;background:var(--amber);color:#1A1307">65</span><span style="width:20%;background:#1F4A33">20†</span><span style="width:15%;background:var(--teal);color:#0A2216">15†</span></div>
+  </article>
+ </div>
+</div></section>
+
+<section><div class="wrap edgecard">
+ <div>
+  <h2>The edge meter</h2>
+  <p class="sub" style="font-size:17px;max-width:30em">The needle is the gap between our probability and the price. Amber means we think the market is short. Grey means no edge, and we say so.</p>
+  <div class="legend"><div><span>Model probability</span>73.0%</div><div><span>Market implied†</span>68.0%</div><div><span>Edge</span><b style="color:var(--amber)">+5.0 pts</b></div><div><span>Market tested against baseline</span>Yes</div></div>
+ </div>
+ <svg class="gauge" viewBox="0 0 400 250" role="img" aria-label="Edge meter showing plus 5 points">
+  <path d="M40 200a160 160 0 0 1 320 0" fill="none" stroke="#1F4A33" stroke-width="26" stroke-linecap="round"/>
+  <path d="M200 40a160 160 0 0 1 113 47" fill="none" stroke="#F2B23A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M87 87a160 160 0 0 1 113-47" fill="none" stroke="#5C7F6A" stroke-width="26"/>
+  <g class="needle" style="transform:rotate(30deg)"><path d="M200 200L200 64" stroke="#F4F7F1" stroke-width="4" stroke-linecap="round"/></g>
+  <circle cx="200" cy="200" r="10" fill="#F4F7F1"/>
+  <text x="200" y="245" text-anchor="middle">+5.0</text>
+  <text class="s" x="40" y="232" text-anchor="middle">−10</text><text class="s" x="360" y="232" text-anchor="middle">+10</text><text class="s" x="200" y="20" text-anchor="middle">0</text>
+ </svg>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><div><h2>Track record</h2><p class="sub">Every call logged before kickoff · Sunday 8 November</p></div><span class="chip">Export CSV</span></div>
+ <div class="ledger">
+  <div class="row"><span class="t">06 Nov 12:08</span><span>Cambuur 2–5 PSV</span><span class="c">Over 2.5 goals</span><span>79%</span><span class="pill won">Won</span></div>
+  <div class="row"><span class="t">06 Nov 12:08</span><span>Utrecht 2–3 NEC</span><span class="c">Over 2.5 goals</span><span>72%</span><span class="pill won">Won</span></div>
+  <div class="row"><span class="t">06 Nov 12:08</span><span>Monza 0–1 Atalanta</span><span class="c">Over 2.5 goals</span><span>67%</span><span class="pill lost">Lost</span></div>
+  <div class="row"><span class="t">06 Nov 12:08</span><span>Freiburg 2–0 Union</span><span class="c">Freiburg win</span><span>64%</span><span class="pill won">Won</span></div>
+  <div class="row"><span class="t">06 Nov 12:08</span><span>Genoa 1–2 Milan</span><span class="c">Over 8.5 corners</span><span>61%</span><span class="pill lost">Lost</span></div>
+ </div>
+</div></section>
+
+<section class="sheet"><div class="wrap">
+ <div class="head"><div><h2>Brand sheet</h2><p class="sub">Direction B · tactics board</p></div></div>
+ <div class="sw">
+  <div style="background:#0A2216">Board<br>#0A2216</div><div style="background:#0F2E1E">Board 2<br>#0F2E1E</div><div style="background:#F4F7F1;color:#0A2216">Chalk<br>#F4F7F1</div><div style="background:#F2B23A;color:#1A1307">Amber zone<br>#F2B23A</div><div style="background:#9BE3B8;color:#0A2216">Mint zone<br>#9BE3B8</div><div style="background:#F06A4F;color:#1A1307">Coral miss<br>#F06A4F</div>
+ </div>
+ <div class="types">
+  <div><b>Display · Barlow Condensed</b><span style="font:800 44px/.9 var(--cond);text-transform:uppercase">Read the game</span></div>
+  <div><b>Text · Barlow</b><span>Where the goals are likely to come from, and how often each result happens.</span></div>
+  <div><b>Numbers · JetBrains Mono</b><span style="font:700 40px/1 var(--mono)">73% +5.0</span></div>
+ </div>
+ <div class="marks">
+  <div style="background:#0A2216"><svg width="70" height="70" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#0F2E1E" stroke="#1F4A33"/><path d="M10 33V19l12-9 12 9v14" fill="none" stroke="#F4F7F1" stroke-width="2.4" stroke-linejoin="round"/><circle cx="22" cy="26" r="5" fill="none" stroke="#F4F7F1" stroke-width="2"/><path d="M22 10v28" stroke="#F4F7F1" stroke-width="1.4" stroke-opacity=".5"/><circle cx="29" cy="22" r="3.2" fill="#F2B23A"/></svg></div>
+  <div style="background:#F4F7F1"><svg width="70" height="70" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 33V19l12-9 12 9v14" fill="none" stroke="#0A2216" stroke-width="2.4" stroke-linejoin="round"/><circle cx="22" cy="26" r="5" fill="none" stroke="#0A2216" stroke-width="2"/><path d="M22 10v28" stroke="#0A2216" stroke-width="1.4" stroke-opacity=".5"/><circle cx="29" cy="22" r="3.2" fill="#D9921A"/></svg></div>
+  <div style="background:#0F2E1E"><span class="word" style="font-size:34px">The House <span>Edge</span></span></div>
+ </div>
+ <p class="sub" style="margin-top:16px">The mark: a house drawn as a pitch, halfway line through the door, with one amber dot, the edge.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>The House Edge publishes probabilities, not advice. 18+. If betting stops being fun, stop.</span><span>† Sample figures for this design mock.</span></div></footer>
+</body>
+</html>

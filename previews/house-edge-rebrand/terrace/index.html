@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terrace · The House Edge direction G</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&family=Overpass+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0C6B3A;--green2:#0A5A31;--deep:#062E1A;--white:#FFFFFF;--bone:#F3F5EF;--ink:#0B1C12;--ink2:#4F6457;--smoke:#E9EDE6;--flare:#FF5A1F;--gold:#E7B10A;--disp:'Archivo Black',Impact,sans-serif;--sans:'Archivo',system-ui,sans-serif;--mono:'Overpass Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flare);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mockbar{background:var(--deep);color:#fff;font:700 12px/1 var(--mono);text-align:center;padding:8px 16px}
+.mockbar a{color:var(--gold)}
+/* scarf strip */
+.scarf{height:38px;background:
+ repeating-linear-gradient(90deg,var(--green) 0 60px,var(--white) 60px 120px);
+ position:relative}
+.scarf::before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(45deg,rgba(0,0,0,.09) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.09) 0 2px,transparent 2px 6px)}
+.scarf::after{content:"THE HOUSE EDGE · THE HOUSE EDGE · THE HOUSE EDGE · THE HOUSE EDGE · THE HOUSE EDGE · THE HOUSE EDGE · THE HOUSE EDGE · THE HOUSE EDGE ·";position:absolute;inset:0;font:400 15px/38px var(--disp);letter-spacing:.2em;color:var(--deep);mix-blend-mode:difference;color:#fff;white-space:nowrap;overflow:hidden;animation:scroll 30s linear infinite}
+@keyframes scroll{to{text-indent:-1200px}}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 22px/0.95 var(--disp);text-transform:uppercase}
+nav{display:flex;gap:2px}
+nav a{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;padding:10px 14px;border:2px solid transparent}
+nav a[aria-current]{border-color:var(--ink);background:var(--white)}
+/* tifo */
+.stand{background:var(--deep);padding:40px 0 0;position:relative;overflow:hidden}
+.stand h1{color:#fff;font:400 clamp(40px,6vw,82px)/.92 var(--disp);text-transform:uppercase;text-align:center;letter-spacing:-.01em}
+.stand h1 span{color:var(--gold)}
+.stand .k{display:block;text-align:center;font:700 12px var(--mono);letter-spacing:.24em;color:#9DC4AC;margin-bottom:12px;text-transform:uppercase}
+.tifoWrap{position:relative;margin:28px auto 0;max-width:1100px;padding:0 24px}
+canvas{display:block;width:100%;height:auto;border-radius:6px 6px 0 0}
+.rail{height:16px;background:linear-gradient(#93A79A,#5E7266);margin:0 -24px}
+.caption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--white);border:3px solid var(--ink);border-top:none;padding:14px 18px;font:700 14px var(--mono)}
+.caption b{font:400 18px var(--disp);text-transform:uppercase}
+.lede{max-width:40em;margin:28px auto 0;text-align:center;color:var(--ink2);font-size:19px}
+section{padding:64px 0}
+h2{font:400 48px/.95 var(--disp);text-transform:uppercase}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.sh p{font:400 14px var(--mono);color:var(--ink2)}
+/* banners */
+.banners{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.banner{position:relative;background:var(--white);border:3px solid var(--ink);padding:0 0 16px;transform:rotate(var(--r));transition:transform .25s}
+.banner:hover{transform:rotate(0) translateY(-4px)}
+.banner::before,.banner::after{content:"";position:absolute;top:-12px;width:14px;height:22px;background:#B8C2BA;border:2px solid var(--ink);border-radius:3px}
+.banner::before{left:18px}.banner::after{right:18px}
+.flag{height:86px;display:grid;place-items:center;font:400 54px/1 var(--disp);color:#fff;background:repeating-linear-gradient(90deg,var(--green) 0 25%,var(--green2) 25% 50%);border-bottom:3px solid var(--ink)}
+.flag.w{background:var(--white);color:var(--green)}
+.bt{padding:14px 16px 0}
+.bt small{font:700 11px var(--mono);letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}
+.bt h3{font:400 24px/1.05 var(--disp);text-transform:uppercase;margin:6px 0}
+.bt p{font-size:15px;color:var(--ink2)}
+/* chant edge */
+.chant{background:var(--green);color:#fff;overflow:hidden}
+.chant .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.chant h2{color:#fff}
+.chant p{color:#CFE6D7;margin-top:12px;max-width:30em}
+.meter{background:var(--deep);border:3px solid #fff;padding:22px}
+.meter .row{display:grid;grid-template-columns:90px 1fr 54px;gap:12px;align-items:center;font:700 13px var(--mono);margin:10px 0}
+.crowd{height:34px;display:grid;grid-template-columns:repeat(25,1fr);gap:3px}
+.crowd i{border-radius:50% 50% 3px 3px;background:#1A4A31}
+.crowd i.up{background:#fff;animation:jump 1.2s ease-in-out infinite;animation-delay:calc(var(--d)*40ms)}
+.crowd.mk i.up{background:#9DC4AC;animation:none}
+@keyframes jump{50%{transform:translateY(-5px)}}
+.big{font:400 76px/1 var(--disp);color:var(--gold)}
+/* scoreboard */
+table{width:100%;border-collapse:collapse;background:var(--white);border:3px solid var(--ink);font:400 15px var(--mono)}
+th{text-align:left;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px;background:var(--ink);color:#fff}
+td{padding:12px;border-top:2px solid var(--smoke)}
+.won{background:var(--green);color:#fff;font-weight:700;padding:3px 8px}.lost{background:var(--flare);color:#fff;font-weight:700;padding:3px 8px}
+.tw{overflow-x:auto}
+.sheet{background:var(--white)}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sw div{border:3px solid var(--ink)}
+.sw .c{height:84px;border-bottom:3px solid var(--ink)}
+.sw p{padding:10px 12px;font-size:13px;line-height:1.4}
+.sw b{display:block;font:700 12.5px var(--mono)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.types div{border:3px solid var(--ink);padding:16px}
+.types em{display:block;font:normal 700 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink2);margin-bottom:8px}
+.marks{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+.marks div{flex:1 1 220px;height:140px;display:grid;place-items:center;border:3px solid var(--ink)}
+footer{background:var(--ink);color:#C8D6CD;padding:24px 0 36px;font:400 12.5px var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:920px){nav{display:none}.banners,.types{grid-template-columns:1fr}.chant .wrap{grid-template-columns:1fr}.sw{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mockbar">DIRECTION G · TERRACE · design mock, sample data marked † · <a href="../">compare all directions</a></div>
+<div class="scarf" aria-hidden="true"></div>
+<header><div class="wrap">
+ <a class="brand" href="#" aria-label="The House Edge">
+  <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" fill="#0C6B3A"/><g fill="#fff"><rect x="5" y="5" width="8" height="8"/><rect x="19" y="5" width="8" height="8"/><rect x="33" y="5" width="8" height="8"/><rect x="12" y="12" width="8" height="8" fill="#0A5A31"/><rect x="5" y="19" width="8" height="8"/><rect x="33" y="19" width="8" height="8"/><rect x="5" y="33" width="8" height="8"/><rect x="33" y="33" width="8" height="8"/><rect x="19" y="26" width="8" height="15" fill="#E7B10A"/></g><path d="M5 19L23 5l18 14" fill="none" stroke="#fff" stroke-width="3"/></svg>
+  <span>The House<br>Edge</span>
+ </a>
+ <nav aria-label="Primary"><a href="#" aria-current="page">Matchday</a><a href="#">Fixtures</a><a href="#">Results</a><a href="#">Method</a><a href="#">Lab notes</a></nav>
+</div></header>
+<main>
+<div class="stand">
+ <span class="k">Kick-off minus 4 days · Bundesliga · Bayern v Köln</span>
+ <h1>The whole stand<br>holds up <span>the number.</span></h1>
+ <div class="tifoWrap">
+  <canvas id="tifo" width="1100" height="380" role="img" aria-label="A crowd card display, thousands of green and white cards flipping to spell 73 percent, Bayern win"></canvas>
+  <div class="rail"></div>
+ </div>
+</div>
+<div class="wrap">
+ <div class="caption"><b>73% · Bayern win</b><span>Draw 15% · Köln win 12% · Over 2.5 goals 75.9%</span></div>
+ <p class="lede">Every home end has its tifo. Ours is made of probabilities: each card in the stand is one simulated match, flipped to gold when it ends the way we called it.</p>
+</div>
+
+<section><div class="wrap">
+ <div class="sh"><h2>On the banners today</h2><p>Strongest calls · logged before kickoff</p></div>
+ <div class="banners">
+  <article class="banner" style="--r:-1.2deg"><div class="flag">68%</div><div class="bt"><small>Süper Lig · Sun 17:00</small><h3>Trabzonspor v Eyüpspor</h3><p>Trabzonspor win. Draw 19%†, away 13%†.</p></div></article>
+  <article class="banner" style="--r:.8deg"><div class="flag w">65%</div><div class="bt"><small>Bundesliga · Sun 17:30</small><h3>Werder v Hamburg</h3><p>Werder win. A derby, and the model has no rivalry term.</p></div></article>
+  <article class="banner" style="--r:-.6deg"><div class="flag">64%</div><div class="bt"><small>Belgian Pro League · Sat 18:15</small><h3>Genk v La Louvière</h3><p>Genk win. Draw 21%†, away 15%†.</p></div></article>
+ </div>
+</div></section>
+
+<section class="chant"><div class="wrap">
+ <div><h2>Who's on their feet</h2><p>Our model and the market each fill a stand. The extra fans standing up on our side are the edge. If both stands match, nobody gets up and we don't call it.</p><div class="big">+5.0</div><p style="margin-top:0;font:700 13px var(--mono)">points · Bayern win</p></div>
+ <div class="meter" aria-label="Model 73 percent against market 68 percent">
+  <div class="row"><span>MODEL</span><div class="crowd" id="cm"></div><span>73%</span></div>
+  <div class="row"><span>MARKET†</span><div class="crowd mk" id="ck"></div><span>68%</span></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sh"><h2>Full-time scores</h2><p>Sunday 8 November</p></div>
+ <div class="tw"><table><thead><tr><th>Fixture</th><th>Call</th><th>Prob.</th><th>FT</th><th>Result</th></tr></thead><tbody>
+  <tr><td>Cambuur v PSV</td><td>Over 2.5 goals</td><td>79%</td><td>2–5</td><td><span class="won">WON</span></td></tr>
+  <tr><td>Utrecht v NEC</td><td>Over 2.5 goals</td><td>72%</td><td>2–3</td><td><span class="won">WON</span></td></tr>
+  <tr><td>Monza v Atalanta</td><td>Over 2.5 goals</td><td>67%</td><td>0–1</td><td><span class="lost">LOST</span></td></tr>
+  <tr><td>Freiburg v Union Berlin</td><td>Freiburg win</td><td>64%</td><td>2–0</td><td><span class="won">WON</span></td></tr>
+  <tr><td>Genoa v AC Milan</td><td>Over 8.5 corners</td><td>61%</td><td>1–2</td><td><span class="lost">LOST</span></td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="sheet"><div class="wrap">
+ <div class="sh"><h2>Brand sheet</h2><p>Direction G · terrace and tifo</p></div>
+ <div class="sw">
+  <div><div class="c" style="background:#0C6B3A"></div><p><b>Home green #0C6B3A</b>Primary. Scarf bars, tifo cards, banners.</p></div>
+  <div><div class="c" style="background:#FFFFFF"></div><p><b>Away white #FFFFFF</b>Primary. Scarf bars, cards, surfaces.</p></div>
+  <div><div class="c" style="background:#062E1A"></div><p><b>Stand green #062E1A</b>The stand behind the tifo, footer.</p></div>
+  <div><div class="c" style="background:#0A5A31"></div><p><b>Knit shadow #0A5A31</b>Second green for stripes and knit.</p></div>
+  <div><div class="c" style="background:#E7B10A"></div><p><b>Trophy gold #E7B10A</b>Accent. The headline number and the edge.</p></div>
+  <div><div class="c" style="background:#FF5A1F"></div><p><b>Flare orange #FF5A1F</b>Accent. Lost results and focus rings only.</p></div>
+  <div><div class="c" style="background:#F3F5EF"></div><p><b>Bone #F3F5EF</b>Page background.</p></div>
+  <div><div class="c" style="background:#0B1C12"></div><p><b>Ink #0B1C12</b>Text, heavy borders.</p></div>
+ </div>
+ <div class="types">
+  <div><em>Display · Archivo Black</em><span style="font:400 40px/.95 var(--disp);text-transform:uppercase">Hold up the number</span><p style="font-size:13px;color:var(--ink2);margin-top:8px">Banner-painted weight.</p></div>
+  <div><em>Text · Archivo</em><span>Each card in the stand is one simulated match.</span></div>
+  <div><em>Numbers · Overpass Mono</em><span style="font:700 40px/1 var(--mono)">73% +5.0</span></div>
+ </div>
+ <div class="marks">
+  <div style="background:#fff"><svg width="80" height="80" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" fill="#0C6B3A"/><g fill="#fff"><rect x="5" y="5" width="8" height="8"/><rect x="19" y="5" width="8" height="8"/><rect x="33" y="5" width="8" height="8"/><rect x="5" y="19" width="8" height="8"/><rect x="33" y="19" width="8" height="8"/><rect x="5" y="33" width="8" height="8"/><rect x="33" y="33" width="8" height="8"/><rect x="19" y="26" width="8" height="15" fill="#E7B10A"/></g><path d="M5 19L23 5l18 14" fill="none" stroke="#fff" stroke-width="3"/></svg></div>
+  <div style="background:repeating-linear-gradient(90deg,#0C6B3A 0 40px,#fff 40px 80px)"><span style="background:#062E1A;color:#fff;font:400 26px var(--disp);padding:8px 14px;text-transform:uppercase">The House Edge</span></div>
+  <div style="background:#062E1A"><span style="font:400 34px/.95 var(--disp);color:#fff;text-transform:uppercase;text-align:center">The House<br><span style="color:#E7B10A">Edge</span></span></div>
+ </div>
+ <p style="color:var(--ink2);margin-top:14px;font-size:15px">The mark: a house drawn in tifo cards, with a gold card for the door. The scarf bar works as a page divider.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>The House Edge publishes probabilities, not advice. 18+. If betting stops being fun, stop.</span><span>† Sample figures for this design mock.</span></div></footer>
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=document.getElementById('tifo'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,S=10,C=Math.floor(W/S),R=Math.floor(H/S);
+const off=document.createElement('canvas');off.width=C;off.height=R;const o=off.getContext('2d');
+o.fillStyle='#000';o.fillRect(0,0,C,R);o.fillStyle='#fff';o.textAlign='center';o.textBaseline='middle';o.font='900 30px Archivo Black, Arial Black, Impact, sans-serif';o.fillText('73%',C/2,R/2+2);
+const m=o.getImageData(0,0,C,R).data;
+const cells=[];for(let y=0;y<R;y++)for(let x=0;x<C;x++){const on=m[(y*C+x)*4]>120;const stripe=Math.floor(x/8)%2===0;cells.push({x,y,on,stripe,t:x*1.4+y*0.6+Math.random()*6})}
+function col(c,p){if(c.on)return p?'#E7B10A':'#0C6B3A';return c.stripe?(p?'#0C6B3A':'#0A5A31'):(p?'#FFFFFF':'#E9EDE6')}
+let t0=null;
+function frame(ts){if(!t0)t0=ts;const t=(ts-t0)/16;
+ ctx.fillStyle='#062E1A';ctx.fillRect(0,0,W,H);
+ for(const c of cells){const k=Math.max(0,Math.min(1,(t-c.t)/8));const sc=Math.abs(Math.cos(k*Math.PI));const p=k>.5;
+  const h=(S-2)*(reduce?1:(k<1?sc:1));ctx.fillStyle=col(c,reduce||p);ctx.fillRect(c.x*S+1,c.y*S+1+(S-2-h)/2,S-2,Math.max(h,.6));}
+ if(!reduce&&t<C*1.4+R*.6+20)requestAnimationFrame(frame)}
+const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){requestAnimationFrame(frame);io.disconnect()}});io.observe(cv);
+function crowd(id,n){document.getElementById(id).innerHTML=Array.from({length:25},(_,i)=>`<i class="${i<n?'up':''}" style="--d:${i}"></i>`).join('')}
+crowd('cm',18);crowd('ck',17);
+})();
+</script>
+</body>
+</html>
