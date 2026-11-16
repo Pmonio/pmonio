@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inbox · PMONIO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 18h48v32H8z' fill='%23f6f1e3' stroke='%232b2b2e' stroke-width='4'/%3E%3Cpath d='M8 18l24 18 24-18' fill='none' stroke='%23c2402a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#cfc6ae; --paper:#f6f1e3; --graphite:#2b2b2e; --lead:#56565c; --faint:#8a867b;
+  --rule:#c3d3e2; --margin:#e08a84; --accent:#c2402a; --ink:#2f4bb8; --marker:#fff06b; --card:#fffdf6;
+  --body:'Newsreader',Georgia,serif; --script:'Caveat',cursive; --marker-f:'Permanent Marker',cursive;
+  --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--desk);color:var(--graphite);font-family:var(--body);font-size:18px;line-height:1.55;min-height:100svh;padding:24px 16px 60px}
+a{color:var(--ink)}
+.sheet{max-width:880px;margin:0 auto;background:var(--paper);border-radius:4px 10px 10px 4px;box-shadow:0 2px 0 #0001,0 18px 40px -18px #0005;
+  padding:40px 40px 48px 104px;position:relative;min-height:70svh;
+  background-image:linear-gradient(90deg,transparent 78px,var(--margin) 78px,var(--margin) 80px,transparent 80px),
+    repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 14px}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lead)}
+h1{font-family:var(--marker-f);font-weight:400;font-size:clamp(44px,7vw,72px);line-height:1;margin:6px 0 4px}
+h1 .dot{color:var(--accent)}
+.sub{font-family:var(--script);font-size:24px;color:var(--lead);margin-bottom:26px}
+form.lock{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;max-width:520px}
+form.lock label{flex:1 1 240px}
+input{width:100%;font:inherit;font-family:var(--script);font-size:26px;background:transparent;border:0;border-bottom:2px solid var(--graphite);padding:2px 4px;color:var(--graphite);outline-offset:4px}
+button{font-family:var(--script);font-size:24px;font-weight:700;background:none;border:2px solid var(--graphite);border-radius:6px 3px 7px 4px;padding:2px 16px;cursor:pointer;color:var(--graphite)}
+button:hover{transform:rotate(-1.5deg)}
+.msg{font-family:var(--script);font-size:22px;color:var(--accent);min-height:30px;margin-top:10px}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.bar .count{font-family:var(--script);font-size:26px}
+.bar .count b{background:linear-gradient(transparent 45%,var(--marker) 45% 90%,transparent 90%)}
+.bar .sp{flex:1}
+.notes{display:grid;gap:22px}
+.note{background:var(--card);padding:18px 22px 16px;box-shadow:0 1px 0 #0001,0 8px 18px -12px #0006;position:relative;transform:rotate(var(--r,0deg))}
+.note::before{content:"";position:absolute;width:84px;height:22px;background:#f2e3a0bb;top:-10px;left:50%;margin-left:-42px;transform:rotate(-3deg);box-shadow:0 1px 2px #0002}
+.note .who{font-family:var(--script);font-size:28px;font-weight:700;line-height:1.1}
+.note .meta{font-family:var(--mono);font-size:12px;color:var(--lead);margin:4px 0 10px;display:flex;gap:14px;flex-wrap:wrap}
+.note .body{white-space:pre-wrap;overflow-wrap:anywhere}
+.note .acts{display:flex;gap:14px;margin-top:12px;align-items:center}
+.note .acts a{font-family:var(--script);font-size:22px;font-weight:700}
+.note .acts button{font-size:19px;padding:0 10px;border-width:1.5px;color:var(--accent);border-color:var(--accent)}
+.note.new .who::after{content:"new";font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:3px;padding:1px 6px;margin-left:10px;vertical-align:middle}
+.empty{font-family:var(--script);font-size:28px;color:var(--lead);padding:40px 0}
+.back{display:inline-block;margin-top:34px;font-family:var(--script);font-size:22px}
+@media (max-width:640px){ body{padding:12px 8px 40px} .sheet{padding:28px 18px 36px 46px;background-image:linear-gradient(90deg,transparent 30px,var(--margin) 30px,var(--margin) 32px,transparent 32px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)} }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="k">private · only you</div>
+  <h1>Inbox<span class="dot">.</span></h1>
+  <p class="sub">notes people left on the contact page</p>
+
+  <section id="lockView">
+    <form class="lock" id="lock">
+      <label><span class="k">password</span><input id="pw" type="password" autocomplete="current-password" required></label>
+      <button type="submit">open ✎</button>
+    </form>
+    <div class="msg" id="lockMsg" aria-live="polite"></div>
+  </section>
+
+  <section id="inboxView" hidden>
+    <div class="bar"><span class="count" id="count"></span><span class="sp"></span><button id="refresh" type="button">refresh ↻</button><button id="logout" type="button">lock 🔒</button></div>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <a class="back" href="/">← back to the notebook</a>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try{ return sessionStorage.getItem(k); }catch{ return null; } }, set(k,v){ try{ v==null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k,v); }catch{} } };
+const seenKey = "pmonio-inbox-seen";
+let pw = store.get("pmonio-inbox");
+
+async function api(method, q=""){
+  const r = await fetch("/api/notes" + q, { method, headers: { Authorization: "Bearer " + pw } });
+  if(r.status === 401) throw new Error("auth");
+  if(!r.ok) throw new Error("fail");
+  return r.json();
+}
+function when(iso){
+  const d = new Date(iso);
+  return d.toLocaleString(undefined, { weekday:"short", day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+}
+async function load(){
+  $("count").textContent = "reading…";
+  let data;
+  try{ data = await api("GET"); }
+  catch(e){
+    if(e.message === "auth"){ store.set("pmonio-inbox", null); pw = null; showLock("That password didn't open it. Try again."); return; }
+    $("count").textContent = "Couldn't load the notes. Try refresh."; return;
+  }
+  $("lockView").hidden = true; $("inboxView").hidden = false;
+  let seen = 0; try{ seen = +localStorage.getItem(seenKey) || 0; }catch{}
+  const n = data.notes.length;
+  $("count").innerHTML = n ? `<b>${data.total}</b> note${data.total===1?"":"s"}` : "";
+  $("notes").innerHTML = n ? data.notes.map((x,i)=>{
+    const t = +x.id.split("-")[0];
+    const subj = encodeURIComponent("Re: your note on pmonio.com");
+    return `<article class="note${t>seen?" new":""}" style="--r:${(i%3-1)*0.4}deg">
+      <div class="who">${esc(x.name)}</div>
+      <div class="meta"><span>${esc(when(x.at))}</span><span>${esc(x.email)}</span>${x.country?`<span>${esc(x.country)}</span>`:""}</div>
+      <div class="body">${esc(x.message)}</div>
+      <div class="acts"><a href="mailto:${esc(x.email)}?subject=${subj}">reply ✉</a><button type="button" data-del="${esc(x.id)}">delete</button></div>
+    </article>`; }).join("") : `<div class="empty">No notes yet. When someone writes to you, it lands here.</div>`;
+  const newest = Math.max(0, ...data.notes.map(x=>+x.id.split("-")[0]));
+  try{ if(newest) localStorage.setItem(seenKey, String(newest)); }catch{}
+}
+function showLock(msg=""){ $("inboxView").hidden = true; $("lockView").hidden = false; $("lockMsg").textContent = msg; $("pw").value = ""; $("pw").focus(); }
+
+$("lock").addEventListener("submit", e => { e.preventDefault(); pw = $("pw").value; if(!pw) return; $("lockMsg").textContent = "checking…"; store.set("pmonio-inbox", pw); load(); });
+$("refresh").onclick = load;
+$("logout").onclick = () => { store.set("pmonio-inbox", null); pw = null; showLock(); };
+$("notes").addEventListener("click", async e => {
+  const b = e.target.closest("[data-del]"); if(!b) return;
+  if(b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "sure? tap again"; setTimeout(()=>{ b.dataset.armed=""; b.textContent="delete"; }, 3000); return; }
+  b.disabled = true; b.textContent = "deleting…";
+  try{ await api("DELETE", "?id=" + encodeURIComponent(b.dataset.del)); b.closest(".note").remove(); }
+  catch{ b.disabled = false; b.textContent = "didn't delete, retry"; }
+});
+if(pw) load(); else showLock();
+</script>
+</body>
+</html>

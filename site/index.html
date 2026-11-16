@@ -215,6 +215,7 @@ form{display:grid;gap:16px}
 .field textarea{border:0;min-height:128px;line-height:32px;resize:vertical;background:repeating-linear-gradient(180deg,transparent 0 31px,var(--lead) 31px 32px);background-attachment:local}
 .field input:focus,.field textarea:focus{background-color:#fff06b33}
 .send{justify-self:start;font-family:var(--script);font-weight:700;font-size:26px;padding:4px 20px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .formnote{font-family:var(--script);font-size:22px;color:var(--ink);min-height:28px}
 .bigx{font-family:var(--script);font-size:40px;font-weight:700;text-decoration:none;color:var(--graphite);display:inline-block}
 .sign{font-family:var(--script);font-size:28px;margin-top:40px;color:var(--lead)}
@@ -398,6 +399,7 @@ form{display:grid;gap:16px}
           <form id="form" novalidate>
             <div class="field"><label for="f-name">your name</label><input id="f-name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="f-mail">your email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+            <div class="hp" aria-hidden="true"><label for="f-web">leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
             <div class="field"><label for="f-msg">your note</label><textarea id="f-msg" name="message" required></textarea></div>
             <button class="send sk" data-sk="box" type="submit">fold &amp; send ✈</button>
             <div class="formnote" id="formnote" aria-live="polite"></div>
@@ -502,7 +504,7 @@ const CV = {
   x: "https://x.com/I_am_patrimonio",
   email: "pmonio@pmonio.com",
   // Paste a form endpoint (e.g. Formspree) to switch the contact form on. Empty = form hidden.
-  formEndpoint: ""
+  formEndpoint: "/api/note"   // notes are saved privately; read them at pmonio.com/inbox
 };
 
 /* ---------- fill the pages ---------- */
@@ -869,6 +871,7 @@ $("printBtn").onclick = () => { pages.forEach(p=>prepare(p)); print(); };
 sizeDoodle();
 
 /* ---------- contact form: posts to CV.formEndpoint, or opens an email to CV.email ---------- */
+const formOpened = Date.now();
 $("form")?.addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, note = $("formnote");
@@ -881,11 +884,11 @@ $("form")?.addEventListener("submit", async e => {
   }
   note.textContent = "folding…";
   try{
-    const r = await fetch(CV.formEndpoint, {method:"POST", headers:{Accept:"application/json"}, body:new FormData(f)});
+    const r = await fetch(CV.formEndpoint, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+      body: JSON.stringify({name:f.name.value, email:f.email.value, message:f.message.value, website:f.website.value, t:formOpened})});
     if(!r.ok) throw 0;
-    const p = $("plane"); p.classList.remove("go"); void p.offsetWidth; p.classList.add("go");
-    f.reset(); note.textContent = "Sent! Your note is on its way.";
-  }catch{ note.textContent = "That didn't send. Please try again, or DM me on X."; }
+    fly(); f.reset(); note.textContent = "Sent! Your note is on its way.";
+  }catch{ note.textContent = `That didn't send. Please try again, or email ${CV.email}.`; }
 });
 
 /* ---------- open the notebook ---------- */
