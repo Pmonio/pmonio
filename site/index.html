@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PMONIO — field notebook</title>
-<meta name="description" content="PMONIO: builder and independent researcher. Live builds, experiments, study and content links, kept in a pencil notebook.">
+<meta name="description" content="PMONIO: builder and independent researcher. Current builds, experiments, study and content links, kept in a pencil notebook.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PMONIO — field notebook">
 <meta property="og:description" content="Curiosity is my compass. I research, build, and question everything.">
@@ -322,12 +322,12 @@ form{display:grid;gap:16px}
       <div class="pno">3</div>
     </section>
 
-    <!-- 4 LIVE BUILDS -->
-    <section class="page" data-id="builds" data-title="Live builds" data-tab="#b9e3a4">
+    <!-- 4 CURRENT BUILDS -->
+    <section class="page" data-id="builds" data-title="Current builds" data-tab="#b9e3a4">
       <div class="doodle sk" data-sk="doodle" data-d="bell" style="--r:5deg"><span class="cap">P(shipped) = 1</span></div>
       <div class="mnote" style="top:120px">out in<br>the wild</div>
-      <div class="label"><b>02</b> live builds</div>
-      <h2>Live builds</h2>
+      <div class="label"><b>02</b> current builds</div>
+      <h2>Current builds</h2>
       <p class="lead">Things that are out there right now. Tap one to visit it.</p>
       <div class="cards" id="builds"></div>
       <div class="pno">4</div>
@@ -436,12 +436,11 @@ const CV = {
   ],
   interests: ["human physiology", "healthcare", "artificial intelligence", "robotics", "financial systems", "sports analytics", "creative technology", "independent research"],
 
-  // LIVE BUILDS. "text" is optional: leave it "" to show just the name and link.
+  // CURRENT BUILDS. "text" is optional: leave it "" to show just the name and link.
   // art: edge | gem | med | book (the sketch drawn on the card)
   live: [
     { name: "The House Edge", url: "https://thehouseedge.app", art: "edge",
       text: "A probabilistic sports intelligence platform combining mathematical modelling, data analysis and forecasting." },
-    { name: "TLS Luxury", url: "https://tlsluxury.vercel.app", art: "gem", text: "" },
     { name: "Mediqit", url: "https://mediqit.com", art: "med",
       text: "Healthcare commerce focused on improving access to medical supplies and home diagnostic products." },
     { name: "PMONIO", url: "https://pmonio.com", art: "book",
@@ -478,7 +477,7 @@ const CV = {
     study: [
       // ["Title of a course, paper or book", "https://...", "why it's worth your time"],
     ],
-    builds: "live"   // "live" = reuse the live builds above. Or give your own list like the others.
+    builds: "live"   // "live" = reuse the current builds above. Or give your own list like the others.
   },
   now: [
     ["building", "The House Edge, Mediqit and Vanta Run, one experiment at a time."],
@@ -497,7 +496,7 @@ const host = u => u.replace(/^https?:\/\//,'').replace(/\/$/,'');
 $("name").innerHTML = esc(CV.name) + '<span class="dot">.</span>';
 $("what").textContent = CV.what;
 $("tagline").innerHTML = CV.tagline;
-$("livebar").innerHTML = `<span class="k">live now</span>` + CV.live.map(b=>`<a class="chip sk" data-sk="box" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)} ↗</a>`).join("");
+$("livebar").innerHTML = `<span class="k">current builds</span>` + CV.live.map(b=>`<a class="chip sk" data-sk="box" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)} ↗</a>`).join("");
 $("aboutText").innerHTML = CV.about.map(p=>`<p>${p}</p>`).join("") + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
 $("builds").innerHTML = CV.live.map(b=>`<a class="card" href="${esc(b.url)}" target="_blank" rel="noopener">
   <div class="shot sk" data-sk="shot" data-art="${b.art}" data-host="${esc(host(b.url))}"></div>
