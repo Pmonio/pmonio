@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/:page(hello|contents|about|builds|experiments|practice|notes|links|now|contact)", "destination": "/index.html" }
+  ]
+}

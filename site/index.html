@@ -8,8 +8,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="PMONIO — field notebook">
 <meta property="og:description" content="Curiosity is my compass. I research, build, and question everything.">
-<meta property="og:image" content="https://pmonio.vercel.app/og.png">
-<meta property="og:url" content="https://pmonio.vercel.app/">
+<meta property="og:image" content="https://pmonio.com/og.png">
+<meta property="og:url" content="https://pmonio.com/">
+<link rel="canonical" id="canon" href="https://pmonio.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@I_am_patrimonio">
 <meta name="theme-color" content="#cfc6ae">
@@ -316,7 +317,7 @@ form{display:grid;gap:16px}
       <div class="label"><b>01</b> about</div>
       <h2>Notes on me</h2>
       <div class="about-grid">
-        <figure class="portrait"><div class="tape"></div><img src="assets/portrait.jpg" alt="Pencil sketch portrait of PMONIO in a cap and round glasses" width="540" height="725"><figcaption>that's me ✎</figcaption></figure>
+        <figure class="portrait"><div class="tape"></div><img src="/assets/portrait.jpg" alt="Pencil sketch portrait of PMONIO in a cap and round glasses" width="540" height="725"><figcaption>that's me ✎</figcaption></figure>
         <div id="aboutText"></div>
       </div>
       <div class="pno">3</div>
@@ -730,7 +731,14 @@ drawFlip();
 const pages = [...document.querySelectorAll(".page")];
 const ids = pages.map(p=>p.dataset.id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let cur = -1, busy = false;
+let cur = -1, busy = false, pushNext = false;
+// clean URLs: pmonio.com/builds etc. Cover and the hello page both live at "/".
+const pathFor = i => i<=1 ? "/" : "/"+ids[i];
+const pageFromURL = () => {
+  const h = location.hash.slice(1), seg = location.pathname.replace(/^\/+|\/+$/g,"");
+  if(h && ids.includes(h)) return ids.indexOf(h);   // old #links still work
+  return seg && ids.includes(seg) ? ids.indexOf(seg) : -1;
+};
 
 // contents + tabs
 $("toc").innerHTML = pages.map((p,i)=> i>2 ? `<li><button data-go="${p.dataset.id}">${esc(p.dataset.title)}<span>p. ${i}</span></button></li>` : "").join("");
@@ -755,7 +763,10 @@ function after(){
   $("where").innerHTML = cur===0 ? "PMONIO" : `${esc(p.dataset.title)}<small>p. ${cur} of ${pages.length-1}</small>`;
   $("prevBtn").disabled = cur===0; $("nextBtn").disabled = cur===pages.length-1;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.go===p.dataset.id));
-  if(location.hash.slice(1) !== p.dataset.id) history.replaceState(null, "", cur===0 ? location.pathname : "#"+p.dataset.id);
+  const url = pathFor(cur);
+  if(location.pathname !== url || location.hash){ (pushNext ? history.pushState : history.replaceState).call(history, {page:cur}, "", url); }
+  pushNext = true;
+  $("canon").href = "https://pmonio.com" + url;
   document.title = cur<=1 ? "PMONIO — field notebook" : `${p.dataset.title} · PMONIO`;
   settle(p, cur); redrawDoodles();
 }
@@ -794,7 +805,8 @@ let tx=0, ty=0;
 $("book").addEventListener("touchstart", e=>{ if(pen) return; tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
 $("book").addEventListener("touchend", e=>{ if(pen) return; const t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
   if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.6) (dx<0?next:prev)(); }, {passive:true});
-addEventListener("hashchange", ()=>{ const i = ids.indexOf(location.hash.slice(1)); if(i>=0) goTo(i); });
+addEventListener("popstate", ()=>{ const i = pageFromURL(); pushNext = false; goTo(i>=0 ? i : 1); if(i===cur || busy) pushNext = true; });
+addEventListener("hashchange", ()=>{ const i = pageFromURL(); if(i>=0){ pushNext = false; goTo(i); } });
 let rt; addEventListener("resize", ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ if(cur>=0) prepare(pages[cur]); sizeDoodle(); }, 200); });
 
 /* ---------- doodle on the page (kept per page) ---------- */
@@ -830,7 +842,7 @@ $("form")?.addEventListener("submit", async e => {
 
 /* ---------- open the notebook ---------- */
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>{
-  const start = ids.indexOf(location.hash.slice(1));
+  const start = pageFromURL();
   if(start > 0){ goTo(start, false); return; }
   goTo(0, false);
   setTimeout(()=>{ if(cur===0) next(); }, reduced ? 0 : 1300);
