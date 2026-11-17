@@ -114,7 +114,7 @@ const WAYS=[
 let uid=0;
 function mark(size,w,inv=false){const bg=inv?w.ink:w.bg,fg=inv?w.bg:w.ink,cut=w.cut,id='m'+(++uid),small=size<=20;
  return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><defs><clipPath id="${id}a"><path d="M0 0H48V17L0 31Z"/></clipPath><clipPath id="${id}b"><path d="M0 31L48 17V48H0Z"/></clipPath></defs><rect width="48" height="48" rx="11" fill="${bg}"/>
- <g font-family="Anton,Impact,sans-serif" font-size="${small?40:30}" fill="${fg}" text-anchor="middle"><text x="${small?23:24}" y="${small?41:36}" clip-path="url(#${id}a)">${small?'E':'HE'}</text><text x="${small?26:27}" y="${small?42.8:37.6}" clip-path="url(#${id}b)">${small?'E':'HE'}</text></g><path d="M-2 31.6L50 16.4" stroke="${inv&&cut===w.bg?w.ink:cut}" stroke-width="${small?3.4:2.6}"/></svg>`}
+ <g font-family="Anton,Impact,sans-serif" font-size="${small?27:25}" fill="${fg}" text-anchor="middle" letter-spacing="${small?-.4:0}"><text x="23" y="${small?35.5:34.5}" clip-path="url(#${id}a)">THE</text><text x="25.6" y="${small?36.8:35.8}" clip-path="url(#${id}b)">THE</text></g><path d="M-2 31.6L50 16.4" stroke="${inv&&cut===w.bg?w.ink:cut}" stroke-width="${small?3.4:2.6}"/></svg>`}
 const host=document.getElementById('ways'),tpl=document.getElementById('tpl');
 for(const w of WAYS){const n=tpl.content.cloneNode(true),s=n.querySelector('section');s.id=w.key;
  for(const k of ['bg','ink','cut','hi','panel','rule','siteHi'])s.style.setProperty('--'+k,w[k]);
