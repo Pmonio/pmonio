@@ -455,6 +455,8 @@ const CV = {
       text: "A probabilistic sports intelligence platform combining mathematical modelling, data analysis and forecasting." },
     { name: "Mediqit", url: "https://mediqit.com", art: "med",
       text: "Healthcare commerce focused on improving access to medical supplies and home diagnostic products." },
+    { name: "Clerkit", url: "https://clerk-it-nine.vercel.app", art: "clerk",
+      text: "A clerking companion for medical students: write up patient cases on your phone, even with no signal on the ward." },
     { name: "PMONIO", url: "https://pmonio.com", art: "book",
       text: "My personal digital home for research, experiments, writing and creative work. You're holding it." }
   ],
@@ -636,6 +638,13 @@ const ART = {
     add(s, line(w*.39,Y(.44),w*.39,Y(.7),.6),{w:5,c:C("--accent")}); add(s, line(w*.31,Y(.57),w*.47,Y(.57),.6),{w:5,c:C("--accent")});
     add(s, line(w*.8,Y(.2),w*.8,Y(.66),.4),{w:7}); add(s, line(w*.8,Y(.2),w*.8,Y(.66),.4),{w:4,c:"#fffdf5"}); add(s, ellipse(w*.8,Y(.72),15,15),{w:2});
     add(s, line(w*.8,Y(.45),w*.8,Y(.7),.2),{w:3,c:C("--accent")});
+  },
+  clerk(s,w,h,y0=0){ // clipboard with case lines and a heartbeat
+    const H=h-y0, Y=v=>y0+H*v;
+    twice(s, rect(w*.3,Y(.14),w*.4,H*.76,1),{w:2});
+    twice(s, rect(w*.42,Y(.08),w*.16,H*.1,.5),{w:2});
+    [.34,.44,.54].forEach((v,i)=>add(s, line(w*.36,Y(v),w*(i===2?.52:.64),Y(v),.5),{w:1.5,c:C("--lead")}));
+    add(s, poly([[w*.35,Y(.72)],[w*.43,Y(.72)],[w*.47,Y(.6)],[w*.52,Y(.84)],[w*.56,Y(.72)],[w*.65,Y(.72)]],.5),{w:2.4,c:C("--accent")});
   },
   book(s,w,h,y0=0){
     const H=h-y0, Y=v=>y0+H*v;
