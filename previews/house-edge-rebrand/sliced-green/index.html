@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The House Edge · Sliced in green</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 'Space Grotesk',system-ui,sans-serif;background:#F4F7F2;color:#0A3D20;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid #19C25B;outline-offset:3px}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;background:#0A3D20;color:#fff;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.04em}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{padding:8px 12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.intro{padding:52px 20px 36px;max-width:1200px;margin:0 auto}
+.intro h1{font:400 clamp(44px,8vw,104px)/.88 'Anton',sans-serif;text-transform:uppercase}
+.intro p{color:#3E6650;max-width:40em;margin-top:14px;font-size:17px}
+section.c{padding:60px 20px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink)}
+.in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.in>*{min-width:0}
+.num{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.c h2{font:400 clamp(40px,6vw,78px)/.9 'Anton',sans-serif;text-transform:uppercase;margin:8px 0 14px}
+.c p.idea{font-size:17px;max-width:30em;opacity:.88}
+.rec{display:inline-block;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:6px 10px;border-radius:999px;vertical-align:middle;margin-left:12px;background:var(--cut);color:#fff}
+.sw{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.sw span{display:inline-flex;align-items:center;gap:8px;font:400 12px 'JetBrains Mono',monospace;padding:6px 10px 6px 6px;border-radius:999px;background:var(--panel);border:1px solid var(--rule)}
+.sw i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.stage{min-height:360px;display:grid;place-items:center}
+.cut{position:relative;display:inline-block;font:400 clamp(70px,12.5vw,168px)/.84 'Anton',sans-serif;text-transform:uppercase;color:var(--ink)}
+.cut .a,.cut .b{display:block}
+.cut .a{clip-path:polygon(0 0,100% 0,100% 34%,0 64%)}
+.cut .b{position:absolute;inset:0;clip-path:polygon(0 64%,100% 34%,100% 100%,0 100%);transition:transform .9s cubic-bezier(.2,1.6,.3,1) .3s}
+.cut.go .b{transform:translate(.13em,.05em)}
+.cut .b .edge{color:var(--hi)}
+.cut svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cut line{stroke:var(--cut);stroke-width:7;vector-effect:non-scaling-stroke;stroke-dasharray:2000;stroke-dashoffset:2000;transition:stroke-dashoffset .5s ease-in}
+.cut.go line{stroke-dashoffset:0}
+.replay{margin-top:24px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:700 13px 'JetBrains Mono',monospace;cursor:pointer}
+.kit{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kit>div{border-radius:16px;padding:16px;min-height:92px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--rule)}
+.kit .wide{grid-column:1/-1;justify-content:flex-start}
+.kit small{font:400 11px 'JetBrains Mono',monospace;opacity:.7;display:block;text-align:center;margin-top:4px}
+.icons{display:flex;align-items:flex-end;gap:14px}.icons figure{display:flex;flex-direction:column;align-items:center}
+.wm{font:400 30px/1 'Anton',sans-serif;text-transform:uppercase;white-space:nowrap}
+.wm b{font-weight:400;color:var(--hi)}
+.inv{background:var(--ink)!important;color:var(--bg)}
+.inv .wm b{color:var(--bg);opacity:.75}
+.mock{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--rule)}
+.mock .hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#F5F8F3;color:#0B1F14;flex-wrap:wrap}
+.mock .hdr .wm{font-size:24px}
+.mock .hdr .wm b{color:var(--siteHi)}
+.pill{display:flex;gap:2px;background:#fff;border:1px solid #D3DED6;border-radius:12px;padding:3px;font-size:13px;font-weight:500}
+.pill span{padding:7px 10px;border-radius:9px}.pill span:first-child{background:#0B1F14;color:#fff}
+.social{aspect-ratio:1200/630;background:var(--bg);color:var(--ink);padding:5%;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-top:1px solid var(--rule)}
+.social .t{position:relative;font:400 clamp(26px,4.4vw,58px)/.86 'Anton',sans-serif;text-transform:uppercase;max-width:12em}
+.social .t .a{display:block;clip-path:polygon(0 0,100% 0,100% 38%,0 62%)}
+.social .t .b{position:absolute;inset:0;clip-path:polygon(0 62%,100% 38%,100% 100%,0 100%);transform:translate(.1em,.04em)}
+.social .t em{font-style:normal;color:var(--hi)}
+.social .bot{display:flex;justify-content:space-between;gap:12px;font:400 clamp(9px,1.1vw,13px) 'JetBrains Mono',monospace;opacity:.8}
+.social .cut.sm{font-size:clamp(34px,6vw,76px);line-height:.86;align-self:flex-start}.social .cut.sm em{font-style:normal;color:var(--hi)}.social .cut.sm line{stroke-dashoffset:0;stroke-width:4}.social .cut.sm .b{transition:none}
+.social .slash{position:absolute;left:-5%;right:-5%;top:50%;height:6px;background:var(--cut);transform:rotate(-12deg)}
+@media (max-width:900px){.in{grid-template-columns:1fr;gap:16px}.stage{min-height:300px}}
+@media (max-width:520px){.bar{position:static}section.c{padding:44px 16px}.kit{grid-template-columns:1fr}.wm{font-size:25px}.pill{display:none}}
+@media (prefers-reduced-motion:reduce){.cut .b,.cut line{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><span>SLICED · GREEN AND WHITE · preview only</span><nav aria-label="Colourways"><a href="#pitch">1 Pitch</a><a href="#chalk">2 Chalk</a><a href="#night">3 Floodlit</a><a href="../logos-3/#slice">Original</a><a href="../">All directions</a></nav></div>
+<div class="intro">
+ <h1>Sliced, in green and white</h1>
+ <p>The same idea, with the type cut by one diagonal blade and the lower half slipping along it, in three green-and-white colourways. Each one comes with the favicon, the app icon, the site header and a link preview.</p>
+</div>
+<main id="ways"></main>
+
+<template id="tpl">
+<section class="c"><div class="in">
+ <div style="text-align:center">
+  <div class="stage"><div class="cut"><span class="a">The<br>House<br>Edge</span><span class="b" aria-hidden="true">The<br>House<br><span class="edge">Edge</span></span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="-4" y1="65.2" x2="104" y2="32.8"/></svg></div></div>
+  <button class="replay" type="button">▶ Play again</button>
+ </div>
+ <div>
+  <span class="num" data-f="num"></span>
+  <h2 data-f="name"></h2>
+  <p class="idea" data-f="idea"></p>
+  <div class="sw" data-f="sw"></div>
+  <div class="kit">
+   <div class="wide" data-f="lock"></div>
+   <div class="wide inv" data-f="lockinv"></div>
+   <div><div class="icons" data-f="icons"></div></div>
+   <div data-f="app"></div>
+  </div>
+  <div class="mock"><div class="hdr" data-f="hdr"></div><div class="social" data-f="social"></div></div>
+ </div>
+</div></section>
+</template>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const WAYS=[
+ {key:'pitch',num:'Colourway 1',name:'Pitch',rec:true,bg:'#128C45',ink:'#FFFFFF',cut:'#062E1A',hi:'#FFFFFF',panel:'#0F7A3C',rule:'#2AA35C',siteHi:'#128C45',
+  idea:'White type on bright pitch green, cut by a dark-green groove, like a line scored into the turf. This is the loudest and the most "stadium" of the three.',
+  sw:[['#128C45','Pitch green'],['#FFFFFF','White'],['#062E1A','Groove']]},
+ {key:'chalk',num:'Colourway 2',name:'Chalk',bg:'#F7F9F4',ink:'#0B4D2A',cut:'#19C25B',hi:'#19C25B',panel:'#FFFFFF',rule:'#D6E4DA',siteHi:'#19A04C',
+  idea:'Deep green type on chalk white, cut by a bright green blade, with the slipped "Edge" picking up the same green. It\'s calm and clean, and it suits the light preview site.',
+  sw:[['#F7F9F4','Chalk'],['#0B4D2A','Deep green'],['#19C25B','Blade green']]},
+ {key:'night',num:'Colourway 3',name:'Floodlit',bg:'#062E1A',ink:'#FFFFFF',cut:'#2BE07A',hi:'#2BE07A',panel:'#0A3D23',rule:'#145A35',siteHi:'#128C45',
+  idea:'White type on a night-match green, cut by an electric green line that glows like a floodlit pitch marking. It\'s the most dramatic, and great for share images.',
+  sw:[['#062E1A','Night green'],['#FFFFFF','White'],['#2BE07A','Floodlight green']]}
+];
+let uid=0;
+function mark(size,w,inv=false){const bg=inv?w.ink:w.bg,fg=inv?w.bg:w.ink,cut=w.cut,id='m'+(++uid),small=size<=20;
+ return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><defs><clipPath id="${id}a"><path d="M0 0H48V17L0 31Z"/></clipPath><clipPath id="${id}b"><path d="M0 31L48 17V48H0Z"/></clipPath></defs><rect width="48" height="48" rx="11" fill="${bg}"/>
+ <g font-family="Anton,Impact,sans-serif" font-size="${small?40:30}" fill="${fg}" text-anchor="middle"><text x="${small?23:24}" y="${small?41:36}" clip-path="url(#${id}a)">${small?'E':'HE'}</text><text x="${small?26:27}" y="${small?42.8:37.6}" clip-path="url(#${id}b)">${small?'E':'HE'}</text></g><path d="M-2 31.6L50 16.4" stroke="${inv&&cut===w.bg?w.ink:cut}" stroke-width="${small?3.4:2.6}"/></svg>`}
+const host=document.getElementById('ways'),tpl=document.getElementById('tpl');
+for(const w of WAYS){const n=tpl.content.cloneNode(true),s=n.querySelector('section');s.id=w.key;
+ for(const k of ['bg','ink','cut','hi','panel','rule','siteHi'])s.style.setProperty('--'+k,w[k]);
+ const f=x=>n.querySelector(`[data-f="${x}"]`);
+ f('num').textContent=w.num;f('name').innerHTML=w.name+(w.rec?'<span class="rec">RECOMMENDED</span>':'');f('idea').textContent=w.idea;
+ f('sw').innerHTML=w.sw.map(([c,l])=>`<span><i style="background:${c}"></i>${l} ${c}</span>`).join('');
+ f('lock').innerHTML=`<span style="display:flex;align-items:center;gap:12px">${mark(44,w)}<span class="wm">The House <b>Edge</b></span></span>`;
+ f('lockinv').innerHTML=`<span style="display:flex;align-items:center;gap:12px">${mark(44,w,true)}<span class="wm">The House <b>Edge</b></span></span>`;
+ f('icons').innerHTML=[16,32,48].map(z=>`<figure>${mark(z,w)}<small>${z}px</small></figure>`).join('');
+ f('app').innerHTML=`<div style="text-align:center">${mark(64,w)}<small>app icon</small></div>`;
+ f('hdr').innerHTML=`<span style="display:flex;align-items:center;gap:10px">${mark(36,w)}<span class="wm">The House <b>Edge</b></span></span><span class="pill"><span>Edge of the Day</span><span>Match Centre</span><span>Results</span></span>`;
+ f('social').innerHTML=`<span style="display:flex;align-items:center;gap:10px">${mark(36,w,true)}<span class="wm" style="font-size:clamp(16px,2vw,24px)">The House <b>Edge</b></span></span><div class="cut go sm"><span class="a">Bayern<br><em>73%</em></span><span class="b" aria-hidden="true">Bayern<br><em>73%</em></span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="-4" y1="65.2" x2="104" y2="32.8"/></svg></div><div class="bot"><span>Every match. A calculated view.</span><span>thehouseedge.app</span></div>`;
+ const cut=n.querySelector('.cut');n.querySelector('.replay').addEventListener('click',()=>play(cut));
+ host.append(n)}
+function play(c){c.classList.remove('go');void c.offsetWidth;setTimeout(()=>c.classList.add('go'),reduce?0:200)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target.querySelector('.cut'));io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('section.c').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
