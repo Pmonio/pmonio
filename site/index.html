@@ -153,6 +153,12 @@ svg text{font-family:var(--script);fill:var(--lead)}
 .about-grid{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start}
 .portrait{position:relative;width:240px;background:#fffdf6;padding:12px 12px 44px;transform:rotate(-3deg);box-shadow:0 12px 24px -8px #0004,0 1px 3px #0002;margin-top:8px}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:540/725;object-fit:cover;mix-blend-mode:multiply}
+/* two portraits that slowly crossfade; reduced motion keeps the first one still */
+.portrait .ph{position:relative}
+.portrait .ph img{animation:ph-a 12s ease-in-out 3s infinite}
+.portrait .ph .alt{position:absolute;inset:0;height:100%;opacity:0;animation-name:ph-b}
+@keyframes ph-a{0%,38%{opacity:1}50%,88%{opacity:0}100%{opacity:1}}
+@keyframes ph-b{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
 .portrait figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--script);font-size:22px}
 .about p{margin-bottom:12px}
 .realname{font-family:var(--script);font-size:32px;font-weight:700;line-height:1}
@@ -325,7 +331,7 @@ form{display:grid;gap:16px}
       <div class="label"><b>01</b> about</div>
       <h2>Notes on me</h2>
       <div class="about-grid">
-        <figure class="portrait"><div class="tape"></div><img src="/assets/portrait.jpg" alt="Pencil sketch portrait of PMONIO in a cap and round glasses" width="540" height="725"><figcaption>that's me ✎</figcaption></figure>
+        <figure class="portrait"><div class="tape"></div><div class="ph"><img src="/assets/portrait.jpg" alt="Pencil sketch portrait of PMONIO in a cap and round glasses" width="540" height="725"><img class="alt" src="/assets/portrait-2.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"></div><figcaption>that's me ✎</figcaption></figure>
         <div id="aboutText"></div>
       </div>
       <div class="pno">3</div>
