@@ -153,12 +153,11 @@ svg text{font-family:var(--script);fill:var(--lead)}
 .about-grid{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start}
 .portrait{position:relative;width:240px;background:#fffdf6;padding:12px 12px 44px;transform:rotate(-3deg);box-shadow:0 12px 24px -8px #0004,0 1px 3px #0002;margin-top:8px}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:540/725;object-fit:cover;mix-blend-mode:multiply}
-/* two portraits that slowly crossfade; reduced motion keeps the first one still */
-.portrait .ph{position:relative}
-.portrait .ph img{animation:ph-a 12s ease-in-out 3s infinite}
-.portrait .ph .alt{position:absolute;inset:0;height:100%;opacity:0;animation-name:ph-b}
-@keyframes ph-a{0%,38%{opacity:1}50%,88%{opacity:0}100%{opacity:1}}
-@keyframes ph-b{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+/* two portraits, each redrawn by a pencil in turn (line art first, then shading); reduced motion keeps the first one still */
+.portrait .ph{position:relative;aspect-ratio:540/725}
+.portrait .ph img{position:absolute;inset:0;height:100%;mix-blend-mode:normal;opacity:0}
+.portrait .ph img.full.a{opacity:1}
+.portrait .ph .phpencil{position:absolute;width:44px;height:44px;left:0;top:0;margin:-40px 0 0 -4px;opacity:0;pointer-events:none;z-index:9}
 .portrait figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--script);font-size:22px}
 .about p{margin-bottom:12px}
 .realname{font-family:var(--script);font-size:32px;font-weight:700;line-height:1}
@@ -331,7 +330,7 @@ form{display:grid;gap:16px}
       <div class="label"><b>01</b> about</div>
       <h2>Notes on me</h2>
       <div class="about-grid">
-        <figure class="portrait"><div class="tape"></div><div class="ph"><img src="/assets/portrait.jpg" alt="Pencil sketch portrait of PMONIO in a cap and round glasses" width="540" height="725"><img class="alt" src="/assets/portrait-2.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"></div><figcaption>that's me ✎</figcaption></figure>
+        <figure class="portrait"><div class="tape"></div><div class="ph" id="ph"><img class="full a" src="/assets/portrait.jpg" alt="Pencil sketch portrait of PMONIO in a cap and round glasses" width="540" height="725"><img class="full b" src="/assets/portrait-2.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"><img class="line a" src="/assets/portrait-line.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"><img class="line b" src="/assets/portrait-2-line.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"><svg class="phpencil" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(40 32 32)"><rect x="27" y="4" width="10" height="40" fill="#f2b632" stroke="#2b2b2e" stroke-width="2"/><rect x="27" y="0" width="10" height="6" fill="#e58a8a" stroke="#2b2b2e" stroke-width="2"/><path d="M27 44 L32 60 L37 44Z" fill="#f3d9a8" stroke="#2b2b2e" stroke-width="2"/><path d="M30.5 54 L32 60 L33.5 54Z" fill="#2b2b2e"/></g></svg></div><figcaption>that's me ✎</figcaption></figure>
         <div id="aboutText"></div>
       </div>
       <div class="pno">3</div>
@@ -897,6 +896,41 @@ $("form")?.addEventListener("submit", async e => {
     fly(); f.reset(); note.textContent = "Sent! Your note is on its way.";
   }catch{ note.textContent = `That didn't send. Please try again, or email ${CV.email}.`; }
 });
+
+/* ---------- portrait: a pencil redraws each picture in turn ---------- */
+(function(){
+  const ph = $("ph"); if(!ph || reduced || !ph.animate) return;
+  const q = c => ph.querySelector(c), pencil = q(".phpencil");
+  const L = { a:{full:q(".full.a"), line:q(".line.a")}, b:{full:q(".full.b"), line:q(".line.b")} };
+  const ROWS = 9, DRAW = 1300, SHADE = 450, HOLD = 1900;
+  let showing = "a", z = 1;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function draw(to){
+    const from = showing, n = L[to], w = ph.clientWidth, h = ph.clientHeight;
+    n.line.style.zIndex = ++z; n.full.style.zIndex = ++z;
+    n.full.style.opacity = 0; n.line.style.opacity = 1;
+    // line art appears row by row, as if a pencil is scribbling it in
+    n.line.animate([{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)"}], {duration:DRAW, easing:`steps(${ROWS}, end)`, fill:"forwards"});
+    const path = []; for(let k=0;k<ROWS;k++){ const y = h*(k+.5)/ROWS; path.push({transform:`translate(${k%2?w:0}px,${y}px)`},{transform:`translate(${k%2?0:w}px,${y}px)`}); }
+    pencil.style.opacity = 1;
+    await pencil.animate(path, {duration:DRAW, easing:"linear"}).finished;
+    pencil.style.opacity = 0;
+    // then the shading comes in on top
+    await n.full.animate([{opacity:0},{opacity:1}], {duration:SHADE, easing:"ease-out", fill:"forwards"}).finished;
+    n.full.style.opacity = 1; n.line.style.opacity = 0;
+    L[from].full.getAnimations().forEach(x=>x.cancel()); L[from].full.style.opacity = 0;
+    n.line.getAnimations().forEach(x=>x.cancel());
+    showing = to;
+  }
+  async function loop(){
+    await wait(1500);
+    for(;;){
+      if(!document.hidden && ph.offsetParent){ await draw(showing === "a" ? "b" : "a"); }
+      await wait(HOLD);
+    }
+  }
+  loop();
+})();
 
 /* ---------- open the notebook ---------- */
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>{
