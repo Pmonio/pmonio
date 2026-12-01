@@ -1,0 +1,27 @@
+{
+  "rewrites": [
+    {
+      "source": "/:page(hello|contents|about|builds|experiments|practice|notes|links|now|contact)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/inbox",
+      "destination": "/inbox.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/inbox(.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}
