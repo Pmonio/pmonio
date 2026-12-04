@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ledger · The House Edge direction A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7F9F4;--paper2:#E6EEE7;--ink:#0F2A1C;--ink2:#4A5F51;--rule:#C6D5CA;--red:#0E7A43;--green:#C9A227;--serif:'Fraunces',Georgia,serif;--body:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mockbar{background:var(--ink);color:var(--paper);font:500 12px/1 var(--mono);letter-spacing:.06em;text-align:center;padding:8px 16px}
+.mockbar a{color:#F2C14E}
+header{border-bottom:2px solid var(--ink)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0 14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:40px;height:40px}
+.word{font-family:var(--serif);font-weight:800;font-size:26px;letter-spacing:-.01em;line-height:1}
+.word small{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
+nav{display:flex;gap:26px;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:var(--red)}
+.dateline{display:flex;justify-content:space-between;font:400 12px/1 var(--mono);color:var(--ink2);border-top:1px solid var(--rule);padding:9px 0;letter-spacing:.04em}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:64px 0 56px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(44px,6.4vw,84px);line-height:.96;letter-spacing:-.025em;margin:18px 0 22px}
+h1 em{font-style:italic;font-weight:400}
+.lede{font-size:21px;color:var(--ink2);max-width:30em}
+.stats{display:flex;gap:36px;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+.stats b{display:block;font:600 30px/1 var(--mono);letter-spacing:-.02em}
+.stats span{font:400 12px/1.3 var(--mono);color:var(--ink2);text-transform:uppercase;letter-spacing:.08em}
+figure{background:#FFFFFF;border:1px solid var(--rule);padding:22px 22px 16px;box-shadow:6px 6px 0 var(--paper2)}
+figcaption{font:400 13px/1.45 var(--mono);color:var(--ink2);margin-top:12px}
+figcaption b{color:var(--ink)}
+.cal .diag{stroke:var(--ink2);stroke-dasharray:3 4}
+.cal .line{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.4s .4s ease forwards}
+.cal circle{fill:var(--paper);stroke:var(--red);stroke-width:2;opacity:0;animation:pop .3s ease forwards}
+.cal text{font:400 11px var(--mono);fill:var(--ink2)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px}
+h2{font-family:var(--serif);font-weight:600;font-size:36px;letter-spacing:-.015em}
+.sechead p{font:400 13px var(--mono);color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{perspective:1200px;min-height:330px;cursor:pointer}
+.inner{position:relative;height:100%;min-height:330px;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#FFFFFF;border:1px solid var(--ink);padding:20px;display:flex;flex-direction:column}
+.back{transform:rotateY(180deg);background:var(--ink);color:var(--paper)}
+.meta{display:flex;justify-content:space-between;font:400 11.5px var(--mono);color:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
+.back .meta{color:#A9C4B2}
+.fx{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.12;margin:16px 0 4px}
+.fx span{font-weight:400;font-style:italic;color:var(--ink2);font-size:19px}
+.prob{display:flex;align-items:flex-end;gap:12px;margin-top:auto}
+.prob b{font:600 58px/0.9 var(--mono);letter-spacing:-.04em}
+.prob small{font:400 13px/1.3 var(--mono);color:var(--ink2);padding-bottom:6px}
+.bar{display:flex;height:8px;margin:16px 0 10px;border:1px solid var(--ink)}
+.bar i{display:block}
+.legend{display:flex;justify-content:space-between;font:400 11.5px var(--mono);color:var(--ink2)}
+.flip{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-top:14px}
+.back h3{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#F2C14E;margin:14px 0 8px}
+.back dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font:400 13px var(--mono)}
+.back dd{text-align:right;color:#fff}
+.back dt{color:#B8CFC0}
+.formula{font:italic 400 16px/1.4 var(--body);color:#DDEBE1;border-top:1px solid #24493A;margin-top:auto;padding-top:10px}
+.edge{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.meter{position:relative;height:74px;border:1px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 9.9%,var(--rule) 9.9% 10%)}
+.meter .mk{position:absolute;top:-8px;bottom:-8px;width:2px}
+.meter .mk span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11.5px var(--mono)}
+.meter .mk.mod{background:var(--red)} .meter .mk.mkt{background:var(--ink)}
+.meter .gap{position:absolute;top:22px;height:30px;background:repeating-linear-gradient(45deg,var(--red) 0 2px,transparent 2px 7px);border-top:1px solid var(--red);border-bottom:1px solid var(--red)}
+.scale{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--ink2);margin-top:8px}
+.edgebig{font:600 64px/1 var(--mono);color:var(--red);letter-spacing:-.04em}
+.note{font-size:16px;color:var(--ink2);margin-top:12px}
+table{width:100%;border-collapse:collapse;font:400 14px var(--mono)}
+th{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--ink2);border-bottom:2px solid var(--ink);padding:10px 8px}
+td{border-bottom:1px solid var(--rule);padding:11px 8px;vertical-align:top}
+td.n{text-align:right} th.n{text-align:right}
+.won{color:var(--red);font-weight:600}.lost{color:#0E7A43;font-weight:600}
+.hash{color:var(--ink2);font-size:12px}
+.tablewrap{overflow-x:auto}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.notes article{border-top:2px solid var(--ink);padding-top:14px}
+.notes time{font:400 12px var(--mono);color:var(--ink2)}
+.notes h3{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15;margin:8px 0}
+.notes p{font-size:16.5px;color:var(--ink2)}
+.sheet{background:var(--paper2)}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:34px}
+.sw div{height:96px;border:1px solid var(--ink);padding:8px;display:flex;flex-direction:column;justify-content:flex-end;font:500 11px var(--mono)}
+.type{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.type div{background:var(--paper);border:1px solid var(--rule);padding:18px}
+.type b{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.logos{display:flex;gap:16px;margin-top:24px;flex-wrap:wrap}
+.logos div{flex:1 1 200px;height:120px;display:grid;place-items:center;border:1px solid var(--ink)}
+footer{padding:28px 0 40px;font:400 12.5px/1.6 var(--mono);color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:900px){
+ nav{display:none}.hero,.edge{grid-template-columns:1fr;gap:36px}.cards,.notes{grid-template-columns:1fr}.sw{grid-template-columns:repeat(3,1fr)}.type{grid-template-columns:1fr}
+ .hero{padding:40px 0}.stats{gap:22px;flex-wrap:wrap}.dateline span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cal .line{stroke-dashoffset:0}.cal circle{opacity:1}}
+</style>
+</head>
+<body>
+<div class="mockbar">DIRECTION A2 · THE LEDGER IN GREEN · design mock, sample data marked † · <a href="../">compare all directions</a></div>
+<header>
+ <div class="wrap">
+  <div class="mast">
+   <a class="brand" href="#" aria-label="The House Edge">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36V17L20 5l16 12v19" fill="none" stroke="#0F2A1C" stroke-width="2.5"/><path d="M8 33c4-1 6-14 12-14s8 13 12 14" fill="none" stroke="#0E7A43" stroke-width="2.5"/><path d="M4 36h32" stroke="#0F2A1C" stroke-width="2.5"/></svg>
+    <span class="word">The House Edge<small>Probabilistic sports intelligence</small></span>
+   </a>
+   <nav aria-label="Primary"><a href="#" aria-current="page">Today</a><a href="#">Forecasts</a><a href="#">Track record</a><a href="#">Method</a><a href="#">Lab notes</a></nav>
+  </div>
+  <div class="dateline"><span>Vol. 2 · No. 47 · Monday 16 November 2026</span><span>239 forecasts open · ledger last settled 19:10 WAT</span></div>
+ </div>
+</header>
+<main>
+<div class="wrap">
+ <div class="hero">
+  <div>
+   <p class="kicker">The forecast of record</p>
+   <h1>Every call, <em>on the record.</em></h1>
+   <p class="lede">Football and basketball probabilities from tested models. Each forecast is timestamped before kickoff, settled against the result, and kept forever, the misses included.</p>
+   <div class="stats"><div><b>2,091</b><span>fixtures modelled</span></div><div><b>15</b><span>competitions</span></div><div><b>0.198†</b><span>Brier score, 30 days</span></div></div>
+  </div>
+  <figure>
+   <svg class="cal" viewBox="0 0 420 300" role="img" aria-label="Calibration chart: forecast probability against observed frequency, close to the diagonal">
+    <g stroke="#C6D5CA"><path d="M50 260H400M50 205H400M50 150H400M50 95H400M50 40H400"/></g>
+    <path d="M50 260V30" stroke="#0F2A1C"/><path d="M50 260H400" stroke="#0F2A1C"/>
+    <path class="diag" d="M50 260L400 40"/>
+    <path class="line" d="M85 240L155 196L225 150L295 101L365 66"/>
+    <circle cx="85" cy="240" r="5" style="animation-delay:.6s"/><circle cx="155" cy="196" r="5" style="animation-delay:1s"/><circle cx="225" cy="150" r="5" style="animation-delay:1.4s"/><circle cx="295" cy="101" r="5" style="animation-delay:1.8s"/><circle cx="365" cy="66" r="5" style="animation-delay:2.2s"/>
+    <text x="40" y="264" text-anchor="end">50%</text><text x="40" y="154" text-anchor="end">70%</text><text x="40" y="44" text-anchor="end">90%</text>
+    <text x="85" y="280" text-anchor="middle">55</text><text x="155" y="280" text-anchor="middle">65</text><text x="225" y="280" text-anchor="middle">75</text><text x="295" y="280" text-anchor="middle">85</text><text x="365" y="280" text-anchor="middle">95</text>
+    <text x="225" y="298" text-anchor="middle">forecast probability band (%)</text>
+    <text x="395" y="118" text-anchor="end" fill="#4A5F51">- - perfect calibration</text>
+   </svg>
+   <figcaption><b>Fig. 1 — Calibration.</b> When we say 75%, it should happen about 75% of the time. Green: what actually happened, by band.† Diagonal: perfect calibration.</figcaption>
+  </figure>
+ </div>
+
+ <section>
+  <div class="sechead"><h2>Today's forecasts</h2><p>Tap a card to see the working</p></div>
+  <div class="cards">
+   <div class="card" tabindex="0" role="button" aria-pressed="false"><div class="inner">
+    <div class="face"><div class="meta"><span>Bundesliga</span><span>Fri 20 Nov · 20:30</span></div>
+     <p class="fx">FC Bayern München <span>v</span> 1. FC Köln</p>
+     <div class="bar" aria-hidden="true"><i style="width:73%;background:var(--ink)"></i><i style="width:15%;background:var(--rule)"></i><i style="width:12%;background:var(--red)"></i></div>
+     <div class="legend"><span>Home 73</span><span>Draw 15</span><span>Away 12</span></div>
+     <div class="prob"><b>73%</b><small>Bayern win<br>Over 2.5 goals 75.9%</small></div>
+     <p class="flip">Show the maths ↻</p></div>
+    <div class="face back"><div class="meta"><span>Working</span><span>Entry #2026-1120-BAY</span></div>
+     <h3>Inputs</h3><dl><dt>Expected goals, home†</dt><dd>2.85</dd><dt>Expected goals, away†</dt><dd>1.10</dd><dt>Training window</dt><dd>2020/21–2025/26</dd><dt>Simulations</dt><dd>10,000</dd></dl>
+     <h3>Output</h3><dl><dt>P(home)</dt><dd>0.73</dd><dt>P(over 2.5)</dt><dd>0.759</dd></dl>
+     <p class="formula">P(score i–j) = Pois(i; λ<sub>h</sub>) · Pois(j; λ<sub>a</sub>), summed by outcome.</p></div>
+   </div></div>
+   <div class="card" tabindex="0" role="button" aria-pressed="false"><div class="inner">
+    <div class="face"><div class="meta"><span>Süper Lig</span><span>Sun 22 Nov · 17:00</span></div>
+     <p class="fx">Trabzonspor <span>v</span> Eyüpspor</p>
+     <div class="bar" aria-hidden="true"><i style="width:68%;background:var(--ink)"></i><i style="width:19%;background:var(--rule)"></i><i style="width:13%;background:var(--red)"></i></div>
+     <div class="legend"><span>Home 68</span><span>Draw 19†</span><span>Away 13†</span></div>
+     <div class="prob"><b>68%</b><small>Trabzonspor win</small></div>
+     <p class="flip">Show the maths ↻</p></div>
+    <div class="face back"><div class="meta"><span>Working</span><span>Entry #2026-1122-TRA</span></div>
+     <h3>Inputs</h3><dl><dt>Expected goals, home†</dt><dd>2.11</dd><dt>Expected goals, away†</dt><dd>0.82</dd><dt>Simulations</dt><dd>10,000</dd></dl>
+     <p class="formula">Same model, same window. Lower confidence: fewer seasons of detailed data for this league.</p></div>
+   </div></div>
+   <div class="card" tabindex="0" role="button" aria-pressed="false"><div class="inner">
+    <div class="face"><div class="meta"><span>Bundesliga</span><span>Sun 22 Nov · 17:30</span></div>
+     <p class="fx">SV Werder Bremen <span>v</span> Hamburger SV</p>
+     <div class="bar" aria-hidden="true"><i style="width:65%;background:var(--ink)"></i><i style="width:20%;background:var(--rule)"></i><i style="width:15%;background:var(--red)"></i></div>
+     <div class="legend"><span>Home 65</span><span>Draw 20†</span><span>Away 15†</span></div>
+     <div class="prob"><b>65%</b><small>Werder Bremen win</small></div>
+     <p class="flip">Show the maths ↻</p></div>
+    <div class="face back"><div class="meta"><span>Working</span><span>Entry #2026-1122-SVW</span></div>
+     <h3>Inputs</h3><dl><dt>Expected goals, home†</dt><dd>1.98</dd><dt>Expected goals, away†</dt><dd>0.97</dd><dt>Simulations</dt><dd>10,000</dd></dl>
+     <p class="formula">A derby: the model has no rivalry term, so read this one with care.</p></div>
+   </div></div>
+  </div>
+ </section>
+
+ <section class="edge">
+  <div>
+   <p class="kicker">The edge, measured</p>
+   <h2 style="margin:12px 0 10px">An edge is a gap, not a feeling.</h2>
+   <p class="note">We only call it an edge when our probability is higher than the price implies, and only in markets where the model has beaten its baseline in testing.</p>
+  </div>
+  <div>
+   <div class="meter" aria-label="Model 73 percent, market implied 68 percent">
+    <div class="gap" style="left:68%;width:5%"></div>
+    <div class="mk mkt" style="left:68%"><span>Market 68%†</span></div>
+    <div class="mk mod" style="left:73%"><span style="top:auto;bottom:-26px;color:var(--red)">Model 73%</span></div>
+   </div>
+   <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+   <p style="margin-top:26px"><span class="edgebig">+5.0</span> <span style="font:500 14px var(--mono);color:var(--ink2)">points of edge · Bayern win</span></p>
+  </div>
+ </section>
+
+ <section>
+  <div class="sechead"><h2>The ledger</h2><p>Sunday 8 November · settled against ESPN</p></div>
+  <div class="tablewrap"><table>
+   <thead><tr><th>Logged</th><th>Fixture</th><th>Call</th><th class="n">Prob.</th><th>Result</th><th>Outcome</th></tr></thead>
+   <tbody>
+    <tr><td class="hash">06 Nov 12:08<br>#a91f…</td><td>SC Cambuur 2–5 PSV</td><td>Over 2.5 goals</td><td class="n">79%</td><td>7 goals</td><td class="won">Won</td></tr>
+    <tr><td class="hash">06 Nov 12:08<br>#c03e…</td><td>FC Utrecht 2–3 NEC</td><td>Over 2.5 goals</td><td class="n">72%</td><td>5 goals</td><td class="won">Won</td></tr>
+    <tr><td class="hash">06 Nov 12:08<br>#5b7d…</td><td>Heerenveen 5–3 Feyenoord</td><td>Over 2.5 goals</td><td class="n">71%</td><td>8 goals</td><td class="won">Won</td></tr>
+    <tr><td class="hash">06 Nov 12:08<br>#e42a…</td><td>AC Monza 0–1 Atalanta</td><td>Over 2.5 goals</td><td class="n">67%</td><td>1 goal</td><td class="lost">Lost</td></tr>
+    <tr><td class="hash">06 Nov 12:08<br>#77c0…</td><td>SC Freiburg 2–0 Union Berlin</td><td>Freiburg win</td><td class="n">64%</td><td>2–0</td><td class="won">Won</td></tr>
+    <tr><td class="hash">06 Nov 12:08<br>#19d4…</td><td>Genoa 1–2 AC Milan</td><td>Over 8.5 corners</td><td class="n">61%</td><td>3 corners</td><td class="lost">Lost</td></tr>
+   </tbody>
+  </table></div>
+ </section>
+
+ <section>
+  <div class="sechead"><h2>Lab notes</h2><p>What changed, what broke, what we learned</p></div>
+  <div class="notes">
+   <article><time>11 Nov 2026</time><h3>A totals model that knows what season it is</h3><p>NCAA totals now switch regime early in the season, when team ratings are thin.</p></article>
+   <article><time>†</time><h3>Where we don't beat the baseline</h3><p>Total shots: our error is 4.41 against a simple baseline's 4.37. So we don't call an edge there.</p></article>
+   <article><time>†</time><h3>Why our 70% intervals cover 80%</h3><p>Our ranges are too cautious. Here is the fix we're testing, and how we'll know it worked.</p></article>
+  </div>
+ </section>
+</div>
+
+<section class="sheet">
+ <div class="wrap">
+  <div class="sechead"><h2>Brand sheet</h2><p>Direction A · research journal</p></div>
+  <div class="sw">
+   <div style="background:#F7F9F4">Paper<br>#F7F9F4</div><div style="background:#E6EEE7">Paper 2<br>#E6EEE7</div><div style="background:#0F2A1C;color:#F7F9F4">Ink<br>#0F2A1C</div><div style="background:#4A5F51;color:#F7F9F4">Ink 2<br>#4A5F51</div><div style="background:#0E7A43;color:#fff">Edge green<br>#0E7A43</div><div style="background:#C9A227;color:#fff">Trophy gold<br>#C9A227</div>
+  </div>
+  <div class="type">
+   <div><b>Display · Fraunces</b><span style="font:800 40px/1 var(--serif);letter-spacing:-.02em">On the record.</span></div>
+   <div><b>Text · Newsreader</b><span style="font-size:18px">Each forecast is timestamped before kickoff and settled against the result.</span></div>
+   <div><b>Numbers · IBM Plex Mono</b><span style="font:600 40px/1 var(--mono)">73.0% +5.0</span></div>
+  </div>
+  <div class="logos">
+   <div style="background:var(--paper)"><svg width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36V17L20 5l16 12v19" fill="none" stroke="#0F2A1C" stroke-width="2.5"/><path d="M8 33c4-1 6-14 12-14s8 13 12 14" fill="none" stroke="#0E7A43" stroke-width="2.5"/><path d="M4 36h32" stroke="#0F2A1C" stroke-width="2.5"/></svg></div>
+   <div style="background:var(--ink)"><svg width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36V17L20 5l16 12v19" fill="none" stroke="#F7F9F4" stroke-width="2.5"/><path d="M8 33c4-1 6-14 12-14s8 13 12 14" fill="none" stroke="#5BCB8A" stroke-width="2.5"/><path d="M4 36h32" stroke="#F7F9F4" stroke-width="2.5"/></svg></div>
+   <div style="background:var(--paper)"><span style="font:800 30px var(--serif);letter-spacing:-.01em">The House <i style="font-weight:400;color:var(--red)">Edge</i></span></div>
+  </div>
+  <p class="note" style="margin-top:18px">The mark: a house drawn in ink, with a probability curve as its doorway. The house's own maths, opened up.</p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>The House Edge publishes probabilities, not advice. 18+. If betting stops being fun, stop.</span><span>† Sample figures for this design mock.</span></div></footer>
+<script>
+document.querySelectorAll('.card').forEach(c=>{const t=()=>{c.classList.toggle('flipped');c.setAttribute('aria-pressed',c.classList.contains('flipped'))};c.addEventListener('click',t);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+</script>
+</body>
+</html>

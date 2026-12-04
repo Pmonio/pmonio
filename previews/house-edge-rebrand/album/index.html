@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sticker Album · The House Edge direction I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Karla:wght@400;600;800&family=Martian+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0D7040;--green2:#0B5F36;--deep:#08331E;--white:#FFFFFF;--page:#EEF3EC;--ink:#0D1F15;--ink2:#566B5D;--gold:#F2B705;--pink:#FF6F91;--disp:'Bowlby One',Impact,sans-serif;--sans:'Karla',system-ui,sans-serif;--mono:'Martian Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mockbar{background:var(--ink);color:#fff;font:700 11px/1 var(--mono);text-align:center;padding:8px 16px}
+.mockbar a{color:var(--gold)}
+header{background:var(--green);color:#fff;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:repeating-linear-gradient(90deg,var(--white) 0 10px,var(--green) 10px 20px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 22px/1 var(--disp);text-transform:uppercase}
+nav{display:flex;gap:8px}
+nav a{font:800 13px var(--sans);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:9px 14px;border-radius:999px;background:var(--green2)}
+nav a[aria-current]{background:var(--white);color:var(--green)}
+/* album spread */
+.spread{display:grid;grid-template-columns:1fr 1fr;margin:48px 0 20px;background:var(--white);border-radius:14px;box-shadow:0 2px 0 #D6DED5,0 24px 50px rgba(13,31,21,.12);position:relative;overflow:hidden}
+.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:40px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(13,31,21,.09),transparent);pointer-events:none}
+.pg{padding:30px;position:relative}
+.pg.l{background:repeating-linear-gradient(90deg,var(--green) 0 34px,var(--green2) 34px 68px);color:#fff}
+.pg .no{position:absolute;bottom:14px;font:700 11px var(--mono);opacity:.7}
+.pg.l .no{left:24px}.pg.r .no{right:24px}
+.kick{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:400 clamp(40px,5.2vw,72px)/.95 var(--disp);text-transform:uppercase;margin:12px 0 14px}
+.pg.l p{color:#D7EBDF;max-width:26em}
+.badge{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:var(--white);color:var(--green);font:800 14px var(--sans);padding:10px 16px;border-radius:999px}
+.badge b{font:700 13px var(--mono)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.slot{aspect-ratio:3/4;border:2px dashed #B9CBBE;border-radius:10px;display:grid;place-items:center;position:relative;background:#F6F9F5}
+.slot .n{font:700 12px var(--mono);color:#93A99A}
+/* stickers */
+.st{position:absolute;inset:-4px;border-radius:10px;background:var(--white);border:5px solid var(--white);box-shadow:0 2px 0 rgba(0,0,0,.06),0 8px 16px rgba(13,31,21,.16);transform:rotate(var(--r,0deg));overflow:hidden;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.st:hover{transform:rotate(0) scale(1.05);z-index:3}
+.st .top{flex:1;background:repeating-linear-gradient(90deg,var(--green) 0 18%,var(--white) 18% 36%);position:relative;display:grid;place-items:center;border-radius:5px 5px 0 0}
+.st .num{font:400 44px/1 var(--disp);color:var(--ink);background:var(--white);padding:4px 10px;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.st .bot{background:var(--green);color:#fff;padding:7px 8px 8px;text-align:center}
+.st .bot b{display:block;font:400 13px/1.1 var(--disp);text-transform:uppercase}
+.st .bot small{font:700 9px var(--mono);opacity:.85}
+.st.holo .top{background:linear-gradient(120deg,#E8FFF2,#B8F1D0 20%,#FFF1B8 40%,#FFD3E0 55%,#BDE8FF 70%,#E8FFF2);background-size:300% 300%;animation:holo 5s ease-in-out infinite}
+.st.holo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 60%);background-size:250% 100%;animation:shine 3.2s ease-in-out infinite;pointer-events:none}
+.st.holo .tag{position:absolute;top:8px;right:8px;background:var(--gold);color:var(--ink);font:700 9px var(--mono);padding:3px 6px;border-radius:4px}
+@keyframes holo{50%{background-position:100% 100%}}
+@keyframes shine{0%{background-position:150% 0}100%{background-position:-50% 0}}
+.peel{opacity:0;animation:stick .6s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--dl)}
+@keyframes stick{from{opacity:0;transform:translateY(-30px) rotate(calc(var(--r) + 12deg)) scale(1.15)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}
+.packs{display:flex;gap:10px;align-items:center;margin-top:14px;font:700 12px var(--mono);color:var(--ink2)}
+section{padding:56px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+h2{font:400 42px/1 var(--disp);text-transform:uppercase;color:var(--deep)}
+.sh p{font:700 12px var(--mono);color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{position:relative;aspect-ratio:3/4}
+.card .st{inset:0}
+.edge{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.swap{background:var(--white);border-radius:14px;padding:22px;box-shadow:0 2px 0 #D6DED5}
+.swap .row{display:grid;grid-template-columns:110px 1fr 56px;gap:12px;align-items:center;font:700 12px var(--mono);margin:12px 0}
+.swap .bar{height:30px;border-radius:8px;background:repeating-linear-gradient(90deg,#E3ECE5 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)}
+.swap .bar i{display:block;height:100%;border-radius:8px}
+.big{font:400 80px/1 var(--disp);color:var(--green)}
+.big small{font:700 13px var(--mono);color:var(--ink2)}
+.got{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mini{background:var(--white);border-radius:10px;padding:12px;box-shadow:0 2px 0 #D6DED5;font-size:14px}
+.mini b{display:block;font:400 15px/1.1 var(--disp);text-transform:uppercase;margin:4px 0}
+.mini .r{display:inline-block;margin-top:6px;font:700 11px var(--mono);padding:3px 8px;border-radius:999px}
+.won{background:var(--green);color:#fff}.lost{background:#FFE0E7;color:#B42850}
+.sheet{background:var(--white)}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sw div{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #D6DED5}
+.sw .c{height:84px}
+.sw p{padding:10px 12px;font-size:13px;line-height:1.4}
+.sw b{display:block;font:700 11px var(--mono)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.types div{border-radius:12px;padding:16px;box-shadow:0 0 0 1px #D6DED5}
+.types em{display:block;font:normal 700 10px var(--mono);text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.marks{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+.marks div{flex:1 1 220px;height:150px;border-radius:12px;display:grid;place-items:center}
+footer{background:var(--deep);color:#C9DBCF;padding:24px 0 36px;font:400 11.5px var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:920px){nav{display:none}.spread{grid-template-columns:1fr}.spread::after{display:none}.edge{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.got{grid-template-columns:1fr 1fr}.types{grid-template-columns:1fr}.sw{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.peel{opacity:1}}
+</style>
+</head>
+<body>
+<div class="mockbar">DIRECTION I · STICKER ALBUM · design mock, sample data marked † · <a href="../">compare all directions</a></div>
+<header><div class="wrap">
+ <a class="brand" href="#" aria-label="The House Edge">
+  <svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><rect x="2" y="2" width="40" height="50" rx="5" fill="#fff"/><rect x="6" y="6" width="32" height="32" rx="2" fill="#0D7040"/><path d="M11 32V21l11-8 11 8v11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="22" cy="26" r="3.5" fill="#F2B705"/><rect x="6" y="41" width="32" height="7" rx="1.5" fill="#0D7040"/><path d="M34 2l8 0 0 8z" fill="#D6DED5"/></svg>
+  The House Edge
+ </a>
+ <nav aria-label="Primary"><a href="#" aria-current="page">Matchday</a><a href="#">Fixtures</a><a href="#">Results</a><a href="#">Method</a><a href="#">Lab notes</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+ <div class="spread">
+  <div class="pg l">
+   <span class="kick">Season 26/27 · Official collection</span>
+   <h1>Got, got,<br>need.</h1>
+   <p>Every forecast is a sticker. It goes in the album before kickoff, and the album shows exactly which ones came true. Shiny ones are the edges.</p>
+   <span class="badge">Album completion <b>412 / 2,091</b></span>
+   <span class="no">p. 46</span>
+  </div>
+  <div class="pg r">
+   <span class="kick" style="color:var(--green)">Bundesliga · Matchday 12</span>
+   <h2 style="font-size:30px;margin:6px 0 16px">Bayern v Köln</h2>
+   <div class="slots">
+    <div class="slot"><span class="n">73</span><div class="st holo peel" style="--r:-3deg;--dl:.3s"><span class="tag">EDGE +5</span><div class="top"><span class="num">73%</span></div><div class="bot"><b>Bayern win</b><small>FRI 20 · 20:30</small></div></div></div>
+    <div class="slot"><span class="n">15</span><div class="st peel" style="--r:2deg;--dl:.6s"><div class="top"><span class="num">15%</span></div><div class="bot"><b>Draw</b><small>FRI 20 · 20:30</small></div></div></div>
+    <div class="slot"><span class="n">12</span><div class="st peel" style="--r:-1.5deg;--dl:.9s"><div class="top" style="background:repeating-linear-gradient(90deg,#fff 0 18%,#E3ECE5 18% 36%)"><span class="num">12%</span></div><div class="bot" style="background:var(--deep)"><b>Köln win</b><small>FRI 20 · 20:30</small></div></div></div>
+    <div class="slot"><span class="n">O2.5</span><div class="st peel" style="--r:1.5deg;--dl:1.2s"><div class="top"><span class="num" style="font-size:32px">75.9%</span></div><div class="bot"><b>Over 2.5</b><small>GOALS</small></div></div></div>
+    <div class="slot"><span class="n">BTTS</span></div>
+    <div class="slot"><span class="n">CRN</span></div>
+   </div>
+   <span class="no">p. 47</span>
+  </div>
+ </div>
+ <p class="packs">Empty slots are markets we haven't published for this match: the model hasn't beaten its baseline there yet.</p>
+</div>
+
+<section><div class="wrap">
+ <div class="sh"><h2>Today's pack</h2><p>Strongest calls · stuck in before kickoff</p></div>
+ <div class="cards">
+  <div class="card"><div class="st" style="--r:-2deg"><div class="top"><span class="num">68%</span></div><div class="bot"><b>Trabzonspor</b><small>V EYÜPSPOR · SUN 17:00</small></div></div></div>
+  <div class="card"><div class="st" style="--r:1.5deg"><div class="top"><span class="num">65%</span></div><div class="bot"><b>Werder</b><small>V HAMBURG · SUN 17:30</small></div></div></div>
+  <div class="card"><div class="st" style="--r:-1deg"><div class="top"><span class="num">64%</span></div><div class="bot"><b>Genk</b><small>V LA LOUVIÈRE · SAT 18:15</small></div></div></div>
+  <div class="card"><div class="st holo" style="--r:2deg"><span class="tag">EDGE</span><div class="top"><span class="num">73%</span></div><div class="bot"><b>Bayern</b><small>V KÖLN · FRI 20:30</small></div></div></div>
+ </div>
+</div></section>
+
+<section style="background:var(--white)"><div class="wrap edge">
+ <div><h2>Shiny or swap?</h2><p style="color:var(--ink2);margin:12px 0">A sticker goes shiny when our probability beats the price. If the market already agrees with us, it's a swap: nice to have, but no edge.</p><div class="big">+5.0 <small>pts · Bayern win · shiny</small></div></div>
+ <div class="swap" aria-label="Model 73 percent against market 68 percent">
+  <div class="row"><span>OUR MODEL</span><div class="bar"><i style="width:73%;background:linear-gradient(90deg,#0D7040,#0D7040 85%,#F2B705)"></i></div><span>73%</span></div>
+  <div class="row"><span>MARKET†</span><div class="bar"><i style="width:68%;background:#B9CBBE"></i></div><span>68%</span></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sh"><h2>Got them</h2><p>Sunday 8 November · settled</p></div>
+ <div class="got">
+  <div class="mini"><small>Cambuur v PSV · 2–5</small><b>Over 2.5 · 79%</b><span class="r won">GOT IT</span></div>
+  <div class="mini"><small>Utrecht v NEC · 2–3</small><b>Over 2.5 · 72%</b><span class="r won">GOT IT</span></div>
+  <div class="mini"><small>Monza v Atalanta · 0–1</small><b>Over 2.5 · 67%</b><span class="r lost">MISSED</span></div>
+  <div class="mini"><small>Freiburg v Union · 2–0</small><b>Freiburg · 64%</b><span class="r won">GOT IT</span></div>
+  <div class="mini"><small>Genoa v Milan · 1–2</small><b>Corners 8.5+ · 61%</b><span class="r lost">MISSED</span></div>
+ </div>
+</div></section>
+
+<section class="sheet"><div class="wrap">
+ <div class="sh"><h2>Brand sheet</h2><p>Direction I · sticker album</p></div>
+ <div class="sw">
+  <div><div class="c" style="background:#0D7040"></div><p><b>Kit green #0D7040</b>Primary. Sticker bands, header, numbers.</p></div>
+  <div><div class="c" style="background:#FFFFFF;box-shadow:inset 0 -1px #D6DED5"></div><p><b>Kit white #FFFFFF</b>Primary. Sticker borders, pages.</p></div>
+  <div><div class="c" style="background:#0B5F36"></div><p><b>Pinstripe #0B5F36</b>Second green for stripes.</p></div>
+  <div><div class="c" style="background:#08331E"></div><p><b>Album cover #08331E</b>Footer, away stickers.</p></div>
+  <div><div class="c" style="background:#EEF3EC"></div><p><b>Page #EEF3EC</b>Background, empty slots.</p></div>
+  <div><div class="c" style="background:linear-gradient(120deg,#B8F1D0,#FFF1B8,#FFD3E0,#BDE8FF)"></div><p><b>Holo foil</b>Accent. Edge stickers only.</p></div>
+  <div><div class="c" style="background:#F2B705"></div><p><b>Gold #F2B705</b>Accent. Edge tags and badges.</p></div>
+  <div><div class="c" style="background:#FF6F91"></div><p><b>Swap pink #FF6F91</b>Missed results (as a tint).</p></div>
+ </div>
+ <div class="types">
+  <div><em>Display · Bowlby One</em><span style="font:400 38px/1 var(--disp);text-transform:uppercase">Got, got, need</span><p style="font-size:13px;color:var(--ink2);margin-top:8px">Chunky, like a 90s sticker name band.</p></div>
+  <div><em>Text · Karla</em><span>Every forecast is a sticker, stuck in before kickoff.</span></div>
+  <div><em>Numbers · Martian Mono</em><span style="font:700 34px/1 var(--mono)">73% +5.0</span></div>
+ </div>
+ <div class="marks">
+  <div style="background:#EEF3EC"><svg width="70" height="86" viewBox="0 0 44 54" aria-hidden="true"><rect x="2" y="2" width="40" height="50" rx="5" fill="#fff"/><rect x="6" y="6" width="32" height="32" rx="2" fill="#0D7040"/><path d="M11 32V21l11-8 11 8v11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="22" cy="26" r="3.5" fill="#F2B705"/><rect x="6" y="41" width="32" height="7" rx="1.5" fill="#0D7040"/><path d="M34 2l8 0 0 8z" fill="#D6DED5"/></svg></div>
+  <div style="background:#0D7040"><svg width="70" height="86" viewBox="0 0 44 54" aria-hidden="true"><rect x="2" y="2" width="40" height="50" rx="5" fill="#fff"/><rect x="6" y="6" width="32" height="32" rx="2" fill="#08331E"/><path d="M11 32V21l11-8 11 8v11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="22" cy="26" r="3.5" fill="#F2B705"/><rect x="6" y="41" width="32" height="7" rx="1.5" fill="#08331E"/></svg></div>
+  <div style="background:#fff;box-shadow:0 0 0 1px #D6DED5"><span style="font:400 30px var(--disp);text-transform:uppercase;color:#0D7040">The House Edge</span></div>
+ </div>
+ <p style="color:var(--ink2);margin-top:14px;font-size:15px">The mark: a sticker with the house on it, a gold ball for the edge and a peeled corner.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>The House Edge publishes probabilities, not advice. 18+. If betting stops being fun, stop.</span><span>† Sample figures for this design mock.</span></div></footer>
+</body>
+</html>

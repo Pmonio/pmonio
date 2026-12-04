@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The House Edge · logo concepts, round 2</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pitch:#1E7B3F;--pitch2:#248A48;--deep:#0E4724;--chalk:#F6F8F2;--bg:#F5F8F3;--white:#fff;--ink:#0B1F14;--ink2:#4D6356;--rule:#D3DED6;--green:#0E7A43;--lime:#C6F24E;--muted:#9DB5A6;--panel:#0E4724;--panel2:#145C30;--sans:'Space Grotesk',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.mockbar{background:var(--pitch);color:#fff;font:700 12px/1.3 var(--mono);text-align:center;padding:8px 16px;letter-spacing:.04em}
+.mockbar a{color:#fff}
+.intro{padding:44px 0 12px}
+.intro h1{font:700 clamp(36px,6vw,64px)/.95 var(--sans);letter-spacing:-.04em}
+.intro p{color:var(--ink2);max-width:40em;margin-top:14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:12px;background:#fff;text-decoration:none;font-weight:500}
+.jump a svg{width:24px;height:24px}
+section.concept{padding:40px 0;border-top:1px solid var(--rule);margin-top:32px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.k{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pitch)}
+.head h2{font:700 clamp(30px,4.4vw,46px)/1 var(--sans);letter-spacing:-.035em;margin-top:6px}
+.rec{display:inline-block;background:var(--pitch);color:#fff;font:700 11px var(--mono);padding:5px 8px;border-radius:6px;vertical-align:middle;margin-left:8px;letter-spacing:.04em}
+.head p{color:var(--ink2);max-width:34em;font-size:16px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.grid>*{min-width:0}
+.card{background:#fff;border:1px solid var(--rule);border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.card.dark{background:repeating-linear-gradient(90deg,var(--pitch) 0 12.5%,var(--pitch2) 12.5% 25%);border-color:var(--pitch);color:#fff}
+.card.dark::before{content:'';position:absolute;inset:14px;border:2px solid rgba(255,255,255,.55);border-radius:12px;pointer-events:none}
+.card.dark::after{content:'';position:absolute;left:50%;top:14px;bottom:14px;border-left:2px solid rgba(255,255,255,.35);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.lbl{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
+.dark .lbl{color:var(--muted)}
+.hero{display:grid;place-items:center;min-height:330px;gap:22px;text-align:center}
+.hero .big{width:min(170px,40vw);height:auto}
+.lockup{display:inline-flex;align-items:center;gap:14px;min-width:0}
+.lockup svg{flex:none}
+.stack{display:inline-flex;flex-direction:column;align-items:center;gap:12px}
+.wm{white-space:nowrap}
+.wm{font-family:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;text-transform:uppercase;line-height:.9}
+.wmD{font-weight:900;font-size:34px;letter-spacing:.01em}
+.wmD b{color:var(--pitch)}.on-dark .wmD b,.dark .wmD b{color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.wmE{font-weight:800;font-size:30px;letter-spacing:.06em;display:inline-flex;flex-direction:column}
+.wmE small{font:700 10px/1 'Space Mono',monospace;letter-spacing:.3em;color:var(--pitch);margin-bottom:5px}.on-dark .wmE small,.dark .wmE small{color:rgba(255,255,255,.75)}
+.wmF{font-weight:900;font-size:34px;letter-spacing:-.005em}
+.wmF b{display:inline-block;background:var(--pitch);color:#fff;padding:2px 6px 0;border-radius:4px;margin-left:2px}.on-dark .wmF b,.dark .wmF b{background:#fff;color:var(--pitch)}
+.wmG{font-weight:800;font-size:31px;letter-spacing:.04em;display:inline-flex;flex-direction:column}
+.wmG small{font:700 10px/1 'Space Mono',monospace;letter-spacing:.22em;color:var(--pitch);margin-top:6px}.on-dark .wmG small,.dark .wmG small{color:rgba(255,255,255,.75)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pair>div{border-radius:16px;padding:18px 12px;display:grid;place-items:center;min-height:120px;min-width:0;overflow:hidden}
+.pair .lt{background:var(--bg);border:1px solid var(--rule)}
+.pair .dk{background:var(--pitch);color:#fff}
+.sizes{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.sizes figure{display:flex;flex-direction:column;align-items:center;gap:6px;font:400 11px var(--mono);color:var(--ink2)}
+.tabbar{margin-top:16px;background:#DDE5DF;border-radius:12px 12px 0 0;padding:8px 8px 0;display:flex;gap:6px}
+.tab{display:flex;align-items:center;gap:8px;background:#fff;border-radius:9px 9px 0 0;padding:8px 12px;font-size:12.5px;max-width:240px;white-space:nowrap;overflow:hidden}
+.tab.off{background:transparent;color:var(--ink2)}
+.tab svg{width:16px;height:16px;flex:none}
+.url{background:#fff;border:1px solid #DDE5DF;border-top:0;border-radius:0 0 12px 12px;padding:8px 12px;font:400 12px var(--mono);color:var(--ink2)}
+.use{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:16px}
+.use>*{min-width:0}
+.phone{background:linear-gradient(160deg,#145C30,#0A3019);border-radius:28px;padding:22px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;color:#fff;font-size:11px;text-align:center;min-height:240px;align-content:start}
+.phone i{display:block;width:52px;height:52px;border-radius:13px;margin:0 auto 6px;background:rgba(255,255,255,.14)}
+.phone .app svg{width:52px;height:52px;display:block;margin:0 auto 6px;border-radius:13px}
+.social{aspect-ratio:1200/630;border-radius:16px;background:repeating-linear-gradient(90deg,var(--pitch) 0 10%,var(--pitch2) 10% 20%);color:#fff;padding:5.5%;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.social .t{font:900 clamp(22px,3.6vw,46px)/.92 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;max-width:13em}
+.social .t span{display:block;color:#fff;opacity:.72}
+.social .bot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font:400 clamp(9px,1.1vw,13px) var(--mono);color:var(--muted)}
+.social .ghost{position:absolute;right:-6%;top:-12%;width:52%;opacity:.13}
+.header{margin-top:16px;border-radius:16px;border:1px solid var(--rule);background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;flex-wrap:wrap}
+.header .wm{font-size:24px}.header .wm small{display:none}
+.navpill{display:flex;gap:2px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:3px;font-size:13px;font-weight:500}
+.navpill span{padding:7px 10px;border-radius:9px}.navpill span:first-child{background:var(--ink);color:#fff}
+.why{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.why div{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px;font-size:14.5px;color:var(--ink2)}
+.why b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.compare{padding:40px 0 70px;border-top:1px solid var(--rule);margin-top:32px}
+.compare h2{font:700 34px/1 var(--sans);letter-spacing:-.03em;margin-bottom:16px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.row>div{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.row .minis{display:flex;gap:10px;align-items:flex-end}
+.pair .wm{font-size:24px}.pair .wm small{font-size:8px}
+.pair .lockup{gap:9px}.pair .lockup svg{width:36px;height:36px}.pair .stack svg{width:48px;height:48px}
+.social .lockup svg{width:32px;height:32px}.social .wm{font-size:clamp(16px,1.9vw,24px)}.social .wm small{display:none}
+.social .t{font-size:clamp(18px,2.6vw,34px)!important;position:relative}
+.social .bot{flex-wrap:wrap}.social .bot span:first-child{white-space:nowrap}@media (max-width:1300px){.social .bot span:first-child{display:none}}
+.phone{grid-template-columns:repeat(4,minmax(0,1fr))!important}.phone i,.phone .app svg{width:min(48px,100%)!important;height:auto!important;aspect-ratio:1}
+@media (max-width:1100px){.row{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.grid,.use{grid-template-columns:1fr}.why,.row{grid-template-columns:1fr}.hero{min-height:260px}}
+@media (max-width:560px){.pair{grid-template-columns:1fr}.wm{font-size:26px}.lockup{gap:10px}.lockup svg{width:40px;height:40px}.navpill{display:none}.phone{gap:14px 6px;padding:18px 12px}}
+@media (prefers-reduced-motion:no-preference){.hero .big{animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both}@keyframes pop{from{transform:scale(.85);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="mockbar">LOGO CONCEPTS, ROUND 2 · preview only, nothing here touches the live site · <a href="../">all brand directions</a></div>
+<div class="wrap">
+ <div class="intro">
+  <span class="k">The House Edge · logo round 2</span>
+  <h1>Four stadium logos</h1>
+  <p>Stadium green and white only, and every idea comes from the ground itself: the corner flag, the mown pitch, the goal and the floodlights. Each one has a mark, a stadium-signage wordmark, a favicon and green and white versions, shown in use.</p>
+  <nav class="jump" aria-label="Concepts"><a href="#corner"><svg data-mark="D" data-v="pitch"></svg>1 · Corner Flag</a><a href="#mown"><svg data-mark="E" data-v="pitch"></svg>2 · Mown Monogram</a><a href="#goal"><svg data-mark="F" data-v="pitch"></svg>3 · Goal House</a><a href="#floodlight"><svg data-mark="G" data-v="pitch"></svg>4 · Floodlight House</a></nav>
+ </div>
+</div>
+
+<template id="concept">
+ <section class="concept"><div class="wrap">
+  <div class="head"><div><span class="k" data-f="num"></span><h2 data-f="name"></h2></div><p data-f="idea"></p></div>
+  <div class="grid">
+   <div class="card dark hero"><svg class="big" data-v="ink" width="170" height="170"></svg><div class="lockup on-dark" data-f="lockdark"></div></div>
+   <div class="card">
+    <div class="lbl">Light and dark</div>
+    <div class="pair"><div class="lt" data-f="hlt"></div><div class="dk on-dark" data-f="hdk"></div></div>
+    <div class="pair"><div class="lt" data-f="slt"></div><div class="dk on-dark" data-f="sdk"></div></div>
+   </div>
+  </div>
+  <div class="use">
+   <div class="card">
+    <div class="lbl">Favicon at real size</div>
+    <div class="sizes" data-f="sizes"></div>
+    <div class="tabbar"><div class="tab" data-f="tab"></div><div class="tab off">Fixtures and results</div></div>
+    <div class="url">thehouseedge.app</div>
+   </div>
+   <div class="card">
+    <div class="lbl">In use</div>
+    <div class="header"><div class="lockup" data-f="hdr"></div><div class="navpill"><span>Edge of the Day</span><span>Match Centre</span><span>Basketball</span><span>Results</span></div></div>
+    <div class="use" style="grid-template-columns:.9fr 1.4fr;margin-top:12px">
+     <div class="phone" data-f="phone"></div>
+     <div class="social" data-f="social"></div>
+    </div>
+   </div>
+  </div>
+  <div class="why" data-f="why"></div>
+ </div></section>
+</template>
+<main id="concepts"></main>
+
+<div class="wrap compare">
+ <h2>Side by side</h2>
+ <div class="row" id="row"></div>
+</div>
+
+<script src="marks.js"></script>
+</body>
+</html>

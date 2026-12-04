@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The House Edge · wild logos</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,900&family=JetBrains+Mono:wght@400;700&family=Rubik+Mono+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 'Space Grotesk',system-ui,sans-serif;background:#0b0b0b;color:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;background:rgba(11,11,11,.86);backdrop-filter:blur(8px);font:700 12px 'JetBrains Mono',monospace;letter-spacing:.04em}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{padding:8px 10px;border:1px solid #333;border-radius:999px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.intro{padding:56px 20px 40px;max-width:1200px;margin:0 auto}
+.intro h1{font:400 clamp(44px,9vw,120px)/.88 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.005em}
+.intro h1 span{color:#FF4F00}
+.intro p{color:#aaa;max-width:40em;margin-top:16px;font-size:17px}
+section.c{position:relative;overflow:hidden;padding:64px 20px}
+.in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.in>*{min-width:0}
+.num{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.c h2{font-size:clamp(40px,6vw,76px);line-height:.9;margin:10px 0 16px}
+.c p.idea{font-size:17px;max-width:30em;opacity:.85}
+.stage{aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;display:grid;place-items:center;position:relative}
+.kit{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kit>div{border-radius:16px;padding:16px;min-height:96px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-width:0;overflow:hidden}
+.kit .wide{grid-column:1/-1;justify-content:flex-start}
+.kit small{font:400 11px 'JetBrains Mono',monospace;opacity:.7;display:block;text-align:center;margin-top:4px}
+.icons{display:flex;align-items:flex-end;gap:14px}
+.icons figure{display:flex;flex-direction:column;align-items:center}
+.replay{margin-top:18px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:700 13px 'JetBrains Mono',monospace;cursor:pointer}
+.why{margin-top:18px;font-size:14.5px;opacity:.8;max-width:32em}
+.why b{opacity:1}
+.rec{display:inline-block;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:5px 9px;border-radius:999px;vertical-align:middle;margin-left:10px}
+
+/* 1 · ON ITS EDGE */
+#coin{background:radial-gradient(120% 90% at 30% 20%,#23202B,#0D0D12 60%);color:#F7EEDC}
+#coin h2{font:900 clamp(40px,6vw,80px)/.9 'Fraunces',serif;font-style:italic;letter-spacing:-.02em}
+#coin h2 em{color:#F2B53A}
+#coin .rec{background:#F2B53A;color:#0D0D12}
+#coin .kit>div{background:#17151D;border:1px solid #2B2733}
+#coin .kit .lt{background:#F7EEDC;color:#0D0D12}
+.wmCoin{font:900 26px/1 'Fraunces',serif;font-style:italic;letter-spacing:-.02em;white-space:nowrap}
+.wmCoin b{color:#F2B53A}.lt .wmCoin b{color:#A9700F}
+.coinspin{transform-box:fill-box;transform-origin:center;animation:spin 3.6s cubic-bezier(.15,.7,.2,1) both}
+@keyframes spin{0%{transform:scaleX(1) translateY(-40px)}10%{transform:scaleX(-1) translateY(-60px)}20%{transform:scaleX(1) translateY(-46px)}30%{transform:scaleX(-1) translateY(-20px)}42%{transform:scaleX(1) translateY(0)}55%{transform:scaleX(-.7)}68%{transform:scaleX(.5)}80%{transform:scaleX(-.28)}90%{transform:scaleX(.2)}100%{transform:scaleX(.13)}}
+.coinshadow{transform-box:fill-box;transform-origin:center;animation:shadow 3.6s cubic-bezier(.15,.7,.2,1) both}
+@keyframes shadow{0%{transform:scaleX(.5);opacity:.2}42%{transform:scaleX(1);opacity:.55}100%{transform:scaleX(.32);opacity:.7}}
+.coincap{position:absolute;bottom:4%;left:0;right:0;text-align:center;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#F2B53A;opacity:0;animation:fade .6s 3.4s both}
+@keyframes fade{to{opacity:1}}
+
+/* 2 · SLICED */
+#slice{background:#F2EFE6;color:#111}
+#slice h2{font:400 clamp(44px,7vw,92px)/.88 'Anton',sans-serif;text-transform:uppercase}
+#slice .rec{background:#FF4F00;color:#fff}
+#slice .kit>div{background:#fff;border:1px solid #DDD8CB}
+#slice .kit .dk{background:#111;color:#fff;border-color:#111}
+.cut{position:relative;display:inline-block;font:400 clamp(72px,13vw,170px)/.84 'Anton',sans-serif;text-transform:uppercase;letter-spacing:-.005em;color:#111}
+.cut .a,.cut .b{display:block}
+.cut .b{position:absolute;inset:0;clip-path:polygon(0 64%,100% 34%,100% 100%,0 100%);transition:transform .9s cubic-bezier(.2,1.6,.3,1) .3s}
+.cut .a{clip-path:polygon(0 0,100% 0,100% 34%,0 64%)}
+.cut.go .b{transform:translate(.13em,.05em)}
+.cut svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cut line{stroke:#FF4F00;stroke-width:6;vector-effect:non-scaling-stroke;stroke-dasharray:2000;stroke-dashoffset:2000;transition:stroke-dashoffset .5s ease-in}
+.cut.go line{stroke-dashoffset:0}
+.wmSlice{font:400 30px/1 'Anton',sans-serif;text-transform:uppercase;white-space:nowrap;position:relative}
+.wmSlice b{color:#FF4F00;font-weight:400}
+
+/* 3 · THE WAVE */
+#wave{background:#1F3BFF;color:#fff}
+#wave h2{font:400 clamp(32px,5vw,62px)/.95 'Rubik Mono One',monospace;text-transform:uppercase;letter-spacing:-.02em}
+#wave h2 span{color:#FFD400}
+#wave .rec{background:#FFD400;color:#1F3BFF}
+#wave .kit>div{background:#1631D8;border:1px solid #3B55FF}
+#wave .kit .lt{background:#fff;color:#1F3BFF}
+.cards{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;width:100%;perspective:600px}
+.card{aspect-ratio:1;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.4,1)}
+.card i{position:absolute;inset:0;border-radius:2px;backface-visibility:hidden}
+.card i:first-child{background:#2A47FF}
+.card i:last-child{background:#FFD400;transform:rotateX(180deg)}
+.card.on{transform:rotateX(180deg)}
+.wavecap{text-align:center;margin-top:14px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.12em;opacity:.85}
+.wmWave{font:400 19px/1 'Rubik Mono One',monospace;text-transform:uppercase;white-space:nowrap}
+.wmWave b{color:#FFD400;font-weight:400}.lt .wmWave b{color:#1F3BFF;background:#FFD400;padding:0 .15em}
+
+/* 4 · THE LEANING HOUSE */
+#lean{background:#0A0A0A;color:#fff}
+#lean h2{font:700 clamp(40px,6vw,78px)/.9 'Space Grotesk',sans-serif;letter-spacing:-.05em}
+#lean .rec{background:#fff;color:#0A0A0A}
+#lean .kit>div{background:#151515;border:1px solid #262626}
+#lean .kit .lt{background:#fff;color:#0A0A0A}
+.leancap{font:400 13px 'JetBrains Mono',monospace;text-align:center;margin-top:8px;min-height:2.8em}
+.leancap b{display:block;font-size:15px}
+.wmLean{font:700 26px/1 'Space Grotesk',sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.wmLean b{font-weight:700;color:var(--acc,#B6FF3B)}
+
+@media (max-width:900px){.in{grid-template-columns:1fr;gap:20px}.stage{max-width:420px}}
+@media (max-width:520px){section.c{padding:44px 16px}.kit{grid-template-columns:1fr}.wmCoin,.wmLean{font-size:22px}.wmSlice{font-size:26px}.wmWave{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.coinspin,.coinshadow{animation:none;transform:scaleX(.13)}.coinshadow{transform:scaleX(.32)}.coincap{animation:none;opacity:1}.card,.cut .b,.cut line{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><span>LOGO ROUND 3 · NO RULES · preview only</span><nav aria-label="Concepts"><a href="#coin">1 On Its Edge</a><a href="#slice">2 Sliced</a><a href="#wave">3 The Wave</a><a href="#lean">4 Leaning House</a><a href="../">All directions</a></nav></div>
+<div class="intro">
+ <h1>Four logos with <span>no rules</span></h1>
+ <p>No palette limits and no safe choices. Each idea moves, comes with its own colours and type, and is shown as a favicon, an app icon and a site header. Tap "Play again" to replay an animation.</p>
+</div>
+
+<!-- 1 · ON ITS EDGE -->
+<section class="c" id="coin"><div class="in">
+ <div>
+  <div class="stage" id="coinstage"></div>
+  <div style="text-align:center"><button class="replay" data-replay="coin">▶ Play again</button></div>
+ </div>
+ <div>
+  <span class="num">Concept 1</span>
+  <h2>On its <em>edge</em><span class="rec">RECOMMENDED</span></h2>
+  <p class="idea">Toss a coin and it lands heads or tails, except about once in 6,000 throws, when it lands standing on its edge. That rare third outcome is the logo. The coin spins, wobbles and stops upright, and the mark is that thin gold sliver standing on its rim.</p>
+  <p class="why"><b>Why it works:</b> It's a story people retell. As a favicon, a vertical gold line with a shadow looks like nothing else in a browser tab.</p>
+  <div class="kit">
+   <div class="wide" data-kit="coin-dark"></div>
+   <div class="lt wide" data-kit="coin-light"></div>
+   <div><div class="icons" data-icons="coin"></div></div>
+   <div data-app="coin"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 2 · SLICED -->
+<section class="c" id="slice"><div class="in">
+ <div>
+  <div class="stage" style="aspect-ratio:auto;min-height:340px"><div class="cut" id="cut"><span class="a">The<br>House<br>Edge</span><span class="b" aria-hidden="true">The<br>House<br>Edge</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="-4" y1="65.2" x2="104" y2="32.8"/></svg></div></div>
+  <div style="text-align:center;margin-top:28px"><button class="replay" data-replay="slice">▶ Play again</button></div>
+ </div>
+ <div>
+  <span class="num">Concept 2</span>
+  <h2>Sliced</h2>
+  <p class="idea">An edge is something sharp. The wordmark is cut clean through by one diagonal stroke, and the lower half slips a few millimetres along the blade. The orange line is the cut, and the gap is the edge.</p>
+  <p class="why"><b>Why it works:</b> It's pure type, it's loud, and it suits posters. It can slice anything, from match cards to photos and headings, so the cut becomes the brand.</p>
+  <div class="kit">
+   <div class="wide" data-kit="slice-light"></div>
+   <div class="dk wide" data-kit="slice-dark"></div>
+   <div><div class="icons" data-icons="slice"></div></div>
+   <div data-app="slice"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 3 · THE WAVE -->
+<section class="c" id="wave"><div class="in">
+ <div>
+  <div class="stage" style="aspect-ratio:auto"><div class="cards" id="cards" role="img" aria-label="A crowd card display flipping between a house and 73%"></div></div>
+  <div class="wavecap" id="wavecap">SECTION 113 · HOLD UP YOUR CARD</div>
+ </div>
+ <div>
+  <span class="num">Concept 3</span>
+  <h2>The <span>wave</span></h2>
+  <p class="idea">The logo is a stadium card display. 169 fans each hold up one card, and a wave rolls across the stand to show the house, then flips to today's top number. The logo is held up by the crowd, and it changes every matchday.</p>
+  <p class="why"><b>Why it works:</b> It's a logo made by people, not by a designer. The pixel house still reads at 16px, and the card flip works as the loading animation.</p>
+  <div class="kit">
+   <div class="wide" data-kit="wave-dark"></div>
+   <div class="lt wide" data-kit="wave-light"></div>
+   <div><div class="icons" data-icons="wave"></div></div>
+   <div data-app="wave"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 4 · THE LEANING HOUSE -->
+<section class="c" id="lean"><div class="in">
+ <div>
+  <div class="stage" style="aspect-ratio:auto"><svg id="leansvg" viewBox="0 0 200 200" width="100%" style="max-width:440px" role="img" aria-label="The house shape built from a real forecast"></svg></div>
+  <div class="leancap" id="leancap" aria-live="polite"></div>
+ </div>
+ <div>
+  <span class="num">Concept 4</span>
+  <h2>The leaning house</h2>
+  <p class="idea">A logo that is never the same twice. The three walls are home, draw and away, sized by the real forecast. The roof leans toward the favourite, and the colour changes with each match. Every fixture gets its own house; these four are real ones from this week.</p>
+  <p class="why"><b>Why it works:</b> The logo is the data. Each match page, share card and favicon can show that match's own house, so there's a whole family of marks from one rule.</p>
+  <div class="kit">
+   <div class="wide" data-kit="lean-dark"></div>
+   <div class="lt wide" data-kit="lean-light"></div>
+   <div><div class="icons" data-icons="lean"></div></div>
+   <div data-app="lean"></div>
+  </div>
+ </div>
+</div></section>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let uid=0;
+/* ---------- 1 · coin ---------- */
+function coin(size,{animate=false,bg=null}={}){const id='c'+(++uid);
+ const face=`<g ${animate?'class="coinspin"':''}><circle cx="100" cy="98" r="62" fill="#A9700F"/><circle cx="96" cy="98" r="62" fill="#F2B53A"/><circle cx="96" cy="98" r="54" fill="none" stroke="#A9700F" stroke-width="2"/>
+  <path id="${id}" d="M96 98m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" fill="none"/>
+  <text font-family="JetBrains Mono,monospace" font-weight="700" font-size="9.5" letter-spacing="2.6" fill="#7A4F06"><textPath href="#${id}">THE HOUSE EDGE · ONE IN SIX THOUSAND · </textPath></text>
+  <path d="M74 112V92L96 74L118 92V112Z" fill="none" stroke="#7A4F06" stroke-width="5" stroke-linejoin="round"/><path d="M96 112V96" stroke="#7A4F06" stroke-width="5" stroke-linecap="round"/></g>`;
+ return `<svg viewBox="0 0 200 200" width="${size}" height="${size}" aria-hidden="true">${bg?`<rect width="200" height="200" rx="44" fill="${bg}"/>`:''}<ellipse ${animate?'class="coinshadow"':''} cx="98" cy="163" rx="46" ry="5" fill="#000" opacity=".55"/>${face}</svg>`}
+function coinMini(size,bg='#0D0D12'){ // favicon: the coin standing on its edge, a thin gold sliver with a shadow
+ return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><rect width="48" height="48" rx="11" fill="${bg}"/><ellipse cx="24" cy="40" rx="11" ry="2.4" fill="#000" opacity="${bg==='#F7EEDC'?.25:.6}"/><rect x="20.5" y="7" width="7" height="33" rx="3.5" fill="#A9700F"/><rect x="20.5" y="7" width="4.6" height="33" rx="2.3" fill="#F2B53A"/></svg>`}
+function playCoin(){const s=document.getElementById('coinstage');s.innerHTML=coin('100%',{animate:!reduce})+'<div class="coincap">IT LANDED ON ITS EDGE</div>'}
+/* ---------- 2 · slice ---------- */
+function sliceMark(size,dark=true){const bg=dark?'#111':'#F2EFE6',fg=dark?'#fff':'#111',id='s'+(++uid);
+ return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><defs><clipPath id="${id}a"><path d="M0 0H48V17L0 31Z"/></clipPath><clipPath id="${id}b"><path d="M0 31L48 17V48H0Z"/></clipPath></defs><rect width="48" height="48" rx="11" fill="${bg}"/>
+ <g font-family="Anton,Impact,sans-serif" font-size="30" fill="${fg}" text-anchor="middle"><text x="24" y="36" clip-path="url(#${id}a)">HE</text><text x="27" y="37.6" clip-path="url(#${id}b)">HE</text></g><path d="M-2 31.6L50 16.4" stroke="#FF4F00" stroke-width="2.6"/></svg>`}
+function playSlice(){const c=document.getElementById('cut');c.classList.remove('go');void c.offsetWidth;setTimeout(()=>c.classList.add('go'),reduce?0:250)}
+/* ---------- 3 · wave ---------- */
+const N=13;
+const HOUSE=["......#......",".....###.....","....#####....","...#######...","..#########..",".###########.","...#######...","...#######...","...##...##...","...##...##...","...##...##...","...#######...","............."];
+const PCT=[".............",".............",".............","###.###.#..#.","..#...#...#..",".#...##..#...",".#....#.#....",".#..###.#..#.",".............","#############",".............",".............","............."];
+function waveMini(size,dark=true){const bg=dark?'#1F3BFF':'#fff',on='#FFD400',off=dark?'#2A47FF':'#E6EAFF',g=["..#..",".###.","#####",".#.#.",".###."];let r='';
+ g.forEach((row,y)=>[...row].forEach((ch,x)=>{r+=`<rect x="${6+x*7.4}" y="${6+y*7.4}" width="6.4" height="6.4" rx="1" fill="${ch==='#'?on:off}"/>`}));
+ return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><rect width="48" height="48" rx="11" fill="${bg}"/>${r}</svg>`}
+const cards=document.getElementById('cards');
+for(let i=0;i<N*N;i++){const d=document.createElement('div');d.className='card';d.innerHTML='<i></i><i></i>';cards.append(d)}
+let which=0;
+function showWave(pat,cap){[...cards.children].forEach((el,i)=>{const x=i%N,y=Math.floor(i/N);el.style.transitionDelay=reduce?'0ms':((x+y)*45)+'ms';el.classList.toggle('on',pat[y][x]==='#')});document.getElementById('wavecap').textContent=cap}
+function cycleWave(){which=(which+1)%2;showWave(which?PCT:HOUSE,which?'TODAY · BAYERN TO BEAT KÖLN · 73%':'SECTION 113 · HOLD UP YOUR CARD')}
+/* ---------- 4 · leaning house ---------- */
+const FIX=[['Bayern v Köln','Bundesliga',[.73,.15,.12],'#B6FF3B'],['PSV v Go Ahead Eagles','Eredivisie',[.61,.18,.21],'#3BE7FF'],['Chelsea v Leeds','Premier League',[.51,.24,.25],'#FF3BD4'],['Burnley v Birmingham','Championship',[.37,.26,.37],'#FFB13B']];
+function leanGeom(p){const H=120,base=176,xs=[36,84,132],w=32,h=p.map(v=>Math.max(14,v*H*1.25)),top=Math.max(...h),fav=p.indexOf(Math.max(...p));const ax=xs[fav]+w/2,ay=base-top-38;
+ return {xs,w,h,base,ax,ay}}
+function leanSVG(p,acc,{size=null,mini=false,bg=null,ink='#fff'}={}){const g=leanGeom(p);const L=g.xs[0]-6,R=g.xs[2]+g.w+6;
+ const roof=`M${L} ${g.base}V${g.base-g.h[0]-6}L${g.ax} ${g.ay}L${R} ${g.base-g.h[2]-6}V${g.base}Z`;
+ const bars=g.xs.map((x,i)=>`<rect x="${x}" y="${g.base-g.h[i]}" width="${g.w}" height="${g.h[i]}" fill="${bg||'#0A0A0A'}" opacity="${mini?1:.9}"/>`).join('');
+ const lbl=mini?'':g.xs.map((x,i)=>`<text x="${x+g.w/2}" y="${g.base-g.h[i]+16}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="${acc}">${Math.round(p[i]*100)}</text>`).join('');
+ return {roof,bars,lbl,svg:`<svg viewBox="${mini?'20 20 160 160':'0 0 200 200'}" ${size?`width="${size}" height="${size}"`:''} aria-hidden="true">${bg?`<rect x="20" y="20" width="160" height="160" rx="36" fill="${bg}"/>`:''}<path d="${roof}" fill="${acc}"/>${bars}${lbl}</svg>`}}
+let li=0,raf=0,cur=FIX[0][2].slice();
+function drawLean(p,acc){const s=leanSVG(p,acc);document.getElementById('leansvg').innerHTML=`<path d="${s.roof}" fill="${acc}"/>${s.bars}${s.lbl}<text x="100" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#777" letter-spacing="2">HOME · DRAW · AWAY</text>`}
+function toLean(i){const [name,lg,p,acc]=FIX[i];document.getElementById('leancap').innerHTML=`<b style="color:${acc}">${name}</b>${lg} · ${p.map(v=>Math.round(v*100)).join(' / ')}`;
+ document.documentElement.style.setProperty('--acc',acc);
+ if(reduce){cur=p.slice();drawLean(cur,acc);return}
+ const from=cur.slice(),t0=performance.now();cancelAnimationFrame(raf);
+ const step=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);cur=from.map((v,j)=>v+(p[j]-v)*e);drawLean(cur,acc);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+
+/* ---------- kits ---------- */
+const kit={
+ 'coin-dark':`<span style="display:flex;align-items:center;gap:12px">${coinMini(44)}<span class="wmCoin">The House <b>Edge</b></span></span>`,
+ 'coin-light':`<span style="display:flex;align-items:center;gap:12px">${coinMini(44,'#F7EEDC')}<span class="wmCoin">The House <b>Edge</b></span></span>`,
+ 'slice-light':`<span style="display:flex;align-items:center;gap:12px">${sliceMark(44)}<span class="wmSlice">The House <b>Edge</b></span></span>`,
+ 'slice-dark':`<span style="display:flex;align-items:center;gap:12px">${sliceMark(44,false)}<span class="wmSlice">The House <b>Edge</b></span></span>`,
+ 'wave-dark':`<span style="display:flex;align-items:center;gap:12px">${waveMini(44,false)}<span class="wmWave">The House <b>Edge</b></span></span>`,
+ 'wave-light':`<span style="display:flex;align-items:center;gap:12px">${waveMini(44)}<span class="wmWave">The House <b>Edge</b></span></span>`,
+ 'lean-dark':`<span style="display:flex;align-items:center;gap:12px">${leanSVG(FIX[0][2],FIX[0][3],{size:44,mini:true,bg:'#1d1d1d'}).svg}<span class="wmLean">The House <b>Edge</b></span></span>`,
+ 'lean-light':`<span style="display:flex;align-items:center;gap:12px">${leanSVG(FIX[2][2],'#0A0A0A',{size:44,mini:true,bg:'#FF3BD4'}).svg}<span class="wmLean" style="--acc:#C4009C">The House <b>Edge</b></span></span>`
+};
+document.querySelectorAll('[data-kit]').forEach(el=>el.innerHTML=kit[el.dataset.kit]);
+const icon={coin:s=>coinMini(s),slice:s=>sliceMark(s),wave:s=>waveMini(s),lean:s=>leanSVG(FIX[0][2],FIX[0][3],{size:s,mini:true,bg:'#1d1d1d'}).svg};
+document.querySelectorAll('[data-icons]').forEach(el=>{const f=icon[el.dataset.icons];el.innerHTML=[16,32,48].map(s=>`<figure>${f(s)}<small>${s}px</small></figure>`).join('')});
+document.querySelectorAll('[data-app]').forEach(el=>{const k=el.dataset.app;const big=k==='lean'?FIX.map(([, ,p,a])=>leanSVG(p,a,{size:46,mini:true,bg:'#1d1d1d'}).svg).join(''):icon[k](60);el.innerHTML=`<div style="text-align:center"><div style="display:flex;gap:6px;justify-content:center">${big}</div><small>${k==='lean'?'one icon per match':'app icon'}</small></div>`});
+
+/* ---------- start when visible ---------- */
+const started=new Set();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||started.has(e.target.id))return;started.add(e.target.id);
+ if(e.target.id==='coin')playCoin();
+ if(e.target.id==='slice')playSlice();
+ if(e.target.id==='wave'){showWave(HOUSE,'SECTION 113 · HOLD UP YOUR CARD');if(!reduce)setInterval(cycleWave,3600)}
+ if(e.target.id==='lean'){toLean(0);setInterval(()=>{li=(li+1)%FIX.length;toLean(li)},reduce?6000:2600)}
+}),{threshold:.25});
+['coin','slice','wave','lean'].forEach(id=>io.observe(document.getElementById(id)));
+document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',()=>b.dataset.replay==='coin'?playCoin():playSlice()));
+</script>
+</body>
+</html>
