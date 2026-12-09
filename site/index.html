@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Heritage Ajiboye | PMONIO</title>
-<meta name="description" content="Heritage Ajiboye builds with AI and develops product campaigns for AI and Web3 teams. See selected products and writing.">
+<meta name="description" content="Heritage Ajiboye builds AI products, websites and product campaigns. See selected work and writing.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Heritage Ajiboye | PMONIO">
-<meta property="og:description" content="Product demos, content strategy and AI projects by Heritage Ajiboye.">
+<meta property="og:description" content="Websites, product demos and selected AI projects by Heritage Ajiboye.">
 <meta property="og:image" content="https://pmonio.com/og.png">
 <meta property="og:url" content="https://pmonio.com/">
 <link rel="canonical" id="canon" href="https://pmonio.com/">
@@ -286,6 +286,30 @@ form{display:grid;gap:16px}
   .page{display:block!important;position:relative;inset:auto;overflow:visible;break-after:page;box-shadow:none;animation:none!important;transform:none!important}
   .name{clip-path:none!important} .stack{display:none}
 }
+/* A common index for the professional pages; the notebook remains intact. */
+.portfolio-page .portfolio-dock{display:flex;flex-wrap:wrap;gap:2px 5px;margin:0 0 24px;max-width:fit-content;padding:3px;border:1px solid #2b2b2e45;border-radius:8px;background:#f6f1e3e8}
+.portfolio-dock a{display:inline-flex;align-items:center;min-height:44px;padding:4px 11px;border-radius:5px;color:var(--graphite);font:600 16px/1.15 var(--body);text-decoration:none}
+.portfolio-dock a[aria-current="page"]{background:#eadeb8;text-decoration:underline;text-underline-offset:3px}
+.portfolio-dock a:hover,.portfolio-dock a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.portfolio-page .name{clip-path:none;font-size:clamp(44px,9vw,104px)}
+.portfolio-page .hello-k{font-size:26px}
+.portfolio-page .what{max-width:34ch}
+.portfolio-page .tagline{font-family:var(--body);font-size:18px;line-height:1.4;margin:7px 0 24px}
+.portfolio-list{max-width:640px;margin:16px 0 18px}
+.project-line{border-top:1px solid #2b2b2e55;padding:12px 0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,3fr);gap:5px 18px}
+.project-line h3{font:600 20px/1.25 var(--body)}
+.project-line p{margin:0;line-height:1.35}
+.portfolio-lead{border-left:3px solid var(--accent);padding:13px 14px;margin:10px 0 18px;max-width:640px;background:#f6f1e3ed}
+.portfolio-lead h2,.portfolio-lead h3{font-size:36px;margin:0 0 5px}
+.portfolio-lead p{margin:0 0 7px}
+.portfolio-lead a,.project-line a,.portfolio-service a{text-decoration:underline;text-underline-offset:3px}
+.portfolio-service{margin:13px 0;color:var(--lead);line-height:1.35}
+.portfolio-mode .tabs{display:none}
+@media (max-width:820px){
+  .portfolio-page .portfolio-dock{margin-bottom:18px}
+  .portfolio-dock a{padding-inline:8px;font-size:15px}
+  .project-line{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -307,19 +331,21 @@ form{display:grid;gap:16px}
     </section>
 
     <!-- 1 HELLO -->
-    <section class="page" data-id="hello" data-title="Hello">
+    <section class="page portfolio-page" data-id="hello" data-title="Hello">
+      <nav class="portfolio-dock" aria-label="Portfolio"><a href="/" data-go="hello" aria-current="page">Home</a><a href="/builds" data-go="builds">Work</a><a href="/links" data-go="links">Writing</a><a href="/contact" data-go="contact">Contact</a></nav>
       <span class="hello-k">Heritage Ajiboye</span><br>
       <div class="namewrap">
-        <h1 class="name" id="name"></h1>
+        <h1 class="name" id="name">PMONIO<span class="dot">.</span></h1>
         <svg class="pencilfly" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(40 32 32)"><rect x="27" y="4" width="10" height="40" fill="#f2b632" stroke="#2b2b2e" stroke-width="2"/><rect x="27" y="0" width="10" height="6" fill="#e58a8a" stroke="#2b2b2e" stroke-width="2"/><path d="M27 44 L32 60 L37 44Z" fill="#f3d9a8" stroke="#2b2b2e" stroke-width="2"/><path d="M30.5 54 L32 60 L33.5 54Z" fill="#2b2b2e"/></g></svg>
       </div>
-      <p class="what" id="what"></p>
-      <p class="tagline" id="tagline"></p>
-      <nav class="home-actions" aria-label="Portfolio">
-        <a class="chip primary" href="/practice" data-go="practice">Work with me</a>
-        <a class="chip" href="/builds" data-go="builds">Products</a>
-        <a class="chip" href="/links" data-go="links">Writing</a>
-      </nav>
+      <p class="what" id="what">I build AI products and help founders explain theirs.</p>
+      <p class="tagline" id="tagline">Websites, product demos and content strategy for AI and Web3 teams.</p>
+      <article class="portfolio-lead">
+        <h2>AbegHR</h2>
+        <p>I put the draft in front of the applicant before it goes out, so they can check it against their work history.</p>
+        <a href="/builds" data-go="builds">Read how I built it</a>
+      </article>
+      <p class="portfolio-service"><a href="/practice" data-go="practice">Work with me</a></p>
       <a class="home-note" href="/cover" data-go="cover">Open the field notebook →</a>
       <div class="pno">1</div>
     </section>
@@ -348,13 +374,20 @@ form{display:grid;gap:16px}
     </section>
 
     <!-- 4 CURRENT BUILDS -->
-    <section class="page" data-id="builds" data-title="Current builds" data-tab="#b9e3a4">
-      <div class="doodle sk" data-sk="doodle" data-d="bell" style="--r:5deg"><span class="cap">P(shipped) = 1</span></div>
-      <div class="mnote" style="top:120px">out in<br>the wild</div>
-      <div class="label"><b>02</b> current builds</div>
-      <h2>Current builds</h2>
-      <p class="lead">Selected products I’ve built.</p>
-      <div class="cards" id="builds"></div>
+    <section class="page portfolio-page" data-id="builds" data-title="Work" data-tab="#b9e3a4">
+      <nav class="portfolio-dock" aria-label="Portfolio"><a href="/" data-go="hello">Home</a><a href="/builds" data-go="builds" aria-current="page">Work</a><a href="/links" data-go="links">Writing</a><a href="/contact" data-go="contact">Contact</a></nav>
+      <h2>Selected work</h2>
+      <article class="portfolio-lead">
+        <h3>AbegHR</h3>
+        <p>I built AbegHR to help people in Nigeria find jobs they can apply for and prepare a draft for the role.</p>
+        <p>I kept review in the workflow. Applicants can check what the draft says about their work before anything goes out.</p>
+        <a href="https://abeghr.com/jobs/nigeria-remote" target="_blank" rel="noopener">Browse AbegHR’s public job board ↗</a>
+      </article>
+      <div class="portfolio-list">
+        <article class="project-line"><h3><a href="https://thehouseedge.app/" target="_blank" rel="noopener">The House Edge ↗</a></h3><p>An analytics platform that starts with football and basketball.</p></article>
+        <article class="project-line"><h3><a href="https://clerk-it-nine.vercel.app/" target="_blank" rel="noopener">Clerkit ↗</a></h3><p>A tool for medical students to write up patient cases on a phone.</p></article>
+      </div>
+      <p class="portfolio-service"><a href="/practice" data-go="practice">Work with me</a></p>
       <div class="pno">4</div>
     </section>
 
@@ -369,10 +402,12 @@ form{display:grid;gap:16px}
     </section>
 
     <!-- 6 PRACTICE -->
-    <section class="page" data-id="practice" data-title="Work with me" data-tab="#f5c6a5">
+    <section class="page portfolio-page" data-id="practice" data-title="Work with me" data-tab="#f5c6a5">
+      <nav class="portfolio-dock" aria-label="Portfolio"><a href="/" data-go="hello">Home</a><a href="/builds" data-go="builds">Work</a><a href="/links" data-go="links">Writing</a><a href="/contact" data-go="contact">Contact</a></nav>
       <div class="label"><b>04</b> services</div>
       <h2>Work with me</h2>
       <div class="work-list">
+        <article class="work-line"><h3>Websites</h3><p>I build landing pages and revise existing ones so people can see what the product does and where to start.</p></article>
         <article class="work-line"><h3>Product campaigns on X</h3><p>I turn the questions buyers ask in replies into demos and a plan for where to share them.</p></article>
         <article class="work-line"><h3>Founder writing</h3><p>I turn a founder’s notes or a product walkthrough into a story their buyers can follow.</p></article>
         <article class="work-line"><h3>AI prototypes and testing</h3><p>I build with AI tools and test where the work needs human review. In AbegHR, I check application drafts against the original CV.</p></article>
@@ -391,7 +426,8 @@ form{display:grid;gap:16px}
     </section>
 
     <!-- 8 LINKS -->
-    <section class="page" data-id="links" data-title="Writing" data-tab="#a8e0e0">
+    <section class="page portfolio-page" data-id="links" data-title="Writing" data-tab="#a8e0e0">
+      <nav class="portfolio-dock" aria-label="Portfolio"><a href="/" data-go="hello">Home</a><a href="/builds" data-go="builds">Work</a><a href="/links" data-go="links" aria-current="page">Writing</a><a href="/contact" data-go="contact">Contact</a></nav>
       <div class="label"><b>06</b> selected work</div>
       <h2>Writing and research</h2>
       <div class="work-list">
@@ -411,7 +447,8 @@ form{display:grid;gap:16px}
     </section>
 
     <!-- 10 CONTACT -->
-    <section class="page" data-id="contact" data-title="Contact" data-tab="#ffc2d4">
+    <section class="page portfolio-page" data-id="contact" data-title="Contact" data-tab="#ffc2d4">
+      <nav class="portfolio-dock" aria-label="Portfolio"><a href="/" data-go="hello">Home</a><a href="/builds" data-go="builds">Work</a><a href="/links" data-go="links">Writing</a><a href="/contact" data-go="contact" aria-current="page">Contact</a></nav>
       <div class="doodle sk" data-sk="doodle" data-d="code" style="--r:3deg"></div>
       <div class="label"><b>08</b> contact</div>
       <h2>Write <span class="underlined sk" data-sk="under">to me</span>.</h2>
@@ -453,8 +490,8 @@ form{display:grid;gap:16px}
    ===================================================================== */
 const CV = {
   name: "PMONIO",
-  what: "I build with AI and help technical founders show what their products do.",
-  tagline: "Product demos and content strategy for AI and Web3 teams.",
+  what: "I build AI products and help founders explain theirs.",
+  tagline: "Websites, product demos and content strategy for AI and Web3 teams.",
   // the "where…" lines on the About page. [doodle, words]; <b> marks the second half.
   meets: [
     ["bio",   "biology meets <b>data</b>"],
@@ -469,13 +506,6 @@ const CV = {
   ],
   interests: ["human physiology", "healthcare", "artificial intelligence", "robotics", "financial systems", "sports analytics", "creative technology", "independent research"],
 
-  // CURRENT BUILDS. "text" is optional: leave it "" to show just the name and link.
-  // art: edge | gem | med | book (the sketch drawn on the card)
-  live: [
-    { name: "AbegHR", url: "https://abeghr.com", art: "clerk", text: "Find jobs and prepare CVs and cover letters for the applicant to review." },
-    { name: "The House Edge", url: "https://thehouseedge.app", art: "edge", text: "An analytics platform that starts with football and basketball. It estimates the probability of match outcomes from past results." },
-    { name: "Clerkit", url: "https://clerk-it-nine.vercel.app", art: "clerk", text: "A tool for medical students to write up patient cases on a phone, even with no signal on the ward." }
-  ],
   experiments: [
     { name: "Forex Edge", art: "edge", text: "An ongoing project to test trading rules against recorded market data." },
     { name: "Vanta Run", art: "run", text: "A motion-controlled racing and combat game where your smartphone's sensors are the controller." },
@@ -511,9 +541,6 @@ $("what").textContent = CV.what;
 $("tagline").innerHTML = CV.tagline;
 const meetsHTML = `<div class="meets-wrap"><span class="meets-k">where…</span><ul class="meets">` + CV.meets.map(([d,t],i)=>`<li><span class="mi sk" data-sk="doodle" data-d="m_${d}" aria-hidden="true"></span><span>${t}</span></li>`).join("") + `</ul></div>`;
 $("aboutText").innerHTML = CV.about.map((p,i)=>`<p>${p}</p>` + (i===1 ? meetsHTML : "")).join("") + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
-$("builds").innerHTML = CV.live.map(b=>`<a class="card" href="${esc(b.url)}" target="_blank" rel="noopener">
-  <div class="shot sk" data-sk="shot" data-art="${b.art}" data-host="${esc(host(b.url))}"></div>
-  <div class="status"><i class="live">● live</i></div><h3>${esc(b.name)}</h3>${b.text?`<p>${esc(b.text)}</p>`:""}<span class="url">${esc(host(b.url))} ↗</span></a>`).join("");
 $("experiments").innerHTML = CV.experiments.map(p=>`<article class="frame">
   <div class="shot sk" data-sk="shot" data-art="${p.art}"></div>
   <div class="status"><i class="exp">experiment</i></div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></article>`).join("");
@@ -790,7 +817,7 @@ function settle(p, i){
     const base = reduced ? 0 : 500;
     p.querySelectorAll(".meets li").forEach((li,k)=>setTimeout(()=>{ li.classList.add("in"); inkIn(li.querySelector(".mi")); }, base + k*(reduced?0:600)));
   }
-  if(p.dataset.id==="hello" && !p.classList.contains("written")){
+  if(p.dataset.id==="hello" && !p.classList.contains("portfolio-page") && !p.classList.contains("written")){
     p.classList.add("writing");
     setTimeout(()=>{ p.classList.remove("writing"); p.classList.add("written"); }, 2700);
   }
@@ -798,6 +825,7 @@ function settle(p, i){
 }
 function after(){
   const p = pages[cur];
+  document.body.classList.toggle("portfolio-mode", p.classList.contains("portfolio-page"));
   pages.forEach((q,k)=>{ if(k!==cur) q.setAttribute("inert",""); else q.removeAttribute("inert"); });
   $("where").innerHTML = cur===0 ? "PMONIO" : `${esc(p.dataset.title)}<small>p. ${cur} of ${pages.length-1}</small>`;
   $("prevBtn").disabled = cur===0; $("nextBtn").disabled = cur===pages.length-1;
