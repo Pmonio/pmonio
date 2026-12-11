@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PMONIO — field notebook</title>
-<meta name="description" content="PMONIO: builder and independent researcher. Current builds, experiments, study and content links, kept in a pencil notebook.">
+<title>Heritage Ajiboye (PMONIO) · AI product developer and content strategist</title>
+<meta name="description" content="Heritage Ajiboye (PMONIO), AI product developer and content strategist. Builder of The House Edge and AbegHR. Projects, writing and CV.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PMONIO — field notebook">
-<meta property="og:description" content="Curiosity is my compass. I research, build, and question everything.">
+<meta property="og:title" content="Heritage Ajiboye (PMONIO) · AI product developer and content strategist">
+<meta property="og:description" content="Builder of The House Edge and AbegHR. Projects, writing and CV.">
 <meta property="og:image" content="https://pmonio.com/og.png">
 <meta property="og:url" content="https://pmonio.com/">
 <link rel="canonical" id="canon" href="https://pmonio.com/">
@@ -134,6 +134,14 @@ svg text{font-family:var(--script);fill:var(--lead)}
 @keyframes pulse{50%{box-shadow:0 0 0 6px #2f9a4a11}}
 .chip{position:relative;padding:3px 14px;font-family:var(--script);font-size:24px;font-weight:700;text-decoration:none;color:var(--graphite);display:inline-block}
 .chip:hover{transform:rotate(-2deg)}
+.featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px;max-width:760px;margin:4px 0 18px}
+.feat{border-left:3px solid var(--accent);padding:4px 0 4px 14px}
+.feat h3{margin:0;font-size:24px}.feat h3 a{color:inherit}
+.feat .st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#2f7a3d}
+.feat p{margin:4px 0 0;font-size:16px;line-height:1.42;color:#3b3b40}
+.feat .num{font-family:var(--script);font-size:22px;font-weight:700;color:var(--ink);line-height:1.15;margin-top:6px}
+.cvrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0 0}
+.cvrow .k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--lead);text-transform:uppercase}
 .turnhint{margin-top:34px;font-family:var(--script);font-size:24px;color:var(--ink);display:inline-block;transform:rotate(-2deg)}
 
 /* contents */
@@ -261,7 +269,7 @@ form{display:grid;gap:16px}
   .portrait{width:210px;justify-self:center}
   .cover .clabel{padding:22px 20px 18px;max-width:84%}
   .cover .clabel .s{font-size:22px}
-  .cards,.board,.shelves{grid-template-columns:1fr;gap:24px}
+  .cards,.board,.shelves,.featured{grid-template-columns:1fr;gap:24px}
   .skill{grid-template-columns:1fr 92px;gap:2px 10px}
   .skill span{grid-column:1/-1;font-size:16px}
   .sticky{width:100%;min-height:0}
@@ -288,28 +296,34 @@ form{display:grid;gap:16px}
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
     <div class="spiral" aria-hidden="true"></div>
 
-    <!-- 0 COVER -->
-    <section class="page cover" data-id="cover" data-title="Cover">
-      <div class="band"></div>
-      <div class="clabel">
-        <div class="t">PMONIO</div>
-        <div class="s">field notebook · research, builds &amp; experiments</div>
-        <div class="n">NO. 01 · IF FOUND, PLEASE READ</div>
-      </div>
-      <button class="open" id="openBtn">open the notebook →</button>
-    </section>
 
     <!-- 1 HELLO -->
-    <section class="page" data-id="hello" data-title="Hello">
-      <span class="hello-k">from the notebook of</span><br>
+    <section class="page written" data-id="hello" data-title="Hello">
+      <span class="hello-k">from the notebook of Heritage Ajiboye</span><br>
       <div class="namewrap">
-        <h1 class="name" id="name"></h1>
-        <svg class="pencilfly" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(40 32 32)"><rect x="27" y="4" width="10" height="40" fill="#f2b632" stroke="#2b2b2e" stroke-width="2"/><rect x="27" y="0" width="10" height="6" fill="#e58a8a" stroke="#2b2b2e" stroke-width="2"/><path d="M27 44 L32 60 L37 44Z" fill="#f3d9a8" stroke="#2b2b2e" stroke-width="2"/><path d="M30.5 54 L32 60 L33.5 54Z" fill="#2b2b2e"/></g></svg>
+        <h1 class="name" id="name">PMONIO<span class="dot">.</span></h1>
       </div>
-      <p class="what" id="what"></p>
-      <p class="tagline" id="tagline"></p>
-      <div class="livebar" id="livebar"></div>
-      <button class="turnhint" data-go="contents">turn the page for the contents →</button>
+      <p class="what" id="what">AI product developer and content strategist. I build web products with AI tools and write about technology for readers who do not follow it every day.</p>
+      <div class="featured">
+        <article class="feat">
+          <span class="st">● live since October 2026</span>
+          <h3><a href="https://thehouseedge.app" target="_blank" rel="noopener">The House Edge ↗</a></h3>
+          <p>A football and basketball forecast site. Every published pick is graded in public against what the model expected.</p>
+          <div class="num">500+ monthly visitors</div>
+          <div class="num">74.2% of 3,904 basketball picks at 65% or higher came true (11 Dec 2026)</div>
+        </article>
+        <article class="feat">
+          <span class="st">● private beta</span>
+          <h3><a href="https://abeghr.com" target="_blank" rel="noopener">AbegHR ↗</a></h3>
+          <p>A job search tool for people in Nigeria. It flags gaps in a CV, then uses AI to draft an application from the person's work history.</p>
+          <div class="num">2,841 job listings from 90 sources (Dec 2026)</div>
+        </article>
+      </div>
+      <div class="cvrow"><span class="k">my CV</span>
+        <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-ai-product-developer-cv.pdf" target="_blank" rel="noopener">AI product developer ↓</a>
+        <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-content-strategist-cv.pdf" target="_blank" rel="noopener">content strategist ↓</a>
+      </div>
+      <button class="turnhint" data-go="contents">turn the page for the rest of the notebook →</button>
       <div class="pno">1</div>
     </section>
 
@@ -437,8 +451,7 @@ form{display:grid;gap:16px}
    ===================================================================== */
 const CV = {
   name: "PMONIO",
-  what: "Builder & independent researcher. I make products where health, data, sport, AI and games overlap.",
-  tagline: "Curiosity is my compass. I research, build, and <span class='circled sk' data-sk='circle'>question everything</span>.",
+  // the Hello page (name, role, featured work, CV) is written straight into the HTML above
   // the "where…" lines on the About page. [doodle, words]; <b> marks the second half.
   meets: [
     ["bio",   "biology meets <b>data</b>"],
@@ -454,12 +467,14 @@ const CV = {
   interests: ["human physiology", "healthcare", "artificial intelligence", "robotics", "financial systems", "sports analytics", "creative technology", "independent research"],
 
   // CURRENT BUILDS. "text" is optional: leave it "" to show just the name and link.
-  // art: edge | gem | med | book (the sketch drawn on the card)
+  // art: edge | abeg | med | clerk | book (the sketch drawn on the card)
   live: [
     { name: "The House Edge", url: "https://thehouseedge.app", art: "edge",
-      text: "A probabilistic sports intelligence platform combining mathematical modelling, data analysis and forecasting." },
+      text: "Football and basketball forecasts with every pick graded in public. Live since October 2026, with over 500 monthly visitors and a Telegram bot." },
+    { name: "AbegHR", url: "https://abeghr.com", art: "abeg",
+      text: "A job search tool for people in Nigeria, in private beta. It gathers listings from 90 sources and drafts applications with AI after flagging gaps in a CV." },
     { name: "Mediqit", url: "https://mediqit.com", art: "med",
-      text: "Healthcare commerce focused on improving access to medical supplies and home diagnostic products." },
+      text: "A home health equipment shop preparing to launch in Nigeria. I wrote the site and product copy and added sign-up for launch news." },
     { name: "Clerkit", url: "https://clerk-it-nine.vercel.app", art: "clerk",
       text: "A clerking companion for medical students: write up patient cases on your phone, even with no signal on the ward." },
     { name: "PMONIO", url: "https://pmonio.com", art: "book",
@@ -490,16 +505,23 @@ const CV = {
   // LINK LIBRARY. Each item: [title, url, short note]. Empty lists show "nothing pinned here yet".
   links: {
     content: [
+      ["The Dawn of the Machine Economy", "https://x.com/I_am_patrimonio/status/1979895336991662387", "my article on AI and robotics, October 2025"],
       ["X · @I_am_patrimonio", "https://x.com/I_am_patrimonio", "threads, thoughts and build notes"]
       // ["YouTube", "https://youtube.com/@...", "videos"],
     ],
     study: [
       // ["Title of a course, paper or book", "https://...", "why it's worth your time"],
     ],
-    builds: "live"   // "live" = reuse the current builds above. Or give your own list like the others.
+    builds: "live",  // "live" = reuse the current builds above. Or give your own list like the others.
+    cv: [
+      ["CV · AI product developer", "/cv/heritage-ajiboye-ai-product-developer-cv.pdf", "PDF, one page"],
+      ["CV · content strategist", "/cv/heritage-ajiboye-content-strategist-cv.pdf", "PDF, one page"],
+      ["GitHub · Pmonio", "https://github.com/Pmonio", "code for my public projects"]
+    ]
   },
   now: [
-    ["building", "The House Edge, Mediqit and Vanta Run, one experiment at a time."],
+    ["building", "The House Edge and AbegHR, with Mediqit and Vanta Run on the side."],
+    ["open to", "Remote roles in AI product work or content strategy."],
     ["thinking about", "AI, robotics, science, sport, health and what happens where they overlap."],
     ["coming soon", "Videos on research and behind-the-scenes building."]
   ],
@@ -513,11 +535,7 @@ const CV = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const host = u => u.replace(/^https?:\/\//,'').replace(/\/$/,'');
-$("name").innerHTML = esc(CV.name) + '<span class="dot">.</span>';
-$("what").textContent = CV.what;
-$("tagline").innerHTML = CV.tagline;
 const meetsHTML = `<div class="meets-wrap"><span class="meets-k">where…</span><ul class="meets">` + CV.meets.map(([d,t],i)=>`<li><span class="mi sk" data-sk="doodle" data-d="m_${d}" aria-hidden="true"></span><span>${t}</span></li>`).join("") + `</ul></div>`;
-$("livebar").innerHTML = `<span class="k">current builds</span>` + CV.live.map(b=>`<a class="chip sk" data-sk="box" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)} ↗</a>`).join("");
 $("aboutText").innerHTML = CV.about.map((p,i)=>`<p>${p}</p>` + (i===1 ? meetsHTML : "")).join("") + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
 $("builds").innerHTML = CV.live.map(b=>`<a class="card" href="${esc(b.url)}" target="_blank" rel="noopener">
   <div class="shot sk" data-sk="shot" data-art="${b.art}" data-host="${esc(host(b.url))}"></div>
@@ -527,11 +545,11 @@ $("experiments").innerHTML = CV.experiments.map(p=>`<article class="frame">
   <div class="status"><i class="exp">experiment</i></div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></article>`).join("");
 $("skillList").innerHTML = CV.skills.map(([s,l])=>`<div class="skill"><span>${esc(s)}</span><div class="boxes sk" data-sk="boxes" data-lvl="${l}"></div><em>${esc(CV.levelNames[l])}</em></div>`).join("");
 $("logList").innerHTML = CV.log.map(([y,h,t])=>`<div class="entry"><time>${esc(y)}</time><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("");
-const shelf = (title, note, items) => `<div class="shelf"><h3>${title} <small>${note}</small></h3>${items.length
+const shelf = (title, note, items) => !items.length ? "" : `<div class="shelf"><h3>${title} <small>${note}</small></h3>${items.length
   ? `<ul>${items.map(([t,u,n])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>${n?`<small>${esc(n)}</small>`:""}</li>`).join("")}</ul>`
   : `<div class="empty">nothing pinned here yet</div>`}</div>`;
 const buildLinks = CV.links.builds === "live" ? CV.live.map(b=>[b.name, b.url, host(b.url)]) : CV.links.builds;
-$("shelves").innerHTML = shelf("Content", "watch · read", CV.links.content) + shelf("Study", "learn", CV.links.study) + shelf("Products &amp; builds", "use", buildLinks);
+$("shelves").innerHTML = shelf("Writing &amp; content", "read · watch", CV.links.content) + shelf("CV &amp; code", "download · browse", CV.links.cv) + shelf("Study", "learn", CV.links.study) + shelf("Products &amp; builds", "use", buildLinks);
 $("pinned").innerHTML = CV.now.map(([h,t])=>`<div class="sticky"><b>${esc(h)}</b>${esc(t)}</div>`).join("");
 $("xLink").innerHTML = (CV.email ? `<a class="bigx sk" data-sk="under" href="mailto:${esc(CV.email)}">${esc(CV.email)}</a><p style="margin:6px 0 26px;font-size:16px;color:var(--lead)">email me, I read everything</p>` : "")
   + `<a class="bigx sk" data-sk="under" href="${esc(CV.x)}" target="_blank" rel="noopener">DM me on X ↗</a><p style="margin-top:6px;font-size:16px;color:var(--lead)">@${esc(CV.x.split("/").pop())}</p>`;
@@ -650,6 +668,16 @@ const ART = {
     twice(s, rect(w*.42,Y(.08),w*.16,H*.1,.5),{w:2});
     [.34,.44,.54].forEach((v,i)=>add(s, line(w*.36,Y(v),w*(i===2?.52:.64),Y(v),.5),{w:1.5,c:C("--lead")}));
     add(s, poly([[w*.35,Y(.72)],[w*.43,Y(.72)],[w*.47,Y(.6)],[w*.52,Y(.84)],[w*.56,Y(.72)],[w*.65,Y(.72)]],.5),{w:2.4,c:C("--accent")});
+  },
+  abeg(s,w,h,y0=0){ // a CV with one line flagged, then a finished application
+    const H=h-y0, Y=v=>y0+H*v;
+    twice(s, rect(w*.16,Y(.12),w*.3,H*.78,1),{w:2});
+    [.28,.4,.52,.64,.76].forEach(v=>add(s, line(w*.21,Y(v),w*(v===.52?.33:.41),Y(v),.5),{w:1.4,c:C("--lead")}));
+    add(s, poly([[w*.36,Y(.47)],[w*.44,Y(.52)],[w*.36,Y(.57)],[w*.36,Y(.47)]],.3),{w:1.8,c:C("--accent")});
+    add(s, line(w*.5,Y(.5),w*.6,Y(.5),.6),{w:1.6}); add(s, poly([[w*.57,Y(.42)],[w*.61,Y(.5)],[w*.57,Y(.58)]],.4),{w:1.6});
+    twice(s, rect(w*.64,Y(.2),w*.22,H*.62,.8),{w:1.8});
+    [.34,.44,.54].forEach(v=>add(s, line(w*.68,Y(v),w*.82,Y(v),.4),{w:1.2,c:C("--lead")}));
+    add(s, poly([[w*.69,Y(.68)],[w*.73,Y(.74)],[w*.81,Y(.62)]],.4),{w:2.4,c:C("--accent")});
   },
   book(s,w,h,y0=0){
     const H=h-y0, Y=v=>y0+H*v;
@@ -781,8 +809,8 @@ const pages = [...document.querySelectorAll(".page")];
 const ids = pages.map(p=>p.dataset.id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cur = -1, busy = false, pushNext = false;
-// clean URLs: pmonio.com/builds etc. Cover and the hello page both live at "/".
-const pathFor = i => i<=1 ? "/" : "/"+ids[i];
+// clean URLs: pmonio.com/builds etc. The hello page lives at "/".
+const pathFor = i => i===0 ? "/" : "/"+ids[i];
 const pageFromURL = () => {
   const h = location.hash.slice(1), seg = location.pathname.replace(/^\/+|\/+$/g,"");
   if(h && ids.includes(h)) return ids.indexOf(h);   // old #links still work
@@ -790,7 +818,7 @@ const pageFromURL = () => {
 };
 
 // contents + tabs
-$("toc").innerHTML = pages.map((p,i)=> i>2 ? `<li><button data-go="${p.dataset.id}">${esc(p.dataset.title)}<span>p. ${i}</span></button></li>` : "").join("");
+$("toc").innerHTML = pages.map((p,i)=> i>1 ? `<li><button data-go="${p.dataset.id}">${esc(p.dataset.title)}<span>p. ${i+1}</span></button></li>` : "").join("");
 $("tabs").innerHTML = pages.map((p,i)=> p.dataset.tab ? `<button data-go="${p.dataset.id}" style="--c:${p.dataset.tab}">${esc(p.dataset.title)}</button>` : "").join("");
 document.addEventListener("click", e=>{ const b = e.target.closest("[data-go]"); if(b){ e.preventDefault(); goTo(ids.indexOf(b.dataset.go)); } });
 
@@ -813,14 +841,14 @@ function settle(p, i){
 function after(){
   const p = pages[cur];
   pages.forEach((q,k)=>{ if(k!==cur) q.setAttribute("inert",""); else q.removeAttribute("inert"); });
-  $("where").innerHTML = cur===0 ? "PMONIO" : `${esc(p.dataset.title)}<small>p. ${cur} of ${pages.length-1}</small>`;
+  $("where").innerHTML = `${esc(p.dataset.title)}<small>p. ${cur+1} of ${pages.length}</small>`;
   $("prevBtn").disabled = cur===0; $("nextBtn").disabled = cur===pages.length-1;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.go===p.dataset.id));
   const url = pathFor(cur);
   if(location.pathname !== url || location.hash){ (pushNext ? history.pushState : history.replaceState).call(history, {page:cur}, "", url); }
   pushNext = true;
   $("canon").href = "https://pmonio.com" + url;
-  document.title = cur<=1 ? "PMONIO — field notebook" : `${p.dataset.title} · PMONIO`;
+  document.title = cur===0 ? "Heritage Ajiboye (PMONIO) · AI product developer and content strategist" : `${p.dataset.title} · PMONIO`;
   settle(p, cur); redrawDoodles();
 }
 function goTo(n, animate=true){
@@ -844,13 +872,13 @@ function goTo(n, animate=true){
   setTimeout(done, 1000);
 }
 const next = () => goTo(cur+1), prev = () => goTo(cur-1);
-$("nextBtn").onclick = next; $("prevBtn").onclick = prev; $("openBtn").onclick = next;
-$("where").onclick = () => goTo(cur===0 ? 1 : 2);
+$("nextBtn").onclick = next; $("prevBtn").onclick = prev;
+$("where").onclick = () => goTo(1);
 document.addEventListener("keydown", e=>{
   if(e.target.closest("input,textarea")) return;
   if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); next(); }
   if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); prev(); }
-  if(e.key==="Home") goTo(1); if(e.key==="End") goTo(pages.length-1);
+  if(e.key==="Home") goTo(0); if(e.key==="End") goTo(pages.length-1);
 });
 // swipe (touch)
 // a touch swipe on a scrollable page fires pointercancel; fall back to touch events
@@ -858,7 +886,7 @@ let tx=0, ty=0;
 $("book").addEventListener("touchstart", e=>{ if(pen) return; tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
 $("book").addEventListener("touchend", e=>{ if(pen) return; const t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
   if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.6) (dx<0?next:prev)(); }, {passive:true});
-addEventListener("popstate", ()=>{ const i = pageFromURL(); pushNext = false; goTo(i>=0 ? i : 1); if(i===cur || busy) pushNext = true; });
+addEventListener("popstate", ()=>{ const i = pageFromURL(); pushNext = false; goTo(i>=0 ? i : 0); if(i===cur || busy) pushNext = true; });
 addEventListener("hashchange", ()=>{ const i = pageFromURL(); if(i>=0){ pushNext = false; goTo(i); } });
 let rt; addEventListener("resize", ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ if(cur>=0) prepare(pages[cur]); sizeDoodle(); }, 200); });
 
@@ -933,12 +961,10 @@ $("form")?.addEventListener("submit", async e => {
 })();
 
 /* ---------- open the notebook ---------- */
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>{
-  const start = pageFromURL();
-  if(start > 0){ goTo(start, false); return; }
-  goTo(0, false);
-  setTimeout(()=>{ if(cur===0) next(); }, reduced ? 0 : 1300);
-});
+// open straight onto the page in the URL, or the Hello page; redraw sketches once the fonts load
+const start = pageFromURL();
+goTo(start >= 0 ? start : 0, false);
+if(document.fonts) document.fonts.ready.then(()=>{ if(cur>=0) prepare(pages[cur]); redrawDoodles(); });
 </script>
 </body>
 </html>
