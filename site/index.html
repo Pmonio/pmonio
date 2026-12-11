@@ -209,6 +209,7 @@ svg text{font-family:var(--script);fill:var(--lead)}
 .boxes{height:26px}
 .skill em{font-family:var(--script);font-size:22px;font-style:normal;color:var(--accent)}
 .fine{font-family:var(--script);font-size:20px;color:var(--lead);margin-top:10px}
+.tools{font-size:15px;color:var(--lead);margin-top:12px;max-width:740px}
 
 /* notes */
 .log{position:relative;padding-left:58px;max-width:720px}
@@ -326,7 +327,8 @@ form{display:grid;gap:12px}
           <span class="hello-k">from the notebook of</span><br>
           <div class="namewrap"><h1 class="name" id="name">PMONIO<span class="dot">.</span></h1></div>
           <p class="what">Heritage Ajiboye, AI product developer and content strategist.</p>
-          <p>I build web products with AI tools and write about technology for readers who do not follow it every day. You may know me as Patrimonio, Pmonio or Patrimonio.defi.</p>
+          <p>I build web products with AI tools and write about technology for readers who do not follow it every day. Since October 2026 I have worked on my own products. Before that I spent four years in content and social media work for crypto, Web3 and AI projects.</p>
+          <p>Online I go by Patrimonio, or Pmonio for short.</p>
           <div class="cvrow"><span class="k">my CV</span>
             <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-ai-product-developer-cv.pdf" target="_blank" rel="noopener">AI product developer ↓</a>
             <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-content-strategist-cv.pdf" target="_blank" rel="noopener">content strategist ↓</a>
@@ -344,8 +346,9 @@ form{display:grid;gap:12px}
         <div>
           <div class="status"><i class="live">● live since October 2026</i></div>
           <h2>The House Edge</h2>
-          <p>A football and basketball forecast site. It publishes a probability for each match, then grades every published pick in public against what the model expected. A Telegram bot sends the picks out.</p>
-          <ul class="facts"><li>500+ monthly visitors</li><li>Basketball: 74.2% of 3,904 settled picks at 65% or higher came true</li><li>Football: 63.2% of 261 settled picks at 60% or higher came true, against a model estimate of 66.5%</li></ul>
+          <p>A football and basketball forecast site. It publishes a probability for each match, then grades every published pick in public against the probability it was published with. A Telegram bot sends the picks out.</p>
+          <p>I wrote the product requirements, built the site with AI-assisted development and keep it running. The code is public on GitHub.</p>
+          <ul class="facts"><li>500+ monthly visitors</li><li>Basketball: 74.2% of 3,904 settled picks at 65% or higher came true</li><li>Football: 63.2% of 261 settled picks at 60% or higher came true since 6 November, against a model estimate of 66.5%</li></ul>
           <a class="visit" href="https://thehouseedge.app" target="_blank" rel="noopener">thehouseedge.app ↗</a>
           <p class="asof">figures from the public results page, 11 Dec 2026</p>
         </div>
@@ -359,9 +362,9 @@ form{display:grid;gap:12px}
         <div>
           <div class="status"><i class="beta">● private beta</i></div>
           <h2>AbegHR</h2>
-          <p>A job search tool for people in Nigeria. It gathers listings from company career pages and from job boards such as Greenhouse and Lever.</p>
-          <p>Before AI drafts an application from a person's work history, AbegHR flags gaps in their CV so they can fix them first.</p>
-          <ul class="facts"><li>2,841 job listings from 90 sources (Dec 2026)</li><li>Built with the OpenAI API, a local Ollama model and Gemini</li></ul>
+          <p>A job search tool with a public job board that anyone can browse without signing in. It gathers listings from company career pages and from job boards such as Greenhouse and Lever.</p>
+          <p>For a chosen job, AbegHR first flags gaps in the person's CV. It then drafts a CV and cover letter from their work history.</p>
+          <ul class="facts"><li>2,841 job listings from 90 sources (December 2026)</li><li>Uses the OpenAI API and a local Ollama model, with Gemini for draft revisions</li><li>I also wrote the pricing copy and worked on the mobile layout</li></ul>
           <a class="visit" href="https://abeghr.com" target="_blank" rel="noopener">abeghr.com ↗</a>
         </div>
       </div>
@@ -372,10 +375,10 @@ form{display:grid;gap:12px}
       <div class="build-grid">
         <a class="shotlink" href="https://clerk-it-nine.vercel.app" target="_blank" rel="noopener" aria-label="Visit Clerkit"><div class="shot big sk" data-sk="shot" data-art="clerk" data-host="clerk-it-nine.vercel.app"></div></a>
         <div>
-          <div class="status"><i class="beta">● built for medical students</i></div>
+          <div class="status"><i class="beta">● project</i></div>
           <h2>Clerkit</h2>
           <p>An app for medical students to practise taking patient histories and presenting cases.</p>
-          <p>It works offline, so students can write up a case on a phone even with no signal on the ward.</p>
+          <p>It works offline, so a student can write up a case on a phone without a network signal.</p>
           <a class="visit" href="https://clerk-it-nine.vercel.app" target="_blank" rel="noopener">clerk-it-nine.vercel.app ↗</a>
         </div>
       </div>
@@ -388,8 +391,8 @@ form{display:grid;gap:12px}
         <div>
           <div class="status"><i class="beta">● preparing to launch</i></div>
           <h2>Mediqit</h2>
-          <p>A home health equipment shop for Nigeria, preparing to launch.</p>
-          <p>I wrote the website and product copy and added an email sign-up for launch news.</p>
+          <p>A home health equipment business preparing to launch in Nigeria.</p>
+          <p>I wrote the website and product copy and added an email sign-up for launch updates.</p>
           <a class="visit" href="https://mediqit.com" target="_blank" rel="noopener">mediqit.com ↗</a>
         </div>
       </div>
@@ -400,24 +403,26 @@ form{display:grid;gap:12px}
       <div class="doodle sk" data-sk="doodle" data-d="arm" style="--r:-4deg"><span class="cap">fig. 3: a grabby arm</span></div>
       <div class="label"><b>03</b> experiments</div>
       <h2>On the workbench</h2>
-      <p class="lead">Half-built, being tested, or just very interesting to me.</p>
+      <p class="lead">Projects I am still building or testing.</p>
       <div class="board" id="experiments"></div>
     </section>
 
     <!-- 04 PRACTICE -->
     <section class="page" data-id="practice" data-title="Practice" data-chapter="practice" data-tab="#f5c6a5">
       <div class="label"><b>04</b> practice · 1 of 2</div>
-      <h2>Areas of practice</h2>
+      <h2>Building products</h2>
       <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
       <div class="skills" id="skillList"></div>
+      <p class="tools">Tools: Codex, Claude, ChatGPT, the OpenAI and Gemini APIs, Ollama, GitHub and Vercel</p>
     </section>
 
-    <section class="page" data-id="practice-2" data-title="Areas of practice, continued" data-chapter="practice">
+    <section class="page" data-id="practice-2" data-title="Writing and research" data-chapter="practice">
       <div class="label"><b>04</b> practice · 2 of 2</div>
-      <h2>Areas of practice, continued</h2>
+      <h2>Writing and research</h2>
       <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
       <div class="skills" id="skillList2"></div>
-      <p class="fine">* self-described and provisional: pencil, not pen.</p>
+      <p class="tools">Tools: X Analytics, Google Analytics, Canva, CapCut, Kling AI and Sora</p>
+      <p class="fine">* my own rating, which I update as I learn</p>
     </section>
 
     <!-- 05 FIELD NOTES: three pages -->
@@ -447,7 +452,7 @@ form{display:grid;gap:12px}
     <section class="page" data-id="links" data-title="Links" data-chapter="links" data-tab="#a8e0e0">
       <div class="label"><b>06</b> links</div>
       <h2>Links worth keeping</h2>
-      <p class="lead">Where to find my writing, my CV and everything I've built.</p>
+      <p class="lead">My CVs and writing are here, along with a link to each product.</p>
       <div class="shelves" id="shelves"></div>
     </section>
 
@@ -480,7 +485,7 @@ form{display:grid;gap:12px}
           <div id="xLink"></div>
         </div>
       </div>
-      <div class="sign">— PMONIO, still investigating</div>
+      <div class="sign">Heritage Ajiboye (PMONIO)</div>
     </section>
 
     <canvas id="doodle"></canvas>
@@ -504,16 +509,16 @@ const CV = {
   // the Hello page (name, role, featured work, CV) is written straight into the HTML above
   // the "where…" lines on the About page. [doodle, words]; <b> marks the second half.
   meets: [
-    ["bio",   "biology meets <b>data</b>"],
-    ["math",  "mathematical equations meet <b>sport</b>"],
-    ["phone", "a phone becomes a <b>game controller</b>"],
-    ["idea",  "an abstract concept becomes <b>creative design</b>"]
+    ["bio",   "physiology, applied to <b>health products</b>"],
+    ["math",  "probability, applied to <b>football and basketball</b>"],
+    ["phone", "a phone's motion sensors, used as a <b>game controller</b>"],
+    ["idea",  "new technology, explained for <b>general readers</b>"]
   ],
   // the "How I got here" page in Field notes. The About me page and the build pages are written straight into the HTML above.
   about: [
-    "I hold a <span class='hl'>B.Sc. in Human Physiology</span>, with a <span class='hl'>Master of Public Health</span> in view. Then curiosity took over: markets, content, software, AI, gaming, and so on. I like problems that sit <span class='hl pink'>between fields</span>:"
+    "I hold a <span class='hl'>B.Sc. in Human Physiology</span> (2024) and I am studying for a <span class='hl'>Master of Public Health</span> at Lead City University, expected 2028. I started in content work in 2020 and began building my own products with AI tools in 2026. Much of my work sits <span class='hl pink'>between science and technology</span>:"
   ],
-  interests: ["human physiology", "healthcare", "artificial intelligence", "robotics", "financial systems", "sports analytics", "creative technology", "independent research"],
+  interests: ["human physiology", "public health", "artificial intelligence", "robotics", "sports analytics", "crypto and Web3"],
 
   // CURRENT BUILDS for the Links page. Each build also has its own page in the HTML above.
   // art: edge | abeg | med | clerk | book (the sketch drawn on the card)
@@ -521,39 +526,39 @@ const CV = {
     { name: "The House Edge", url: "https://thehouseedge.app", art: "edge",
       text: "Football and basketball forecasts with every pick graded in public. Live since October 2026, with over 500 monthly visitors and a Telegram bot." },
     { name: "AbegHR", url: "https://abeghr.com", art: "abeg",
-      text: "A job search tool for people in Nigeria, in private beta. It gathers listings from 90 sources and drafts applications with AI after flagging gaps in a CV." },
+      text: "A job search tool in private beta. It gathers listings from 90 sources and flags gaps in a CV before drafting an application." },
     { name: "Clerkit", url: "https://clerk-it-nine.vercel.app", art: "clerk",
-      text: "A clerking companion for medical students: write up patient cases on your phone, even with no signal on the ward." },
+      text: "An offline app for medical students to practise taking patient histories and presenting cases." },
     { name: "Mediqit", url: "https://mediqit.com", art: "med",
-      text: "A home health equipment shop preparing to launch in Nigeria. I wrote the site and product copy and added sign-up for launch news." }
+      text: "A home health equipment business preparing to launch in Nigeria. I wrote the website and product copy." }
   ],
   experiments: [
-    { name: "Vanta Run", art: "run", text: "A motion-controlled racing and combat game where your smartphone's sensors are the controller." },
-    { name: "TrenchBot", art: "chain", text: "Blockchain intelligence and paper trading: on-chain data, token discovery and automated analysis." },
-    { name: "Pmonio AI", art: "ai", text: "A local-first AI assistant exploring personalised intelligence, research automation and independent computing." }
+    { name: "Vanta Run", art: "run", text: "A racing and combat game that uses a phone's motion sensors as the controller." },
+    { name: "TrenchBot", art: "chain", text: "A tool that reads on-chain data to find new tokens and tests trades on paper before any real money is used." },
+    { name: "Pmonio AI", art: "ai", text: "An AI assistant that runs on my own computer and helps with research tasks." }
   ],
   // levels: 1 academic foundation, 2 developing, 3 proficient, 4 advanced
   skills: [
-    ["Research & analytical thinking", 4], ["AI prompting & agent workflows", 4], ["Content strategy & digital communication", 4],
-    ["Financial & technical analysis", 3], ["Data analysis & probabilistic modelling", 3], ["Product ideation & prototyping", 3],
-    ["AI systems & local LLM experimentation", 2], ["Software engineering", 2], ["Game development", 2],
-    ["Human physiology & biomedical research", 1]
+    ["Prompt design and AI-assisted development", 4], ["Product requirements and prototypes", 3], ["Probability models and data analysis", 3],
+    ["Running local AI models", 2], ["Web development with GitHub and Vercel", 2],
+    ["Topic and audience research", 4], ["Content planning, writing and editing", 4], ["Social publishing and replies", 4],
+    ["Analysis of post performance", 3], ["Human physiology research", 1]
   ],
   levelNames: ["", "academic foundation", "developing", "proficient", "advanced"],
   log: [
-    ["2019", "The scientific foundation", "Began studying Human Physiology at Ekiti State University, and fell for biological systems, scientific investigation and evidence-based reasoning."],
-    ["2022–24", "Markets, education & leadership", "Built experience in financial markets, technical analysis and crypto education. Taught more than 400 students and took part in student leadership."],
-    ["2024", "Academic milestone", "B.Sc. Human Physiology, Second Class Upper. Undergraduate research on the effects of camel milk on liver enzymes in MSG-exposed male Wistar rats."],
-    ["2025", "Professional content & Web3", "Content strategy at Lunar Strategy, contributing to communications and digital growth across Web3 and technology projects."],
-    ["2026", "Building independent systems", "Software products, probabilistic sports analytics, AI experiments, healthcare entrepreneurship and interactive games."],
-    ["2026", "PMONIO", "A single home for my research, creative experiments, projects, ideas and continuing development."],
-    ["beyond", "The unfinished work", "Future experiments, publications, discoveries and projects. This page is left blank on purpose."]
+    ["2019", "Physiology degree", "Began a B.Sc. in Human Physiology at Ekiti State University."],
+    ["2020 to 2022", "Freelance blog writer", "Wrote articles for several blogs and took on freelance writing work for brands."],
+    ["2022 to 2024", "Social media manager, Cryptogem Hub", "Scheduled and published posts for a cryptocurrency audience and replied to followers. The brand grew from 10 to about 5,000 followers."],
+    ["2024", "Graduated", "B.Sc. Human Physiology, Second Class Upper. My final-year research looked at the effect of camel milk on liver enzymes in rats exposed to MSG."],
+    ["2025 to 2026", "Content strategist, Lunar Strategy", "Remote. Researched blockchain and AI topics and wrote about 50 replies a day for client accounts on X. Made about 120 campaign images and short videos with Kling AI and Sora."],
+    ["October 2025", "The Dawn of the Machine Economy", "An article on X about how AI is changing robotics. It drew 11,700 views."],
+    ["October 2026", "Independent AI product developer", "Launched The House Edge and opened a private beta of AbegHR. I build and run both."]
   ],
   // LINK LIBRARY. Each item: [title, url, short note]. Empty lists show "nothing pinned here yet".
   links: {
     content: [
-      ["The Dawn of the Machine Economy", "https://x.com/I_am_patrimonio/status/1979895336991662387", "my article on AI and robotics, October 2025"],
-      ["X · @I_am_patrimonio", "https://x.com/I_am_patrimonio", "threads, thoughts and build notes"]
+      ["The Dawn of the Machine Economy", "https://x.com/I_am_patrimonio/status/1979895336991662387", "my article on how AI is changing robotics, October 2025, 11,700 views"],
+      ["X · @I_am_patrimonio", "https://x.com/I_am_patrimonio", "about 16,800 followers, posts on Web3 and AI"]
       // ["YouTube", "https://youtube.com/@...", "videos"],
     ],
     study: [
@@ -567,10 +572,9 @@ const CV = {
     ]
   },
   now: [
-    ["building", "The House Edge and AbegHR, with Mediqit and Vanta Run on the side."],
-    ["open to", "Remote roles in AI product work or content strategy."],
-    ["thinking about", "AI, robotics, science, sport, health and what happens where they overlap."],
-    ["coming soon", "Videos on research and behind-the-scenes building."]
+    ["building", "The House Edge and AbegHR. Mediqit and Vanta Run are smaller side projects."],
+    ["open to", "Remote roles in AI product work, content strategy or social media."],
+    ["reading about", "How AI is changing robotics and health care."]
   ],
   x: "https://x.com/I_am_patrimonio",
   email: "pmonio@pmonio.com",
@@ -582,7 +586,7 @@ const CV = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const host = u => u.replace(/^https?:\/\//,'').replace(/\/$/,'');
-const meetsHTML = `<div class="meets-wrap"><span class="meets-k">where…</span><ul class="meets">` + CV.meets.map(([d,t],i)=>`<li><span class="mi sk" data-sk="doodle" data-d="m_${d}" aria-hidden="true"></span><span>${t}</span></li>`).join("") + `</ul></div>`;
+const meetsHTML = `<div class="meets-wrap"><span class="meets-k">where that shows up…</span><ul class="meets">` + CV.meets.map(([d,t],i)=>`<li><span class="mi sk" data-sk="doodle" data-d="m_${d}" aria-hidden="true"></span><span>${t}</span></li>`).join("") + `</ul></div>`;
 $("bgText").innerHTML = CV.about.map(p=>`<p>${p}</p>`).join("") + meetsHTML + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
 $("experiments").innerHTML = CV.experiments.map(p=>`<article class="frame">
   <div class="shot sk" data-sk="shot" data-art="${p.art}"></div>
@@ -597,9 +601,9 @@ const shelf = (title, note, items) => !items.length ? "" : `<div class="shelf"><
   ? `<ul>${items.map(([t,u,n])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>${n?`<small>${esc(n)}</small>`:""}</li>`).join("")}</ul>`
   : `<div class="empty">nothing pinned here yet</div>`}</div>`;
 const buildLinks = CV.links.builds === "live" ? CV.live.map(b=>[b.name, b.url, host(b.url)]) : CV.links.builds;
-$("shelves").innerHTML = shelf("Writing &amp; content", "read · watch", CV.links.content) + shelf("CV &amp; code", "download · browse", CV.links.cv) + shelf("Study", "learn", CV.links.study) + shelf("Products &amp; builds", "use", buildLinks);
+$("shelves").innerHTML = shelf("Writing", "read", CV.links.content) + shelf("CV &amp; code", "download · browse", CV.links.cv) + shelf("Study", "learn", CV.links.study) + shelf("Products &amp; builds", "use", buildLinks);
 $("pinned").innerHTML = CV.now.map(([h,t])=>`<div class="sticky"><b>${esc(h)}</b>${esc(t)}</div>`).join("");
-$("xLink").innerHTML = (CV.email ? `<a class="bigx sk" data-sk="under" href="mailto:${esc(CV.email)}">${esc(CV.email)}</a><p style="margin:6px 0 26px;font-size:16px;color:var(--lead)">email me, I read everything</p>` : "")
+$("xLink").innerHTML = (CV.email ? `<a class="bigx sk" data-sk="under" href="mailto:${esc(CV.email)}">${esc(CV.email)}</a><p style="margin:6px 0 26px;font-size:16px;color:var(--lead)">email is the best way to reach me</p>` : "")
   + `<a class="bigx sk" data-sk="under" href="${esc(CV.x)}" target="_blank" rel="noopener">DM me on X ↗</a><p style="margin-top:6px;font-size:16px;color:var(--lead)">@${esc(CV.x.split("/").pop())}</p>`;
 $("xLead").textContent = "Or reach me directly:";
 // no form service yet: the note is handed to the visitor's email app, addressed to CV.email
@@ -965,7 +969,7 @@ $("form")?.addEventListener("submit", async e => {
   if(!f.name.value.trim() || !/\S+@\S+\.\S+/.test(f.email.value) || !f.message.value.trim()){ note.textContent = "Fill in all three lines first ✎"; return; }
   const fly = () => { const p = $("plane"); p.classList.remove("go"); void p.offsetWidth; p.classList.add("go"); };
   if(!CV.formEndpoint){
-    const body = `${f.message.value.trim()}\n\n— ${f.name.value.trim()} (${f.email.value.trim()})`;
+    const body = `${f.message.value.trim()}\n\nFrom ${f.name.value.trim()} (${f.email.value.trim()})`;
     location.href = `mailto:${CV.email}?subject=${encodeURIComponent("A note from " + f.name.value.trim())}&body=${encodeURIComponent(body)}`;
     fly(); note.textContent = "Your email app should open with the note ready. Just press send ✈"; return;
   }
