@@ -273,8 +273,18 @@ form{display:grid;gap:12px}
 #doodle{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:4px 10px 10px 4px}
 .drawing #doodle{pointer-events:auto;touch-action:none}
 
+/* section menu for phones and small screens, opened from the page title */
+.nav{position:relative}
+.nav .where .caret{display:none;font-size:15px;margin-left:6px;color:var(--lead)}
+.menu{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);z-index:20;width:min(300px,calc(100vw - 32px));
+  background:var(--paper);border:2px solid var(--graphite);border-radius:14px 6px 14px 8px;box-shadow:0 10px 30px #0004;padding:8px}
+.menu[hidden]{display:none}
+.menu .mk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lead);padding:4px 10px 6px}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:var(--script);font-weight:700;font-size:22px;padding:7px 10px;border-radius:8px;color:var(--graphite)}
+.menu button i{width:12px;height:12px;border-radius:50%;background:var(--c);border:1.5px solid var(--graphite);flex:none}
+.menu button.on{background:var(--marker)}
 @media (max-height:900px){ .tabs{top:34px;gap:4px} .tabs button{font-size:15px;padding:8px 4px 8px 12px} .tabs button.on{font-size:16px} }
-@media (max-width:1080px){ .tabs{display:none} }
+@media (max-width:1080px){ .tabs{display:none} .nav .where .caret{display:inline} }
 @media (max-width:820px){
   body{font-size:16.5px}
   .desk{padding:8px 8px 6px;gap:8px}
@@ -285,7 +295,7 @@ form{display:grid;gap:12px}
   .mnote,.doodle{display:none}
   .toc-wrap,.about-grid,.contact-grid{grid-template-columns:1fr;gap:26px}
   .flipcard{justify-self:center;width:190px;height:220px}.flipcard svg{height:170px}
-  .portrait{width:210px;justify-self:center}
+  .portrait{width:170px;justify-self:center}
   .cover .clabel{padding:22px 20px 18px;max-width:84%}
   .cover .clabel .s{font-size:22px}
   .cards,.board,.shelves,.featured,.build-grid{grid-template-columns:1fr;gap:24px}
@@ -298,6 +308,8 @@ form{display:grid;gap:12px}
   .nav .tools button{width:34px}
   .cover .band{right:28px}
   .pno{display:none}
+  .bigx{font-size:32px;overflow-wrap:anywhere}
+  .nav .arrow{width:52px;height:46px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.name{clip-path:none!important}.pencilfly{display:none}}
 @media print{
@@ -493,7 +505,8 @@ form{display:grid;gap:12px}
 
   <div class="nav" role="navigation" aria-label="Turn pages">
     <button class="arrow" id="prevBtn" aria-label="Previous page">‹</button>
-    <button class="where" id="where" title="Go to contents"></button>
+    <button class="where" id="where" title="Go to a section" aria-haspopup="true" aria-expanded="false" aria-controls="menu"></button>
+    <div class="menu" id="menu" hidden role="menu" aria-label="Sections"></div>
     <button class="arrow" id="nextBtn" aria-label="Next page">›</button>
   </div>
 </div>
@@ -877,7 +890,11 @@ pages.forEach((p,i)=>{ let n = p.querySelector(".pno"); if(!n){ n = document.cre
 // one tab per chapter, on the chapter's first page
 const chapterName = {about:"About me", builds:"Current builds", notes:"Field notes"};
 $("tabs").innerHTML = pages.map(p=> p.dataset.tab ? `<button data-go="${p.dataset.id}" data-ch="${p.dataset.chapter}" style="--c:${p.dataset.tab}">${esc(chapterName[p.dataset.chapter] || p.dataset.title)}</button>` : "").join("");
-document.addEventListener("click", e=>{ const b = e.target.closest("[data-go]"); if(b){ e.preventDefault(); goTo(ids.indexOf(b.dataset.go)); } });
+$("menu").innerHTML = `<div class="mk">go to a section</div>` + pages.map(p=> p.dataset.tab ? `<button role="menuitem" data-go="${p.dataset.id}" data-ch="${p.dataset.chapter}" style="--c:${p.dataset.tab}"><i></i>${esc(chapterName[p.dataset.chapter] || p.dataset.title)}</button>` : "").join("");
+const small = matchMedia("(max-width:1080px)");
+const menuOpen = open => { $("menu").hidden = !open; $("where").setAttribute("aria-expanded", open); };
+document.addEventListener("click", e=>{ if(!$("menu").hidden && !e.target.closest("#menu,#where")) menuOpen(false); });
+document.addEventListener("click", e=>{ const b = e.target.closest("[data-go]"); if(b){ e.preventDefault(); menuOpen(false); goTo(ids.indexOf(b.dataset.go)); } });
 
 function prepare(p){
   p.querySelectorAll(".sk").forEach(drawSketch);
@@ -898,7 +915,8 @@ function settle(p, i){
 function after(){
   const p = pages[cur];
   pages.forEach((q,k)=>{ if(k!==cur) q.setAttribute("inert",""); else q.removeAttribute("inert"); });
-  $("where").innerHTML = `${esc(p.dataset.title)}<small>p. ${cur+1} of ${pages.length}</small>`;
+  $("where").innerHTML = `${esc(p.dataset.title)}<span class="caret" aria-hidden="true">▾</span><small>p. ${cur+1} of ${pages.length}</small>`;
+  document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("on", b.dataset.ch===p.dataset.chapter));
   $("prevBtn").disabled = cur===0; $("nextBtn").disabled = cur===pages.length-1;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.ch===p.dataset.chapter));
   const url = pathFor(cur);
@@ -930,8 +948,9 @@ function goTo(n, animate=true){
 }
 const next = () => goTo(cur+1), prev = () => goTo(cur-1);
 $("nextBtn").onclick = next; $("prevBtn").onclick = prev;
-$("where").onclick = () => goTo(0);
+$("where").onclick = () => small.matches ? menuOpen($("menu").hidden) : goTo(0);
 document.addEventListener("keydown", e=>{
+  if(e.key==="Escape" && !$("menu").hidden){ menuOpen(false); $("where").focus(); return; }
   if(e.target.closest("input,textarea")) return;
   if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); next(); }
   if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); prev(); }
