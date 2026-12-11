@@ -76,16 +76,27 @@ a{color:var(--ink)}
 @keyframes shade{to{opacity:0}}
 .pno{position:absolute;right:26px;bottom:14px;font-family:var(--script);font-size:20px;color:var(--faint)}
 
-/* cover */
-.page.cover{background:var(--cover);color:#f1ead6;padding:0;display:none;overflow:hidden;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E")}
+/* cover: brown leather hard cover */
+.page.cover{background-color:#6a4026;color:#e9cf9a;padding:0;display:none;overflow:hidden;cursor:pointer;
+  border-radius:6px 14px 14px 6px;
+  background-image:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .06 0 0 0 0 .02 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .7 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+   radial-gradient(ellipse at 30% 25%,#8a5735 0,#0000 60%),
+   radial-gradient(ellipse at 80% 90%,#3a2010 0,#0000 55%);
+  box-shadow:inset 0 0 0 1px #2a160a,inset 0 0 40px #1c0d0499,inset 6px 0 14px #00000055}
+.page.cover::before{content:"";position:absolute;inset:16px;border:2px dashed #e2c08a66;border-radius:4px 10px 10px 4px;pointer-events:none}
 .page.cover.show{display:grid;place-items:center}
-.cover .band{position:absolute;top:0;bottom:0;right:64px;width:16px;background:linear-gradient(90deg,#141a16,#3c4a40 40%,#141a16)}
-.cover .clabel{background:#f4ecd6;color:var(--graphite);padding:30px 40px 26px;transform:rotate(-1.5deg);box-shadow:0 6px 16px #0005;text-align:center;max-width:82%;border-radius:2px}
-.cover .clabel .t{font-family:var(--marker-f);font-size:clamp(46px,9vw,92px);line-height:1}
-.cover .clabel .s{font-family:var(--script);font-size:26px;color:var(--lead);margin-top:4px}
-.cover .clabel .n{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--lead);margin-top:12px;border-top:1px dashed #0003;padding-top:10px}
-.cover .open{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--script);font-size:26px;color:#f1ead6;opacity:.85;animation:nudge 1.6s infinite}
+.cover .band{position:absolute;top:0;bottom:0;right:70px;width:22px;background:linear-gradient(90deg,#1e1008,#4a2a17 30%,#5a3520 50%,#2a160a);box-shadow:2px 0 6px #0007,-2px 0 6px #0005}
+.cover .corner{position:absolute;width:56px;height:56px;background:linear-gradient(135deg,#3d2312,#2a160a);opacity:.9}
+.cover .corner.tr{top:0;right:0;clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:14px}
+.cover .corner.br{bottom:0;right:0;clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-right-radius:14px}
+.cover .plate{text-align:center;padding:34px 48px 28px;max-width:80%;border:1.5px solid #1e0f0666;box-shadow:inset 0 1px 0 #ffffff14,0 1px 0 #ffffff12,inset 0 0 0 6px #00000012;border-radius:3px;margin-right:60px}
+.cover .foil{background:linear-gradient(170deg,#f3dca3,#c99a4e 45%,#f0d08c 60%,#a87a35);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #1e0f06aa)}
+.cover .plate .t{font-family:var(--marker-f);font-size:clamp(50px,9vw,96px);line-height:1;letter-spacing:.04em}
+.cover .plate .s{font-family:var(--script);font-size:30px;margin-top:10px}
+.cover .plate .n{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#e2c08acc;margin-top:14px;border-top:1px solid #e2c08a44;padding-top:12px}
+.cover .open{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-family:var(--script);font-size:24px;color:#e9cf9a;opacity:.85;animation:nudge 1.6s infinite;margin-left:-30px;white-space:nowrap}
 @keyframes nudge{50%{transform:translateX(-40%)}}
 
 /* type */
@@ -296,8 +307,12 @@ form{display:grid;gap:12px}
   .toc-wrap,.about-grid,.contact-grid{grid-template-columns:1fr;gap:26px}
   .flipcard{justify-self:center;width:190px;height:220px}.flipcard svg{height:170px}
   .portrait{width:170px;justify-self:center}
-  .cover .clabel{padding:22px 20px 18px;max-width:84%}
-  .cover .clabel .s{font-size:22px}
+  .cover .plate{padding:24px 18px 20px;max-width:78%;margin-right:34px}
+  .cover .plate .s{font-size:24px}
+  .cover .plate .n{font-size:10px;letter-spacing:.16em}
+  .cover .open{margin-left:-17px}
+  .cover .corner{width:40px;height:40px}
+  .page.cover::before{inset:10px}
   .cards,.board,.shelves,.featured,.build-grid{grid-template-columns:1fr;gap:24px}
   .shot.big{height:190px}
   .skill{grid-template-columns:1fr 92px;gap:2px 10px}
@@ -306,7 +321,7 @@ form{display:grid;gap:12px}
   .toc li button{font-size:27px}
   .nav .where small{display:none}
   .nav .tools button{width:34px}
-  .cover .band{right:28px}
+  .cover .band{right:28px;width:16px}
   .pno{display:none}
   .bigx{font-size:32px;overflow-wrap:anywhere}
   .nav .arrow{width:52px;height:46px}
@@ -328,6 +343,18 @@ form{display:grid;gap:12px}
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
     <div class="spiral" aria-hidden="true"></div>
 
+
+    <!-- COVER: brown leather hard cover -->
+    <section class="page cover" data-id="cover" data-title="PMONIO" id="cover" aria-label="Cover. Open the journal">
+      <div class="corner tr"></div><div class="corner br"></div>
+      <div class="band" aria-hidden="true"></div>
+      <div class="plate">
+        <div class="t foil">PMONIO</div>
+        <div class="s foil">Heritage Ajiboye</div>
+        <div class="n">AI product developer and content strategist</div>
+      </div>
+      <button class="open" id="openBtn">open the journal →</button>
+    </section>
 
     <!-- 01 ABOUT ME: the first page -->
     <section class="page about written" data-id="about" data-title="About me" data-chapter="about" data-tab="#f7d774">
@@ -410,18 +437,9 @@ form{display:grid;gap:12px}
       </div>
     </section>
 
-    <!-- 03 EXPERIMENTS -->
-    <section class="page" data-id="experiments" data-title="Experiments" data-chapter="experiments" data-tab="#bcd3f5">
-      <div class="doodle sk" data-sk="doodle" data-d="arm" style="--r:-4deg"><span class="cap">fig. 3: a grabby arm</span></div>
-      <div class="label"><b>03</b> experiments</div>
-      <h2>On the workbench</h2>
-      <p class="lead">Projects I am still building or testing.</p>
-      <div class="board" id="experiments"></div>
-    </section>
-
-    <!-- 04 PRACTICE -->
+    <!-- 03 PRACTICE -->
     <section class="page" data-id="practice" data-title="Practice" data-chapter="practice" data-tab="#f5c6a5">
-      <div class="label"><b>04</b> practice · 1 of 2</div>
+      <div class="label"><b>03</b> practice · 1 of 2</div>
       <h2>Building products</h2>
       <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
       <div class="skills" id="skillList"></div>
@@ -429,7 +447,7 @@ form{display:grid;gap:12px}
     </section>
 
     <section class="page" data-id="practice-2" data-title="Writing and research" data-chapter="practice">
-      <div class="label"><b>04</b> practice · 2 of 2</div>
+      <div class="label"><b>03</b> practice · 2 of 2</div>
       <h2>Writing and research</h2>
       <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
       <div class="skills" id="skillList2"></div>
@@ -437,9 +455,9 @@ form{display:grid;gap:12px}
       <p class="fine">* my own rating, which I update as I learn</p>
     </section>
 
-    <!-- 05 FIELD NOTES: three pages -->
+    <!-- 04 FIELD NOTES: three pages -->
     <section class="page" data-id="notes" data-title="How I got here" data-chapter="notes" data-tab="#e3c6f0">
-      <div class="label"><b>05</b> field notes · 1 of 3</div>
+      <div class="label"><b>04</b> field notes · 1 of 3</div>
       <h2>How I got here</h2>
       <div class="toc-wrap">
         <div id="bgText"></div>
@@ -449,20 +467,20 @@ form{display:grid;gap:12px}
 
     <section class="page" data-id="notes-2" data-title="Field notes" data-chapter="notes">
       <div class="doodle sk" data-sk="doodle" data-d="dna" style="--r:8deg"><span class="cap">where it started</span></div>
-      <div class="label"><b>05</b> field notes · 2 of 3</div>
+      <div class="label"><b>04</b> field notes · 2 of 3</div>
       <h2>Field notes</h2>
       <div class="log"><div class="path sk" data-sk="path"></div><div id="logList"></div></div>
     </section>
 
     <section class="page" data-id="notes-3" data-title="Field notes, continued" data-chapter="notes">
-      <div class="label"><b>05</b> field notes · 3 of 3</div>
+      <div class="label"><b>04</b> field notes · 3 of 3</div>
       <h2>Field notes, continued</h2>
       <div class="log"><div class="path sk" data-sk="path"></div><div id="logList2"></div></div>
     </section>
 
     <!-- 06 LINKS -->
     <section class="page" data-id="links" data-title="Links" data-chapter="links" data-tab="#a8e0e0">
-      <div class="label"><b>06</b> links</div>
+      <div class="label"><b>05</b> links</div>
       <h2>Links worth keeping</h2>
       <p class="lead">My CVs and writing are here, along with a link to each product.</p>
       <div class="shelves" id="shelves"></div>
@@ -471,7 +489,7 @@ form{display:grid;gap:12px}
     <!-- 07 RIGHT NOW -->
     <section class="page" data-id="now" data-title="Right now" data-chapter="now" data-tab="#fff09a">
       <div class="doodle sk" data-sk="doodle" data-d="pitch" style="--r:-3deg"><span class="cap">4-3-3, probably</span></div>
-      <div class="label"><b>07</b> right now</div>
+      <div class="label"><b>06</b> right now</div>
       <h2>Pinned to the desk</h2>
       <div class="notes" id="pinned"></div>
     </section>
@@ -479,7 +497,7 @@ form{display:grid;gap:12px}
     <!-- CONTACT -->
     <section class="page" data-id="contact" data-title="Contact" data-chapter="contact" data-tab="#ffc2d4">
       <div class="doodle sk" data-sk="doodle" data-d="code" style="--r:3deg"></div>
-      <div class="label"><b>08</b> contact</div>
+      <div class="label"><b>07</b> contact</div>
       <h2>Write <span class="underlined sk" data-sk="under">to me</span>.</h2>
       <div class="contact-grid">
         <div id="formWrap">
@@ -524,7 +542,7 @@ const CV = {
   meets: [
     ["bio",   "physiology, applied to <b>health products</b>"],
     ["math",  "probability, applied to <b>football and basketball</b>"],
-    ["phone", "a phone's motion sensors, used as a <b>game controller</b>"],
+    ["cv",    "AI tools, applied to <b>job applications</b>"],
     ["idea",  "new technology, explained for <b>general readers</b>"]
   ],
   // the "How I got here" page in Field notes. The About me page and the build pages are written straight into the HTML above.
@@ -544,11 +562,6 @@ const CV = {
       text: "An offline app for medical students to practise taking patient histories and presenting cases." },
     { name: "Mediqit", url: "https://mediqit.com", art: "med",
       text: "A home health equipment business preparing to launch in Nigeria. I wrote the website and product copy." }
-  ],
-  experiments: [
-    { name: "Vanta Run", art: "run", text: "A racing and combat game that uses a phone's motion sensors as the controller." },
-    { name: "TrenchBot", art: "chain", text: "A tool that reads on-chain data to find new tokens and tests trades on paper before any real money is used." },
-    { name: "Pmonio AI", art: "ai", text: "An AI assistant that runs on my own computer and helps with research tasks." }
   ],
   // levels: 1 academic foundation, 2 developing, 3 proficient, 4 advanced
   skills: [
@@ -585,7 +598,7 @@ const CV = {
     ]
   },
   now: [
-    ["building", "The House Edge and AbegHR. Mediqit and Vanta Run are smaller side projects."],
+    ["building", "The House Edge and AbegHR. Mediqit is a smaller side project."],
     ["open to", "Remote roles in AI product work, content strategy or social media."],
     ["reading about", "How AI is changing robotics and health care."]
   ],
@@ -601,9 +614,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const host = u => u.replace(/^https?:\/\//,'').replace(/\/$/,'');
 const meetsHTML = `<div class="meets-wrap"><span class="meets-k">where that shows up…</span><ul class="meets">` + CV.meets.map(([d,t],i)=>`<li><span class="mi sk" data-sk="doodle" data-d="m_${d}" aria-hidden="true"></span><span>${t}</span></li>`).join("") + `</ul></div>`;
 $("bgText").innerHTML = CV.about.map(p=>`<p>${p}</p>`).join("") + meetsHTML + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
-$("experiments").innerHTML = CV.experiments.map(p=>`<article class="frame">
-  <div class="shot sk" data-sk="shot" data-art="${p.art}"></div>
-  <div class="status"><i class="exp">experiment</i></div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></article>`).join("");
 const skill = ([s,l])=>`<div class="skill"><span>${esc(s)}</span><div class="boxes sk" data-sk="boxes" data-lvl="${l}"></div><em>${esc(CV.levelNames[l])}</em></div>`;
 $("skillList").innerHTML = CV.skills.slice(0,5).map(skill).join("");
 $("skillList2").innerHTML = CV.skills.slice(5).map(skill).join("");
@@ -695,6 +705,12 @@ const ART = {
     twice(s, rect(18,3,18,h-6,.6),{w:1.8}); add(s, line(24,h-7,30,h-7,.3),{w:1.5});
     add(s, curve([[8,h*.3],[4,h*.5],[8,h*.7]]),{w:1.6,c:C("--accent")}); add(s, curve([[46,h*.3],[50,h*.5],[46,h*.7]]),{w:1.6,c:C("--accent")});
     add(s, curve([[54,h*.22],[60,h*.5],[54,h*.78]]),{w:1.3,c:C("--accent"),op:.6});
+  },
+  m_cv(s,w,h){ // a page of lines, then a tick
+    twice(s, rect(6,3,22,h-6,.5),{w:1.8});
+    [.28,.45,.62].forEach(t=>add(s, line(10,h*t,24,h*t,.3),{w:1.2,c:C("--lead")}));
+    add(s, line(34,h*.5,42,h*.5,.5),{w:1.5}); add(s, poly([[39,h*.38],[43,h*.5],[39,h*.62]],.4),{w:1.5});
+    add(s, poly([[48,h*.52],[53,h*.72],[61,h*.25]],.4),{w:2.2,c:C("--accent")});
   },
   m_idea(s,w,h){ // a scribbly cloud becomes a star
     const pts=[]; for(let i=0;i<=26;i++){ const a=i*.62, r=4+i*.45; pts.push([14+Math.cos(a)*r*.9, h*.5+Math.sin(a)*r*.7]); }
@@ -875,8 +891,8 @@ const ids = pages.map(p=>p.dataset.id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cur = -1, busy = false, pushNext = false;
 // clean URLs: pmonio.com/abeghr etc. The About me page lives at "/".
-const pathFor = i => i===0 ? "/" : "/"+ids[i];
-const oldIds = {hello:"about", contents:"about", builds:"the-house-edge"};   // links from before the rework
+const pathFor = i => ids[i]==="cover" ? "/" : "/"+ids[i];
+const oldIds = {hello:"about", contents:"about", builds:"the-house-edge", experiments:"practice"};   // links from before the rework
 const pageFromURL = () => {
   let h = location.hash.slice(1), seg = location.pathname.replace(/^\/+|\/+$/g,"");
   h = oldIds[h] || h; seg = oldIds[seg] || seg;
@@ -884,7 +900,7 @@ const pageFromURL = () => {
   return seg && ids.includes(seg) ? ids.indexOf(seg) : -1;
 };
 // page numbers run 1, 2, 3… through the whole notebook
-pages.forEach((p,i)=>{ let n = p.querySelector(".pno"); if(!n){ n = document.createElement("div"); n.className = "pno"; p.appendChild(n); } n.textContent = i+1; });
+pages.forEach((p,i)=>{ if(i===0) return; let n = p.querySelector(".pno"); if(!n){ n = document.createElement("div"); n.className = "pno"; p.appendChild(n); } n.textContent = i; });
 
 // contents + tabs
 // one tab per chapter, on the chapter's first page
@@ -915,7 +931,7 @@ function settle(p, i){
 function after(){
   const p = pages[cur];
   pages.forEach((q,k)=>{ if(k!==cur) q.setAttribute("inert",""); else q.removeAttribute("inert"); });
-  $("where").innerHTML = `${esc(p.dataset.title)}<span class="caret" aria-hidden="true">▾</span><small>p. ${cur+1} of ${pages.length}</small>`;
+  $("where").innerHTML = cur===0 ? `PMONIO<span class="caret" aria-hidden="true">▾</span>` : `${esc(p.dataset.title)}<span class="caret" aria-hidden="true">▾</span><small>p. ${cur} of ${pages.length-1}</small>`;
   document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("on", b.dataset.ch===p.dataset.chapter));
   $("prevBtn").disabled = cur===0; $("nextBtn").disabled = cur===pages.length-1;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.ch===p.dataset.chapter));
@@ -923,7 +939,7 @@ function after(){
   if(location.pathname !== url || location.hash){ (pushNext ? history.pushState : history.replaceState).call(history, {page:cur}, "", url); }
   pushNext = true;
   $("canon").href = "https://pmonio.com" + url;
-  document.title = cur===0 ? "Heritage Ajiboye (PMONIO) · AI product developer and content strategist" : `${p.dataset.title} · PMONIO`;
+  document.title = cur<=1 ? "Heritage Ajiboye (PMONIO) · AI product developer and content strategist" : `${p.dataset.title} · PMONIO`;
   settle(p, cur); redrawDoodles();
 }
 function goTo(n, animate=true){
@@ -948,7 +964,8 @@ function goTo(n, animate=true){
 }
 const next = () => goTo(cur+1), prev = () => goTo(cur-1);
 $("nextBtn").onclick = next; $("prevBtn").onclick = prev;
-$("where").onclick = () => small.matches ? menuOpen($("menu").hidden) : goTo(0);
+$("where").onclick = () => small.matches ? menuOpen($("menu").hidden) : goTo(1);
+$("cover").onclick = () => { if(cur===0) next(); };
 document.addEventListener("keydown", e=>{
   if(e.key==="Escape" && !$("menu").hidden){ menuOpen(false); $("where").focus(); return; }
   if(e.target.closest("input,textarea")) return;
@@ -1038,8 +1055,10 @@ $("form")?.addEventListener("submit", async e => {
 
 /* ---------- open the notebook ---------- */
 // open straight onto the page in the URL, or the Hello page; redraw sketches once the fonts load
+// at pmonio.com the leather cover shows first and opens by itself after a moment
 const start = pageFromURL();
 goTo(start >= 0 ? start : 0, false);
+if(start < 0) setTimeout(()=>{ if(cur===0) next(); }, reduced ? 1200 : 2200);
 if(document.fonts) document.fonts.ready.then(()=>{ if(cur>=0) prepare(pages[cur]); redrawDoodles(); });
 </script>
 </body>
