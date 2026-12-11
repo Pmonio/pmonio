@@ -213,7 +213,7 @@ svg text{font-family:var(--script);fill:var(--lead)}
 /* notes */
 .log{position:relative;padding-left:58px;max-width:720px}
 .log .path{position:absolute;left:0;top:0;bottom:0;width:52px}
-.entry{position:relative;margin-bottom:22px}
+.entry{position:relative;margin-bottom:14px}
 .entry time{font-family:var(--script);font-size:26px;font-weight:700;color:var(--accent);line-height:1}
 .entry h3{font-size:27px;margin:0 0 2px}
 .entry p{font-size:16.5px;color:#3b3b40;line-height:1.5}
@@ -237,16 +237,16 @@ svg text{font-family:var(--script);fill:var(--lead)}
 
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:46px;align-items:start}
-form{display:grid;gap:16px}
+form{display:grid;gap:12px}
 .field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--lead);text-transform:uppercase}
 .field input,.field textarea{width:100%;font-family:var(--script);font-size:27px;color:var(--graphite);background:transparent;border:0;border-bottom:2px solid var(--graphite);padding:0 4px;outline:0;border-radius:0}
-.field textarea{border:0;min-height:128px;line-height:32px;resize:vertical;background:repeating-linear-gradient(180deg,transparent 0 31px,var(--lead) 31px 32px);background-attachment:local}
+.field textarea{border:0;min-height:96px;line-height:32px;resize:vertical;background:repeating-linear-gradient(180deg,transparent 0 31px,var(--lead) 31px 32px);background-attachment:local}
 .field input:focus,.field textarea:focus{background-color:#fff06b33}
 .send{justify-self:start;font-family:var(--script);font-weight:700;font-size:26px;padding:4px 20px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .formnote{font-family:var(--script);font-size:22px;color:var(--ink);min-height:28px}
 .bigx{font-family:var(--script);font-size:40px;font-weight:700;text-decoration:none;color:var(--graphite);display:inline-block}
-.sign{font-family:var(--script);font-size:28px;margin-top:18px;color:var(--lead)}
+.sign{font-family:var(--script);font-size:28px;margin-top:8px;color:var(--lead)}
 .plane{position:fixed;left:-80px;top:70%;width:70px;z-index:50;pointer-events:none;opacity:0}
 .plane.go{animation:plane 2.6s cubic-bezier(.4,.1,.5,1) forwards}
 @keyframes plane{0%{opacity:1;transform:translate(0,0) rotate(-10deg)}35%{transform:translate(40vw,-28vh) rotate(-25deg)}55%{transform:translate(55vw,-18vh) rotate(160deg)}75%{transform:translate(70vw,-30vh) rotate(-20deg)}100%{opacity:1;transform:translate(115vw,-60vh) rotate(-30deg)}}
@@ -270,6 +270,7 @@ form{display:grid;gap:16px}
 #doodle{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:4px 10px 10px 4px}
 .drawing #doodle{pointer-events:auto;touch-action:none}
 
+@media (max-height:900px){ .tabs{top:34px;gap:4px} .tabs button{font-size:15px;padding:8px 4px 8px 12px} .tabs button.on{font-size:16px} }
 @media (max-width:1080px){ .tabs{display:none} }
 @media (max-width:820px){
   body{font-size:16.5px}
@@ -403,10 +404,17 @@ form{display:grid;gap:16px}
 
     <!-- 04 PRACTICE -->
     <section class="page" data-id="practice" data-title="Practice" data-chapter="practice" data-tab="#f5c6a5">
-      <div class="label"><b>04</b> practice</div>
+      <div class="label"><b>04</b> practice · 1 of 2</div>
       <h2>Areas of practice</h2>
       <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
       <div class="skills" id="skillList"></div>
+    </section>
+
+    <section class="page" data-id="practice-2" data-title="Areas of practice, continued" data-chapter="practice">
+      <div class="label"><b>04</b> practice · 2 of 2</div>
+      <h2>Areas of practice, continued</h2>
+      <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
+      <div class="skills" id="skillList2"></div>
       <p class="fine">* self-described and provisional: pencil, not pen.</p>
     </section>
 
@@ -577,7 +585,9 @@ $("bgText").innerHTML = CV.about.map(p=>`<p>${p}</p>`).join("") + meetsHTML + `<
 $("experiments").innerHTML = CV.experiments.map(p=>`<article class="frame">
   <div class="shot sk" data-sk="shot" data-art="${p.art}"></div>
   <div class="status"><i class="exp">experiment</i></div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></article>`).join("");
-$("skillList").innerHTML = CV.skills.map(([s,l])=>`<div class="skill"><span>${esc(s)}</span><div class="boxes sk" data-sk="boxes" data-lvl="${l}"></div><em>${esc(CV.levelNames[l])}</em></div>`).join("");
+const skill = ([s,l])=>`<div class="skill"><span>${esc(s)}</span><div class="boxes sk" data-sk="boxes" data-lvl="${l}"></div><em>${esc(CV.levelNames[l])}</em></div>`;
+$("skillList").innerHTML = CV.skills.slice(0,5).map(skill).join("");
+$("skillList2").innerHTML = CV.skills.slice(5).map(skill).join("");
 const entry = ([y,h,t])=>`<div class="entry"><time>${esc(y)}</time><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`;
 $("logList").innerHTML = CV.log.slice(0,3).map(entry).join("");
 $("logList2").innerHTML = CV.log.slice(3).map(entry).join("");
