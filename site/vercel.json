@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/:page(hello|contents|about|builds|experiments|practice|notes|links|now|contact)",
+      "source": "/:page(hello|contents|builds|about|the-house-edge|abeghr|clerkit|mediqit|experiments|practice|notes|notes-2|notes-3|links|now|contact)",
       "destination": "/index.html"
     },
     {

@@ -2,7 +2,8 @@
 
 The notebook-style personal site. It opens like a notebook: one page at a time, with page turns, tabs, arrow keys and swipe. Plain HTML, CSS and JS: no build step.
 
-- All the words live in the `CV` object at the top of the script in `index.html`.
+- The About me page and the four build pages (one page per build) are written straight into the HTML of `index.html`. The other words live in the `CV` object at the top of the script.
+- Each chapter's first page carries `data-tab`; every page carries `data-chapter`. Page numbers are worked out in order.
 - Colours live in the `:root` block at the top of the `<style>`.
 - Link library (content, study, products & builds) is `CV.links`. Empty lists show "nothing pinned here yet".
 - The contact form stays hidden until you paste a form endpoint (Formspree, Netlify Forms, etc.) into `formEndpoint`.

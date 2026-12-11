@@ -172,6 +172,21 @@ svg text{font-family:var(--script);fill:var(--lead)}
 .interests{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:10px;font-family:var(--script);font-size:23px;color:var(--ink)}
 .interests span::before{content:"✓ ";color:var(--accent)}
 
+/* one build per page */
+.build-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:start;margin-top:14px}
+.shotlink{display:block;transform:rotate(-1deg)}
+.shot.big{height:260px}
+.build h2{margin:2px 0 10px}
+.build p{font-size:17px;line-height:1.5;margin-bottom:8px}
+.facts{list-style:none;margin:6px 0 10px}
+.facts li{font-family:var(--script);font-size:23px;font-weight:700;color:var(--ink);line-height:1.15;margin:0 0 6px;padding-left:20px;position:relative}
+.facts li::before{content:"✓";position:absolute;left:0;color:var(--accent)}
+.visit{font-family:var(--script);font-size:24px;font-weight:700}
+.asof{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--lead);margin-top:8px}
+.status .beta{color:var(--ink)}
+.about .name{font-size:clamp(52px,7vw,96px)}
+.about .what{margin-bottom:8px}
+.about .turnhint{margin-top:22px}
 /* builds */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 30px}
 .card{position:relative;transition:transform .25s;display:block;text-decoration:none;color:inherit}
@@ -216,7 +231,7 @@ svg text{font-family:var(--script);fill:var(--lead)}
 
 /* pinned */
 .notes{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
-.sticky{width:240px;min-height:200px;padding:24px 20px 20px;font-family:var(--script);font-size:24px;line-height:1.15;position:relative;box-shadow:0 14px 18px -10px #0004,0 1px 2px #0002;background:#fff3a0}
+.sticky{width:170px;min-height:150px;padding:24px 20px 20px;font-family:var(--script);font-size:24px;line-height:1.15;position:relative;box-shadow:0 14px 18px -10px #0004,0 1px 2px #0002;background:#fff3a0}
 .sticky:nth-child(1){transform:rotate(-3deg)} .sticky:nth-child(2){transform:rotate(2deg);background:#ffd0de} .sticky:nth-child(3){transform:rotate(-1deg);background:#c9e9fb}
 .sticky b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;margin-bottom:8px;color:#0009;text-transform:uppercase}
 
@@ -231,7 +246,7 @@ form{display:grid;gap:16px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .formnote{font-family:var(--script);font-size:22px;color:var(--ink);min-height:28px}
 .bigx{font-family:var(--script);font-size:40px;font-weight:700;text-decoration:none;color:var(--graphite);display:inline-block}
-.sign{font-family:var(--script);font-size:28px;margin-top:40px;color:var(--lead)}
+.sign{font-family:var(--script);font-size:28px;margin-top:18px;color:var(--lead)}
 .plane{position:fixed;left:-80px;top:70%;width:70px;z-index:50;pointer-events:none;opacity:0}
 .plane.go{animation:plane 2.6s cubic-bezier(.4,.1,.5,1) forwards}
 @keyframes plane{0%{opacity:1;transform:translate(0,0) rotate(-10deg)}35%{transform:translate(40vw,-28vh) rotate(-25deg)}55%{transform:translate(55vw,-18vh) rotate(160deg)}75%{transform:translate(70vw,-30vh) rotate(-20deg)}100%{opacity:1;transform:translate(115vw,-60vh) rotate(-30deg)}}
@@ -269,7 +284,8 @@ form{display:grid;gap:16px}
   .portrait{width:210px;justify-self:center}
   .cover .clabel{padding:22px 20px 18px;max-width:84%}
   .cover .clabel .s{font-size:22px}
-  .cards,.board,.shelves,.featured{grid-template-columns:1fr;gap:24px}
+  .cards,.board,.shelves,.featured,.build-grid{grid-template-columns:1fr;gap:24px}
+  .shot.big{height:190px}
   .skill{grid-template-columns:1fr 92px;gap:2px 10px}
   .skill span{grid-column:1/-1;font-size:16px}
   .sticky{width:100%;min-height:0}
@@ -297,119 +313,144 @@ form{display:grid;gap:16px}
     <div class="spiral" aria-hidden="true"></div>
 
 
-    <!-- 1 HELLO -->
-    <section class="page written" data-id="hello" data-title="Hello">
-      <span class="hello-k">from the notebook of Heritage Ajiboye</span><br>
-      <div class="namewrap">
-        <h1 class="name" id="name">PMONIO<span class="dot">.</span></h1>
-      </div>
-      <p class="what" id="what">AI product developer and content strategist. I build web products with AI tools and write about technology for readers who do not follow it every day.</p>
-      <div class="featured">
-        <article class="feat">
-          <span class="st">● live since October 2026</span>
-          <h3><a href="https://thehouseedge.app" target="_blank" rel="noopener">The House Edge ↗</a></h3>
-          <p>A football and basketball forecast site. Every published pick is graded in public against what the model expected.</p>
-          <div class="num">500+ monthly visitors</div>
-          <div class="num">74.2% of 3,904 basketball picks at 65% or higher came true (11 Dec 2026)</div>
-        </article>
-        <article class="feat">
-          <span class="st">● private beta</span>
-          <h3><a href="https://abeghr.com" target="_blank" rel="noopener">AbegHR ↗</a></h3>
-          <p>A job search tool for people in Nigeria. It flags gaps in a CV, then uses AI to draft an application from the person's work history.</p>
-          <div class="num">2,841 job listings from 90 sources (Dec 2026)</div>
-        </article>
-      </div>
-      <div class="cvrow"><span class="k">my CV</span>
-        <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-ai-product-developer-cv.pdf" target="_blank" rel="noopener">AI product developer ↓</a>
-        <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-content-strategist-cv.pdf" target="_blank" rel="noopener">content strategist ↓</a>
-      </div>
-      <button class="turnhint" data-go="contents">turn the page for the rest of the notebook →</button>
-      <div class="pno">1</div>
-    </section>
-
-    <!-- 2 CONTENTS -->
-    <section class="page" data-id="contents" data-title="Contents">
-      <div class="label"><b>00</b> index</div>
-      <h2>Contents</h2>
-      <div class="toc-wrap">
-        <ol class="toc" id="toc"></ol>
-        <div class="flipcard" id="flipcard" title="hover or tap to flip"><div class="tape"></div><svg id="flipsvg" viewBox="0 0 200 196"></svg><div class="cap">flip me ↻</div></div>
-      </div>
-      <div class="pno">2</div>
-    </section>
-
-    <!-- 3 ABOUT -->
-    <section class="page about" data-id="about" data-title="About" data-tab="#f7d774">
+    <!-- 01 ABOUT ME: the first page -->
+    <section class="page about written" data-id="about" data-title="About me" data-chapter="about" data-tab="#f7d774">
       <div class="mnote" style="top:120px">who's<br>writing<br>this</div>
-      <div class="label"><b>01</b> about</div>
-      <h2>Notes on me</h2>
+      <div class="label"><b>01</b> about me</div>
       <div class="about-grid">
         <figure class="portrait"><div class="tape"></div><div class="ph" id="ph"><img class="full a" src="/assets/portrait.jpg" alt="Pencil sketch portrait of PMONIO in a cap and round glasses" width="540" height="725"><img class="full b" src="/assets/portrait-2.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"><img class="line a" src="/assets/portrait-line.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"><img class="line b" src="/assets/portrait-2-line.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"><svg class="phpencil" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(40 32 32)"><rect x="27" y="4" width="10" height="40" fill="#f2b632" stroke="#2b2b2e" stroke-width="2"/><rect x="27" y="0" width="10" height="6" fill="#e58a8a" stroke="#2b2b2e" stroke-width="2"/><path d="M27 44 L32 60 L37 44Z" fill="#f3d9a8" stroke="#2b2b2e" stroke-width="2"/><path d="M30.5 54 L32 60 L33.5 54Z" fill="#2b2b2e"/></g></svg></div><figcaption>that's me ✎</figcaption></figure>
-        <div id="aboutText"></div>
+        <div>
+          <span class="hello-k">from the notebook of</span><br>
+          <div class="namewrap"><h1 class="name" id="name">PMONIO<span class="dot">.</span></h1></div>
+          <p class="what">Heritage Ajiboye, AI product developer and content strategist.</p>
+          <p>I build web products with AI tools and write about technology for readers who do not follow it every day. You may know me as Patrimonio, Pmonio or Patrimonio.defi.</p>
+          <div class="cvrow"><span class="k">my CV</span>
+            <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-ai-product-developer-cv.pdf" target="_blank" rel="noopener">AI product developer ↓</a>
+            <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-content-strategist-cv.pdf" target="_blank" rel="noopener">content strategist ↓</a>
+          </div>
+          <button class="turnhint" data-go="the-house-edge">turn the page for my current builds →</button>
+        </div>
       </div>
-      <div class="pno">3</div>
     </section>
 
-    <!-- 4 CURRENT BUILDS -->
-    <section class="page" data-id="builds" data-title="Current builds" data-tab="#b9e3a4">
-      <div class="doodle sk" data-sk="doodle" data-d="bell" style="--r:5deg"><span class="cap">P(shipped) = 1</span></div>
-      <div class="mnote" style="top:120px">out in<br>the wild</div>
-      <div class="label"><b>02</b> current builds</div>
-      <h2>Current builds</h2>
-      <p class="lead">Things that are out there right now. Tap one to visit it.</p>
-      <div class="cards" id="builds"></div>
-      <div class="pno">4</div>
+    <!-- 02 CURRENT BUILDS: one page each -->
+    <section class="page build" data-id="the-house-edge" data-title="The House Edge" data-chapter="builds" data-tab="#b9e3a4">
+      <div class="label"><b>02</b> current builds · 1 of 4</div>
+      <div class="build-grid">
+        <a class="shotlink" href="https://thehouseedge.app" target="_blank" rel="noopener" aria-label="Visit The House Edge"><div class="shot big sk" data-sk="shot" data-art="edge" data-host="thehouseedge.app"></div></a>
+        <div>
+          <div class="status"><i class="live">● live since October 2026</i></div>
+          <h2>The House Edge</h2>
+          <p>A football and basketball forecast site. It publishes a probability for each match, then grades every published pick in public against what the model expected. A Telegram bot sends the picks out.</p>
+          <ul class="facts"><li>500+ monthly visitors</li><li>Basketball: 74.2% of 3,904 settled picks at 65% or higher came true</li><li>Football: 63.2% of 261 settled picks at 60% or higher came true, against a model estimate of 66.5%</li></ul>
+          <a class="visit" href="https://thehouseedge.app" target="_blank" rel="noopener">thehouseedge.app ↗</a>
+          <p class="asof">figures from the public results page, 11 Dec 2026</p>
+        </div>
+      </div>
     </section>
 
-    <!-- 5 EXPERIMENTS -->
-    <section class="page" data-id="experiments" data-title="Experiments" data-tab="#bcd3f5">
+    <section class="page build" data-id="abeghr" data-title="AbegHR" data-chapter="builds">
+      <div class="label"><b>02</b> current builds · 2 of 4</div>
+      <div class="build-grid">
+        <a class="shotlink" href="https://abeghr.com" target="_blank" rel="noopener" aria-label="Visit AbegHR"><div class="shot big sk" data-sk="shot" data-art="abeg" data-host="abeghr.com"></div></a>
+        <div>
+          <div class="status"><i class="beta">● private beta</i></div>
+          <h2>AbegHR</h2>
+          <p>A job search tool for people in Nigeria. It gathers listings from company career pages and from job boards such as Greenhouse and Lever.</p>
+          <p>Before AI drafts an application from a person's work history, AbegHR flags gaps in their CV so they can fix them first.</p>
+          <ul class="facts"><li>2,841 job listings from 90 sources (Dec 2026)</li><li>Built with the OpenAI API, a local Ollama model and Gemini</li></ul>
+          <a class="visit" href="https://abeghr.com" target="_blank" rel="noopener">abeghr.com ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page build" data-id="clerkit" data-title="Clerkit" data-chapter="builds">
+      <div class="label"><b>02</b> current builds · 3 of 4</div>
+      <div class="build-grid">
+        <a class="shotlink" href="https://clerk-it-nine.vercel.app" target="_blank" rel="noopener" aria-label="Visit Clerkit"><div class="shot big sk" data-sk="shot" data-art="clerk" data-host="clerk-it-nine.vercel.app"></div></a>
+        <div>
+          <div class="status"><i class="beta">● built for medical students</i></div>
+          <h2>Clerkit</h2>
+          <p>An app for medical students to practise taking patient histories and presenting cases.</p>
+          <p>It works offline, so students can write up a case on a phone even with no signal on the ward.</p>
+          <a class="visit" href="https://clerk-it-nine.vercel.app" target="_blank" rel="noopener">clerk-it-nine.vercel.app ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page build" data-id="mediqit" data-title="Mediqit" data-chapter="builds">
+      <div class="label"><b>02</b> current builds · 4 of 4</div>
+      <div class="build-grid">
+        <a class="shotlink" href="https://mediqit.com" target="_blank" rel="noopener" aria-label="Visit Mediqit"><div class="shot big sk" data-sk="shot" data-art="med" data-host="mediqit.com"></div></a>
+        <div>
+          <div class="status"><i class="beta">● preparing to launch</i></div>
+          <h2>Mediqit</h2>
+          <p>A home health equipment shop for Nigeria, preparing to launch.</p>
+          <p>I wrote the website and product copy and added an email sign-up for launch news.</p>
+          <a class="visit" href="https://mediqit.com" target="_blank" rel="noopener">mediqit.com ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 EXPERIMENTS -->
+    <section class="page" data-id="experiments" data-title="Experiments" data-chapter="experiments" data-tab="#bcd3f5">
       <div class="doodle sk" data-sk="doodle" data-d="arm" style="--r:-4deg"><span class="cap">fig. 3: a grabby arm</span></div>
       <div class="label"><b>03</b> experiments</div>
       <h2>On the workbench</h2>
       <p class="lead">Half-built, being tested, or just very interesting to me.</p>
       <div class="board" id="experiments"></div>
-      <div class="pno">5</div>
     </section>
 
-    <!-- 6 PRACTICE -->
-    <section class="page" data-id="practice" data-title="Practice" data-tab="#f5c6a5">
+    <!-- 04 PRACTICE -->
+    <section class="page" data-id="practice" data-title="Practice" data-chapter="practice" data-tab="#f5c6a5">
       <div class="label"><b>04</b> practice</div>
       <h2>Areas of practice</h2>
       <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
       <div class="skills" id="skillList"></div>
       <p class="fine">* self-described and provisional: pencil, not pen.</p>
-      <div class="pno">6</div>
     </section>
 
-    <!-- 7 FIELD NOTES -->
-    <section class="page" data-id="notes" data-title="Field notes" data-tab="#e3c6f0">
+    <!-- 05 FIELD NOTES: three pages -->
+    <section class="page" data-id="notes" data-title="How I got here" data-chapter="notes" data-tab="#e3c6f0">
+      <div class="label"><b>05</b> field notes · 1 of 3</div>
+      <h2>How I got here</h2>
+      <div class="toc-wrap">
+        <div id="bgText"></div>
+        <div class="flipcard" id="flipcard" title="hover or tap to flip"><div class="tape"></div><svg id="flipsvg" viewBox="0 0 200 196"></svg><div class="cap">flip me ↻</div></div>
+      </div>
+    </section>
+
+    <section class="page" data-id="notes-2" data-title="Field notes" data-chapter="notes">
       <div class="doodle sk" data-sk="doodle" data-d="dna" style="--r:8deg"><span class="cap">where it started</span></div>
-      <div class="label"><b>05</b> journey</div>
+      <div class="label"><b>05</b> field notes · 2 of 3</div>
       <h2>Field notes</h2>
       <div class="log"><div class="path sk" data-sk="path"></div><div id="logList"></div></div>
-      <div class="pno">7</div>
     </section>
 
-    <!-- 8 LINKS -->
-    <section class="page" data-id="links" data-title="Links" data-tab="#a8e0e0">
-      <div class="label"><b>06</b> library</div>
+    <section class="page" data-id="notes-3" data-title="Field notes, continued" data-chapter="notes">
+      <div class="label"><b>05</b> field notes · 3 of 3</div>
+      <h2>Field notes, continued</h2>
+      <div class="log"><div class="path sk" data-sk="path"></div><div id="logList2"></div></div>
+    </section>
+
+    <!-- 06 LINKS -->
+    <section class="page" data-id="links" data-title="Links" data-chapter="links" data-tab="#a8e0e0">
+      <div class="label"><b>06</b> links</div>
       <h2>Links worth keeping</h2>
       <p class="lead">Where to find my writing, my CV and everything I've built.</p>
       <div class="shelves" id="shelves"></div>
-      <div class="pno">8</div>
     </section>
 
-    <!-- 9 PINNED -->
-    <section class="page" data-id="now" data-title="Right now" data-tab="#fff09a">
+    <!-- 07 RIGHT NOW -->
+    <section class="page" data-id="now" data-title="Right now" data-chapter="now" data-tab="#fff09a">
       <div class="doodle sk" data-sk="doodle" data-d="pitch" style="--r:-3deg"><span class="cap">4-3-3, probably</span></div>
       <div class="label"><b>07</b> right now</div>
       <h2>Pinned to the desk</h2>
       <div class="notes" id="pinned"></div>
-      <div class="pno">9</div>
     </section>
 
-    <!-- 10 CONTACT -->
-    <section class="page" data-id="contact" data-title="Contact" data-tab="#ffc2d4">
+    <!-- CONTACT -->
+    <section class="page" data-id="contact" data-title="Contact" data-chapter="contact" data-tab="#ffc2d4">
       <div class="doodle sk" data-sk="doodle" data-d="code" style="--r:3deg"></div>
       <div class="label"><b>08</b> contact</div>
       <h2>Write <span class="underlined sk" data-sk="under">to me</span>.</h2>
@@ -430,7 +471,6 @@ form{display:grid;gap:16px}
         </div>
       </div>
       <div class="sign">— PMONIO, still investigating</div>
-      <div class="pno">10</div>
     </section>
 
     <canvas id="doodle"></canvas>
@@ -459,26 +499,23 @@ const CV = {
     ["phone", "a phone becomes a <b>game controller</b>"],
     ["idea",  "an abstract concept becomes <b>creative design</b>"]
   ],
+  // the "How I got here" page in Field notes. The About me page and the build pages are written straight into the HTML above.
   about: [
-    "I am <span class='realname'>Heritage Ajiboye</span>. You probably know me as <span class='hl'>Patrimonio</span>, <span class='hl'>Pmonio</span> or <span class='hl'>Patrimonio.defi</span>. And yeah, you found me.",
-    "I hold a <span class='hl'>B.Sc. in Human Physiology</span>, with a <span class='hl'>Master of Public Health</span> in view. Then curiosity took over: markets, content, software, AI, gaming, and so on. I like problems that sit <span class='hl pink'>between fields</span>:",
-    "On here you can find my builds, my experiments, my random musings, some worthy study links and some more valuables."
+    "I hold a <span class='hl'>B.Sc. in Human Physiology</span>, with a <span class='hl'>Master of Public Health</span> in view. Then curiosity took over: markets, content, software, AI, gaming, and so on. I like problems that sit <span class='hl pink'>between fields</span>:"
   ],
   interests: ["human physiology", "healthcare", "artificial intelligence", "robotics", "financial systems", "sports analytics", "creative technology", "independent research"],
 
-  // CURRENT BUILDS. "text" is optional: leave it "" to show just the name and link.
+  // CURRENT BUILDS for the Links page. Each build also has its own page in the HTML above.
   // art: edge | abeg | med | clerk | book (the sketch drawn on the card)
   live: [
     { name: "The House Edge", url: "https://thehouseedge.app", art: "edge",
       text: "Football and basketball forecasts with every pick graded in public. Live since October 2026, with over 500 monthly visitors and a Telegram bot." },
     { name: "AbegHR", url: "https://abeghr.com", art: "abeg",
       text: "A job search tool for people in Nigeria, in private beta. It gathers listings from 90 sources and drafts applications with AI after flagging gaps in a CV." },
-    { name: "Mediqit", url: "https://mediqit.com", art: "med",
-      text: "A home health equipment shop preparing to launch in Nigeria. I wrote the site and product copy and added sign-up for launch news." },
     { name: "Clerkit", url: "https://clerk-it-nine.vercel.app", art: "clerk",
       text: "A clerking companion for medical students: write up patient cases on your phone, even with no signal on the ward." },
-    { name: "PMONIO", url: "https://pmonio.com", art: "book",
-      text: "My personal digital home for research, experiments, writing and creative work. You're holding it." }
+    { name: "Mediqit", url: "https://mediqit.com", art: "med",
+      text: "A home health equipment shop preparing to launch in Nigeria. I wrote the site and product copy and added sign-up for launch news." }
   ],
   experiments: [
     { name: "Vanta Run", art: "run", text: "A motion-controlled racing and combat game where your smartphone's sensors are the controller." },
@@ -536,15 +573,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const host = u => u.replace(/^https?:\/\//,'').replace(/\/$/,'');
 const meetsHTML = `<div class="meets-wrap"><span class="meets-k">where…</span><ul class="meets">` + CV.meets.map(([d,t],i)=>`<li><span class="mi sk" data-sk="doodle" data-d="m_${d}" aria-hidden="true"></span><span>${t}</span></li>`).join("") + `</ul></div>`;
-$("aboutText").innerHTML = CV.about.map((p,i)=>`<p>${p}</p>` + (i===1 ? meetsHTML : "")).join("") + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
-$("builds").innerHTML = CV.live.map(b=>`<a class="card" href="${esc(b.url)}" target="_blank" rel="noopener">
-  <div class="shot sk" data-sk="shot" data-art="${b.art}" data-host="${esc(host(b.url))}"></div>
-  <div class="status"><i class="live">● live</i></div><h3>${esc(b.name)}</h3>${b.text?`<p>${esc(b.text)}</p>`:""}<span class="url">${esc(host(b.url))} ↗</span></a>`).join("");
+$("bgText").innerHTML = CV.about.map(p=>`<p>${p}</p>`).join("") + meetsHTML + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
 $("experiments").innerHTML = CV.experiments.map(p=>`<article class="frame">
   <div class="shot sk" data-sk="shot" data-art="${p.art}"></div>
   <div class="status"><i class="exp">experiment</i></div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></article>`).join("");
 $("skillList").innerHTML = CV.skills.map(([s,l])=>`<div class="skill"><span>${esc(s)}</span><div class="boxes sk" data-sk="boxes" data-lvl="${l}"></div><em>${esc(CV.levelNames[l])}</em></div>`).join("");
-$("logList").innerHTML = CV.log.map(([y,h,t])=>`<div class="entry"><time>${esc(y)}</time><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("");
+const entry = ([y,h,t])=>`<div class="entry"><time>${esc(y)}</time><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`;
+$("logList").innerHTML = CV.log.slice(0,3).map(entry).join("");
+$("logList2").innerHTML = CV.log.slice(3).map(entry).join("");
 const shelf = (title, note, items) => !items.length ? "" : `<div class="shelf"><h3>${title} <small>${note}</small></h3>${items.length
   ? `<ul>${items.map(([t,u,n])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>${n?`<small>${esc(n)}</small>`:""}</li>`).join("")}</ul>`
   : `<div class="empty">nothing pinned here yet</div>`}</div>`;
@@ -809,17 +845,22 @@ const pages = [...document.querySelectorAll(".page")];
 const ids = pages.map(p=>p.dataset.id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cur = -1, busy = false, pushNext = false;
-// clean URLs: pmonio.com/builds etc. The hello page lives at "/".
+// clean URLs: pmonio.com/abeghr etc. The About me page lives at "/".
 const pathFor = i => i===0 ? "/" : "/"+ids[i];
+const oldIds = {hello:"about", contents:"about", builds:"the-house-edge"};   // links from before the rework
 const pageFromURL = () => {
-  const h = location.hash.slice(1), seg = location.pathname.replace(/^\/+|\/+$/g,"");
+  let h = location.hash.slice(1), seg = location.pathname.replace(/^\/+|\/+$/g,"");
+  h = oldIds[h] || h; seg = oldIds[seg] || seg;
   if(h && ids.includes(h)) return ids.indexOf(h);   // old #links still work
   return seg && ids.includes(seg) ? ids.indexOf(seg) : -1;
 };
+// page numbers run 1, 2, 3… through the whole notebook
+pages.forEach((p,i)=>{ let n = p.querySelector(".pno"); if(!n){ n = document.createElement("div"); n.className = "pno"; p.appendChild(n); } n.textContent = i+1; });
 
 // contents + tabs
-$("toc").innerHTML = pages.map((p,i)=> i>1 ? `<li><button data-go="${p.dataset.id}">${esc(p.dataset.title)}<span>p. ${i+1}</span></button></li>` : "").join("");
-$("tabs").innerHTML = pages.map((p,i)=> p.dataset.tab ? `<button data-go="${p.dataset.id}" style="--c:${p.dataset.tab}">${esc(p.dataset.title)}</button>` : "").join("");
+// one tab per chapter, on the chapter's first page
+const chapterName = {about:"About me", builds:"Current builds", notes:"Field notes"};
+$("tabs").innerHTML = pages.map(p=> p.dataset.tab ? `<button data-go="${p.dataset.id}" data-ch="${p.dataset.chapter}" style="--c:${p.dataset.tab}">${esc(chapterName[p.dataset.chapter] || p.dataset.title)}</button>` : "").join("");
 document.addEventListener("click", e=>{ const b = e.target.closest("[data-go]"); if(b){ e.preventDefault(); goTo(ids.indexOf(b.dataset.go)); } });
 
 function prepare(p){
@@ -836,14 +877,14 @@ function settle(p, i){
     p.classList.add("writing");
     setTimeout(()=>{ p.classList.remove("writing"); p.classList.add("written"); }, 2700);
   }
-  if(p.dataset.id==="contents") setTimeout(()=>playFlip(14), 500);
+  if(p.dataset.id==="notes") setTimeout(()=>playFlip(14), 500);
 }
 function after(){
   const p = pages[cur];
   pages.forEach((q,k)=>{ if(k!==cur) q.setAttribute("inert",""); else q.removeAttribute("inert"); });
   $("where").innerHTML = `${esc(p.dataset.title)}<small>p. ${cur+1} of ${pages.length}</small>`;
   $("prevBtn").disabled = cur===0; $("nextBtn").disabled = cur===pages.length-1;
-  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.go===p.dataset.id));
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.ch===p.dataset.chapter));
   const url = pathFor(cur);
   if(location.pathname !== url || location.hash){ (pushNext ? history.pushState : history.replaceState).call(history, {page:cur}, "", url); }
   pushNext = true;
@@ -873,7 +914,7 @@ function goTo(n, animate=true){
 }
 const next = () => goTo(cur+1), prev = () => goTo(cur-1);
 $("nextBtn").onclick = next; $("prevBtn").onclick = prev;
-$("where").onclick = () => goTo(1);
+$("where").onclick = () => goTo(0);
 document.addEventListener("keydown", e=>{
   if(e.target.closest("input,textarea")) return;
   if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); next(); }
