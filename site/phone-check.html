@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>phone check</title>
+<style>body{margin:0;background:#888;font:12px monospace}.row{display:flex;gap:16px;padding:10px;align-items:flex-start}
+iframe{border:0;background:#fff;flex:none}label{display:block;color:#fff}</style></head><body>
+<div class="row" id="r"></div>
+<script>
+const q=new URLSearchParams(location.search);const p=q.get('p')||'about';
+const sizes=[[390,844,'iPhone 13'],[360,740,'small Android']];
+const r=document.getElementById('r');
+for(const [w,h,n] of sizes){const d=document.createElement('div');d.innerHTML='<label>'+n+' '+w+'x'+h+' /'+p+'</label>';const f=document.createElement('iframe');f.width=w;f.height=h;f.src='/'+p;d.appendChild(f);r.appendChild(d);}
+</script></body></html>
