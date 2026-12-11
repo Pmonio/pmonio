@@ -1,0 +1,27 @@
+{
+  "rewrites": [
+    {
+      "source": "/:page(hello|contents|builds|about|the-house-edge|abeghr|clerkit|mediqit|experiments|practice|practice-2|notes|notes-2|notes-3|links|now|contact)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/inbox",
+      "destination": "/inbox.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/inbox(.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}

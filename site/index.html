@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heritage Ajiboye (PMONIO) · AI product developer and content strategist</title>
+<meta name="description" content="Heritage Ajiboye (PMONIO), AI product developer and content strategist. Builder of The House Edge and AbegHR. Projects, writing and CV.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heritage Ajiboye (PMONIO) · AI product developer and content strategist">
+<meta property="og:description" content="Builder of The House Edge and AbegHR. Projects, writing and CV.">
+<meta property="og:image" content="https://pmonio.com/og.png">
+<meta property="og:url" content="https://pmonio.com/">
+<link rel="canonical" id="canon" href="https://pmonio.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@I_am_patrimonio">
+<meta name="theme-color" content="#cfc6ae">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(40 32 32)'%3E%3Crect x='26' y='4' width='12' height='40' fill='%23f2b632' stroke='%232b2b2e' stroke-width='3'/%3E%3Crect x='26' y='0' width='12' height='7' fill='%23e58a8a' stroke='%232b2b2e' stroke-width='3'/%3E%3Cpath d='M26 44 L32 62 L38 44Z' fill='%23f3d9a8' stroke='%232b2b2e' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   PALETTE — change these to your approved PMONIO colours.
+   ===================================================================== */
+:root{
+  --desk:#cfc6ae;          /* the table behind the notebook */
+  --cover:#2f3b33;         /* notebook cover */
+  --paper:#f6f1e3;         /* page colour */
+  --graphite:#2b2b2e;      /* main pencil */
+  --lead:#56565c;          /* softer pencil */
+  --faint:#8a867b;         /* lightest pencil (still readable) */
+  --rule:#c3d3e2;          /* ruled lines */
+  --margin:#e08a84;        /* red margin line */
+  --accent:#c2402a;        /* red pencil: circles, dates */
+  --ink:#2f4bb8;           /* blue biro: margin notes, links */
+  --marker:#fff06b;        /* yellow highlighter */
+  --marker2:#ffb7cf;       /* pink highlighter */
+
+  --body:'Newsreader',Georgia,serif; --script:'Caveat',cursive; --marker-f:'Permanent Marker',cursive;
+  --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --pencil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(45 16 16)'%3E%3Crect x='13' y='2' width='6' height='20' fill='%23f2b632' stroke='%232b2b2e'/%3E%3Crect x='13' y='0' width='6' height='3' fill='%23e58a8a' stroke='%232b2b2e'/%3E%3Cpath d='M13 22 L16 30 L19 22Z' fill='%23f3d9a8' stroke='%232b2b2e'/%3E%3Cpath d='M15 28 L16 30 L17 28Z' fill='%232b2b2e'/%3E%3C/g%3E%3C/svg%3E") 4 28, auto;
+  --bookH:min(820px, calc(100svh - 92px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--desk);color:var(--graphite);font-family:var(--body);font-size:18px;line-height:1.6;overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+@media (hover:hover){ body,a,button,input,textarea{cursor:var(--pencil)} }
+button{font:inherit;color:inherit;background:none;border:0}
+a{color:var(--ink)}
+.desk{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 16px 8px;gap:10px}
+
+/* ---------- book ---------- */
+.book{position:relative;width:min(1000px,100%);height:var(--bookH);perspective:2600px}
+.spiral{position:absolute;left:-14px;top:24px;bottom:24px;width:56px;z-index:8;pointer-events:none;
+  background:radial-gradient(circle at 40px 50%,var(--desk) 7px,#0000 8px) 0 0/56px 44px repeat-y}
+.spiral::before{content:"";position:absolute;inset:0;left:12px;width:34px;
+  background:linear-gradient(170deg,#0000 38%,#77777a 40%,#d9d9dc 46%,#58585c 52%,#0000 54%) 0 6px/34px 44px repeat-y}
+.stack{position:absolute;inset:0;border-radius:4px 10px 10px 4px;box-shadow:6px 8px 0 -2px #efe8d4,9px 11px 0 -2px #ddd4bd,12px 18px 40px #0003}
+.page{position:absolute;inset:0;display:none;background-color:var(--paper);border-radius:4px 10px 10px 4px;
+  transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#0002 #0000;
+  padding:46px 58px 54px 128px;touch-action:pan-y;
+  background-image:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+   linear-gradient(90deg,transparent 94px,var(--margin) 94px,var(--margin) 96px,transparent 96px),
+   repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px);
+  background-attachment:local,local,local;background-position:0 0,0 0,0 14px}
+.page.show{display:block}
+.page.top{z-index:3} .page.under{z-index:2}
+.page.flip-out{animation:flipOut .75s cubic-bezier(.55,.05,.4,1) forwards}
+.page.flip-in{animation:flipIn .75s cubic-bezier(.55,.05,.4,1) forwards}
+@keyframes flipOut{0%{transform:rotateY(0);box-shadow:0 0 0 #0000}40%{box-shadow:-30px 0 50px #0003}100%{transform:rotateY(-108deg);box-shadow:-60px 0 60px #0000}}
+@keyframes flipIn{0%{transform:rotateY(-108deg)}100%{transform:rotateY(0)}}
+.page.under::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000,#00000018);animation:shade .75s forwards}
+@keyframes shade{to{opacity:0}}
+.pno{position:absolute;right:26px;bottom:14px;font-family:var(--script);font-size:20px;color:var(--faint)}
+
+/* cover: brown leather hard cover */
+.page.cover{background-color:#6a4026;color:#e9cf9a;padding:0;display:none;overflow:hidden;cursor:pointer;
+  border-radius:6px 14px 14px 6px;
+  background-image:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .06 0 0 0 0 .02 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .7 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+   radial-gradient(ellipse at 30% 25%,#8a5735 0,#0000 60%),
+   radial-gradient(ellipse at 80% 90%,#3a2010 0,#0000 55%);
+  box-shadow:inset 0 0 0 1px #2a160a,inset 0 0 40px #1c0d0499,inset 6px 0 14px #00000055}
+.page.cover::before{content:"";position:absolute;inset:16px;border:2px dashed #e2c08a66;border-radius:4px 10px 10px 4px;pointer-events:none}
+.page.cover.show{display:grid;place-items:center}
+.cover .band{position:absolute;top:0;bottom:0;right:70px;width:22px;background:linear-gradient(90deg,#1e1008,#4a2a17 30%,#5a3520 50%,#2a160a);box-shadow:2px 0 6px #0007,-2px 0 6px #0005}
+.cover .corner{position:absolute;width:56px;height:56px;background:linear-gradient(135deg,#3d2312,#2a160a);opacity:.9}
+.cover .corner.tr{top:0;right:0;clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:14px}
+.cover .corner.br{bottom:0;right:0;clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-right-radius:14px}
+.cover .plate{text-align:center;padding:34px 48px 28px;max-width:80%;border:1.5px solid #1e0f0666;box-shadow:inset 0 1px 0 #ffffff14,0 1px 0 #ffffff12,inset 0 0 0 6px #00000012;border-radius:3px;margin-right:60px}
+.cover .foil{background:linear-gradient(170deg,#f3dca3,#c99a4e 45%,#f0d08c 60%,#a87a35);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #1e0f06aa)}
+.cover .plate .t{font-family:var(--marker-f);font-size:clamp(50px,9vw,96px);line-height:1;letter-spacing:.04em}
+.cover .plate .s{font-family:var(--script);font-size:30px;margin-top:10px}
+.cover .plate .n{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#e2c08acc;margin-top:14px;border-top:1px solid #e2c08a44;padding-top:12px}
+.cover .open{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-family:var(--script);font-size:24px;color:#e9cf9a;opacity:.85;animation:nudge 1.6s infinite;margin-left:-30px;white-space:nowrap}
+@keyframes nudge{50%{transform:translateX(-40%)}}
+
+/* type */
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--lead);text-transform:uppercase;display:inline-flex;gap:10px;align-items:center}
+.label b{font-family:var(--marker-f);font-weight:400;font-size:13px;letter-spacing:.04em;color:var(--paper);background:var(--graphite);padding:1px 8px;border-radius:3px 10px 3px 8px;transform:rotate(-3deg)}
+h2{font-family:var(--script);font-weight:700;font-size:clamp(44px,6.4vw,70px);line-height:1;margin:4px 0 18px}
+h3{font-family:var(--script);font-weight:700;font-size:30px;line-height:1.05}
+p{max-width:640px}
+.lead{font-size:19px;color:#3b3b40;margin-bottom:22px}
+.mnote{position:absolute;left:14px;width:72px;font-family:var(--script);font-size:19px;line-height:1.05;color:var(--ink);transform:rotate(-6deg);text-align:right}
+.sk{position:relative}
+.sk>svg.ink{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-family:var(--script);fill:var(--lead)}
+.hl{background:linear-gradient(100deg,#0000 2%,var(--marker) 3%,var(--marker) 96%,#0000 98%) no-repeat 0 72%/0% 58%;transition:background-size 1s .4s cubic-bezier(.3,.7,.3,1);padding:0 2px}
+.hl.pink{background-image:linear-gradient(100deg,#0000 2%,var(--marker2) 3%,var(--marker2) 96%,#0000 98%)}
+.seen .hl{background-size:100% 58%}
+.circled,.underlined{position:relative;display:inline-block}
+.doodle{position:absolute;right:36px;top:30px;width:180px;height:140px;pointer-events:none;transform:rotate(var(--r,4deg))}
+.doodle .cap{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-family:var(--script);font-size:18px;color:var(--ink)}
+.tape{position:absolute;width:90px;height:26px;background:#f2e3a0bb;top:-12px;left:50%;margin-left:-45px;transform:rotate(-4deg);box-shadow:0 1px 2px #0002;z-index:2}
+
+/* hello */
+.hello-k{font-family:var(--script);font-size:30px;color:var(--lead);transform:rotate(-2deg);display:inline-block}
+.namewrap{position:relative;display:inline-block}
+.name{font-family:var(--marker-f);font-weight:400;font-size:clamp(66px,11vw,136px);line-height:.95;display:inline-block;margin:4px 0 14px;clip-path:inset(-20% 100% -20% 0)}
+.name .dot{color:var(--accent)}
+.writing .name{animation:write 2s .2s steps(30) forwards}
+.written .name{clip-path:inset(-20% -5% -20% 0)}
+@keyframes write{to{clip-path:inset(-20% -5% -20% 0)}}
+.pencilfly{position:absolute;width:68px;height:68px;top:16px;left:0;opacity:0;pointer-events:none}
+.writing .pencilfly{opacity:1;animation:fly 2s .2s steps(30) forwards,gone .4s 2.3s forwards}
+@keyframes fly{to{left:100%}} @keyframes gone{to{opacity:0;transform:translate(30px,-30px) rotate(20deg)}}
+.what{font-size:clamp(20px,2.4vw,24px);line-height:1.45;max-width:620px;font-weight:600}
+.tagline{font-family:var(--script);font-size:clamp(26px,3vw,32px);line-height:1.2;margin:10px 0 26px;color:var(--lead)}
+.meets-wrap{margin:4px 0 18px}
+.meets-k{font-family:var(--script);font-size:28px;color:var(--lead);display:inline-block;transform:rotate(-3deg);margin-left:-4px}
+.meets{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px}
+.meets li{display:flex;align-items:center;gap:14px;font-family:var(--script);font-size:clamp(21px,2.2vw,26px);line-height:1.15;color:var(--graphite);opacity:0;transform:translateX(-8px);transition:opacity .45s,transform .45s}
+.meets li.in{opacity:1;transform:none}
+.meets li b{font-weight:700;color:var(--ink)}
+.meets .mi{position:relative;flex:0 0 62px;height:38px}
+.livebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.livebar .k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#2f7a3d;text-transform:uppercase}
+.livebar .k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2f9a4a;margin-right:6px;box-shadow:0 0 0 3px #2f9a4a33;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #2f9a4a11}}
+.chip{position:relative;padding:3px 14px;font-family:var(--script);font-size:24px;font-weight:700;text-decoration:none;color:var(--graphite);display:inline-block}
+.chip:hover{transform:rotate(-2deg)}
+.featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px;max-width:760px;margin:4px 0 18px}
+.feat{border-left:3px solid var(--accent);padding:4px 0 4px 14px}
+.feat h3{margin:0;font-size:24px}.feat h3 a{color:inherit}
+.feat .st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#2f7a3d}
+.feat p{margin:4px 0 0;font-size:16px;line-height:1.42;color:#3b3b40}
+.feat .num{font-family:var(--script);font-size:22px;font-weight:700;color:var(--ink);line-height:1.15;margin-top:6px}
+.cvrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0 0}
+.cvrow .k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--lead);text-transform:uppercase}
+.turnhint{margin-top:34px;font-family:var(--script);font-size:24px;color:var(--ink);display:inline-block;transform:rotate(-2deg)}
+
+/* contents */
+.toc-wrap{display:grid;grid-template-columns:1fr 230px;gap:40px;align-items:start}
+.toc{list-style:none;max-width:560px}
+.toc li button{display:flex;width:100%;align-items:baseline;gap:8px;padding:4px 0;font-family:var(--script);font-size:30px;font-weight:700;text-align:left;color:var(--graphite)}
+.toc li button::after{content:"";flex:1;border-bottom:2px dotted #0004;transform:translateY(-6px);order:1}
+.toc li button span{order:2;font-family:var(--mono);font-size:14px;font-weight:400;color:var(--lead)}
+.toc li button:hover{color:var(--accent)}
+.toc li small{display:block;font-family:var(--body);font-size:15px;color:var(--lead);margin:-6px 0 6px}
+.flipcard{width:220px;height:250px;background:#fffdf5;position:relative;transform:rotate(3deg);box-shadow:3px 4px 0 #0001,0 10px 22px #0002;padding:10px;text-align:center}
+.flipcard::before{content:"";position:absolute;inset:0;background:#fffdf5;z-index:-1;transform:rotate(-4deg);box-shadow:0 2px 8px #0002}
+.flipcard svg{width:100%;height:196px}
+.flipcard .cap{font-family:var(--script);font-size:22px;color:var(--lead);line-height:1}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start}
+.portrait{position:relative;width:240px;background:#fffdf6;padding:12px 12px 44px;transform:rotate(-3deg);box-shadow:0 12px 24px -8px #0004,0 1px 3px #0002;margin-top:8px}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:540/725;object-fit:cover;mix-blend-mode:multiply}
+/* two portraits, each redrawn by a pencil in turn (line art first, then shading); reduced motion keeps the first one still */
+.portrait .ph{position:relative;aspect-ratio:540/725}
+.portrait .ph img{position:absolute;inset:0;height:100%;mix-blend-mode:normal;opacity:0}
+.portrait .ph img.full.a{opacity:1}
+.portrait .ph .phpencil{position:absolute;width:44px;height:44px;left:0;top:0;margin:-40px 0 0 -4px;opacity:0;pointer-events:none;z-index:9}
+.portrait figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--script);font-size:22px}
+.about p{margin-bottom:12px}
+.realname{font-family:var(--script);font-size:32px;font-weight:700;line-height:1}
+.interests{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:10px;font-family:var(--script);font-size:23px;color:var(--ink)}
+.interests span::before{content:"✓ ";color:var(--accent)}
+
+/* one build per page */
+.build-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:start;margin-top:14px}
+.shotlink{display:block;transform:rotate(-1deg)}
+.shot.big{height:260px}
+.build h2{margin:2px 0 10px}
+.build p{font-size:17px;line-height:1.5;margin-bottom:8px}
+.facts{list-style:none;margin:6px 0 10px}
+.facts li{font-family:var(--script);font-size:23px;font-weight:700;color:var(--ink);line-height:1.15;margin:0 0 6px;padding-left:20px;position:relative}
+.facts li::before{content:"✓";position:absolute;left:0;color:var(--accent)}
+.visit{font-family:var(--script);font-size:24px;font-weight:700}
+.build .asof{font-family:var(--mono);font-size:11px;line-height:1.4;letter-spacing:.06em;color:var(--lead);margin-top:8px}
+.status .beta{color:var(--ink)}
+.about .name{font-size:clamp(52px,7vw,96px)}
+.about .what{margin-bottom:8px}
+.about .turnhint{margin-top:22px}
+/* builds */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 30px}
+.card{position:relative;transition:transform .25s;display:block;text-decoration:none;color:inherit}
+.card:nth-child(odd){transform:rotate(-1deg)} .card:nth-child(even){transform:rotate(1deg)}
+.card:hover{transform:rotate(0) translateY(-4px)}
+.shot{height:150px;margin-bottom:10px}
+.status{font-family:var(--mono);font-size:11px;letter-spacing:.08em;margin-bottom:2px}
+.status i{font-style:normal;padding:0 6px;border:1.5px solid currentColor;border-radius:8px 3px 8px 3px}
+.status .live{color:#2f7a3d} .status .exp{color:var(--ink)}
+.card p,.frame p{font-size:16px;line-height:1.45;color:#3b3b40}
+.card .url{font-family:var(--script);font-size:22px;font-weight:700;color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}
+.frame:nth-child(odd){transform:rotate(-1.2deg)} .frame:nth-child(even){transform:rotate(1deg)}
+
+/* practice */
+.scale-key{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--lead);letter-spacing:.05em;margin:-6px 0 14px}
+.skills{display:grid;gap:4px;max-width:740px}
+.skill{display:grid;grid-template-columns:1fr 140px 140px;align-items:center;gap:14px;padding:3px 0;border-bottom:1px dashed #0000001a}
+.skill span{font-size:17px;line-height:1.3}
+.boxes{height:26px}
+.skill em{font-family:var(--script);font-size:22px;font-style:normal;color:var(--accent)}
+.fine{font-family:var(--script);font-size:20px;color:var(--lead);margin-top:10px}
+.tools{font-size:15px;color:var(--lead);margin-top:12px;max-width:740px}
+
+/* notes */
+.log{position:relative;padding-left:58px;max-width:720px}
+.log .path{position:absolute;left:0;top:0;bottom:0;width:52px}
+.entry{position:relative;margin-bottom:14px}
+.entry:last-child{margin-bottom:0}
+.log .entry p{max-width:640px}
+.entry time{font-family:var(--script);font-size:26px;font-weight:700;color:var(--accent);line-height:1}
+.entry h3{font-size:25px;margin:0 0 2px}
+.entry p{font-size:16.5px;color:#3b3b40;line-height:1.4}
+
+/* link library */
+.shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.shelf h3{margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
+.shelf h3 small{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--lead);letter-spacing:.08em}
+.shelf ul{list-style:none}
+.shelf li{padding:6px 0;border-bottom:1px dashed #0000001f}
+.shelf li a{font-weight:600;text-decoration:none;color:var(--ink)}
+.shelf li a:hover{text-decoration:underline}
+.shelf li small{display:block;font-size:14px;color:var(--lead);line-height:1.35}
+.shelf .empty{font-family:var(--script);font-size:22px;color:var(--faint);padding:6px 0}
+
+/* pinned */
+.notes{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.sticky{width:170px;min-height:150px;padding:24px 20px 20px;font-family:var(--script);font-size:24px;line-height:1.15;position:relative;box-shadow:0 14px 18px -10px #0004,0 1px 2px #0002;background:#fff3a0}
+.sticky:nth-child(1){transform:rotate(-3deg)} .sticky:nth-child(2){transform:rotate(2deg);background:#ffd0de} .sticky:nth-child(3){transform:rotate(-1deg);background:#c9e9fb}
+.sticky b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;margin-bottom:8px;color:#0009;text-transform:uppercase}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:46px;align-items:start}
+form{display:grid;gap:12px}
+.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--lead);text-transform:uppercase}
+.field input,.field textarea{width:100%;font-family:var(--script);font-size:27px;color:var(--graphite);background:transparent;border:0;border-bottom:2px solid var(--graphite);padding:0 4px;outline:0;border-radius:0}
+.field textarea{border:0;min-height:96px;line-height:32px;resize:vertical;background:repeating-linear-gradient(180deg,transparent 0 31px,var(--lead) 31px 32px);background-attachment:local}
+.field input:focus,.field textarea:focus{background-color:#fff06b33}
+.send{justify-self:start;font-family:var(--script);font-weight:700;font-size:26px;padding:4px 20px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.formnote{font-family:var(--script);font-size:22px;color:var(--ink);min-height:28px}
+.bigx{font-family:var(--script);font-size:40px;font-weight:700;text-decoration:none;color:var(--graphite);display:inline-block}
+.sign{font-family:var(--script);font-size:28px;margin-top:8px;color:var(--lead)}
+.plane{position:fixed;left:-80px;top:70%;width:70px;z-index:50;pointer-events:none;opacity:0}
+.plane.go{animation:plane 2.6s cubic-bezier(.4,.1,.5,1) forwards}
+@keyframes plane{0%{opacity:1;transform:translate(0,0) rotate(-10deg)}35%{transform:translate(40vw,-28vh) rotate(-25deg)}55%{transform:translate(55vw,-18vh) rotate(160deg)}75%{transform:translate(70vw,-30vh) rotate(-20deg)}100%{opacity:1;transform:translate(115vw,-60vh) rotate(-30deg)}}
+
+/* tabs */
+.tabs{position:absolute;right:-34px;top:60px;display:flex;flex-direction:column;gap:6px;z-index:1}
+.tabs button{writing-mode:vertical-rl;font-family:var(--script);font-weight:700;font-size:19px;padding:12px 6px 12px 14px;border-radius:0 8px 8px 0;background:var(--c);color:#2b2b2e;box-shadow:2px 2px 4px #0002;transition:transform .2s;text-align:center}
+.tabs button:hover,.tabs button.on{transform:translateX(5px)}
+.tabs button.on{box-shadow:3px 2px 6px #0003;font-size:20px}
+
+/* nav bar */
+.nav{width:min(1000px,100%);display:flex;align-items:center;gap:10px}
+.nav .arrow{width:46px;height:42px;border:2px solid var(--graphite);background:var(--paper);border-radius:12px 5px 12px 6px;font-size:22px;font-weight:600;display:grid;place-items:center;box-shadow:0 3px 0 #0002}
+.nav .arrow:disabled{opacity:.35}
+.nav .arrow:not(:disabled):hover{background:var(--marker)}
+.nav .where{flex:1;text-align:center;font-family:var(--script);font-size:24px;font-weight:700;line-height:1.1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .where small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--lead);margin-left:6px}
+.nav .tools{display:flex;gap:4px;background:var(--paper);border:2px solid var(--graphite);border-radius:12px 5px 12px 6px;padding:2px}
+.nav .tools button{width:38px;height:34px;border-radius:8px;font-size:18px}
+.nav .tools button.on{background:var(--marker)}
+#doodle{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:4px 10px 10px 4px}
+.drawing #doodle{pointer-events:auto;touch-action:none}
+
+/* section menu for phones and small screens, opened from the page title */
+.nav{position:relative}
+.nav .where .caret{display:none;font-size:15px;margin-left:6px;color:var(--lead)}
+.menu{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);z-index:20;width:min(300px,calc(100vw - 32px));
+  background:var(--paper);border:2px solid var(--graphite);border-radius:14px 6px 14px 8px;box-shadow:0 10px 30px #0004;padding:8px}
+.menu[hidden]{display:none}
+.menu .mk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lead);padding:4px 10px 6px}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:var(--script);font-weight:700;font-size:22px;padding:7px 10px;border-radius:8px;color:var(--graphite)}
+.menu button i{width:12px;height:12px;border-radius:50%;background:var(--c);border:1.5px solid var(--graphite);flex:none}
+.menu button.on{background:var(--marker)}
+@media (max-height:900px){ .tabs{top:34px;gap:4px} .tabs button{font-size:15px;padding:8px 4px 8px 12px} .tabs button.on{font-size:16px} }
+@media (max-width:1080px){ .tabs{display:none} .nav .where .caret{display:inline} }
+@media (max-width:820px){
+  body{font-size:16.5px}
+  .desk{padding:8px 8px 6px;gap:8px}
+  .book{--bookH:calc(100svh - 70px)}
+  .page{padding:30px 18px 54px 54px;background-position:0 0,-56px 0,0 14px}
+  .spiral{left:-16px;width:46px;background-size:46px 34px}
+  .spiral::before{left:10px;width:26px;background-size:26px 34px}
+  .mnote,.doodle{display:none}
+  .toc-wrap,.about-grid,.contact-grid{grid-template-columns:1fr;gap:26px}
+  .flipcard{justify-self:center;width:190px;height:220px}.flipcard svg{height:170px}
+  .portrait{width:170px;justify-self:center}
+  .cover .plate{padding:24px 18px 20px;max-width:78%;margin-right:34px}
+  .cover .plate .s{font-size:24px}
+  .cover .plate .n{font-size:10px;letter-spacing:.16em}
+  .cover .open{margin-left:-17px}
+  .cover .corner{width:40px;height:40px}
+  .page.cover::before{inset:10px}
+  .cards,.board,.shelves,.featured,.build-grid{grid-template-columns:1fr;gap:24px}
+  .shot.big{height:190px}
+  .skill{grid-template-columns:1fr 92px;gap:2px 10px}
+  .skill span{grid-column:1/-1;font-size:16px}
+  .sticky{width:100%;min-height:0}
+  .toc li button{font-size:27px}
+  .nav .where small{display:none}
+  .nav .tools button{width:34px}
+  .cover .band{right:28px;width:16px}
+  .pno{display:none}
+  .bigx{font-size:32px;overflow-wrap:anywhere}
+  .nav .arrow{width:52px;height:46px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.name{clip-path:none!important}.pencilfly{display:none}}
+@media print{
+  html,body{height:auto;overflow:visible} body{background:#fff}
+  .desk{display:block;height:auto;padding:0} .book{height:auto;perspective:none}
+  .nav,.tabs,.spiral,#doodle,.plane,.page.cover{display:none!important}
+  .page{display:block!important;position:relative;inset:auto;overflow:visible;break-after:page;box-shadow:none;animation:none!important;transform:none!important}
+  .name{clip-path:none!important} .stack{display:none}
+}
+</style>
+</head>
+<body>
+<div class="desk">
+  <div class="book" id="book">
+    <div class="stack"></div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <div class="spiral" aria-hidden="true"></div>
+
+
+    <!-- COVER: brown leather hard cover -->
+    <section class="page cover" data-id="cover" data-title="PMONIO" id="cover" aria-label="Cover. Open the journal">
+      <div class="corner tr"></div><div class="corner br"></div>
+      <div class="band" aria-hidden="true"></div>
+      <div class="plate">
+        <div class="t foil">PMONIO</div>
+        <div class="s foil">Heritage Ajiboye</div>
+        <div class="n">AI product developer and content strategist</div>
+      </div>
+      <button class="open" id="openBtn">open the journal →</button>
+    </section>
+
+    <!-- 01 ABOUT ME: the first page -->
+    <section class="page about written" data-id="about" data-title="About me" data-chapter="about" data-tab="#f7d774">
+      <div class="mnote" style="top:120px">who's<br>writing<br>this</div>
+      <div class="label"><b>01</b> about me</div>
+      <div class="about-grid">
+        <figure class="portrait"><div class="tape"></div><div class="ph" id="ph"><img class="full a" src="/assets/portrait.jpg" alt="Pencil sketch portrait of PMONIO in a cap and round glasses" width="540" height="725"><img class="full b" src="/assets/portrait-2.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"><img class="line a" src="/assets/portrait-line.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"><img class="line b" src="/assets/portrait-2-line.jpg" alt="" aria-hidden="true" width="540" height="725" loading="lazy" decoding="async"><svg class="phpencil" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(40 32 32)"><rect x="27" y="4" width="10" height="40" fill="#f2b632" stroke="#2b2b2e" stroke-width="2"/><rect x="27" y="0" width="10" height="6" fill="#e58a8a" stroke="#2b2b2e" stroke-width="2"/><path d="M27 44 L32 60 L37 44Z" fill="#f3d9a8" stroke="#2b2b2e" stroke-width="2"/><path d="M30.5 54 L32 60 L33.5 54Z" fill="#2b2b2e"/></g></svg></div><figcaption>that's me ✎</figcaption></figure>
+        <div>
+          <span class="hello-k">from the notebook of</span><br>
+          <div class="namewrap"><h1 class="name" id="name">PMONIO<span class="dot">.</span></h1></div>
+          <p class="what">Heritage Ajiboye, AI product developer and content strategist.</p>
+          <p>I build web products with AI tools and write about technology for readers who do not follow it every day. Since October 2026 I have worked on my own products. Before that I spent four years in content and social media work for Web3 and AI projects.</p>
+          <p>Online I go by Patrimonio, or Pmonio for short.</p>
+          <div class="cvrow"><span class="k">my CV</span>
+            <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-ai-product-developer-cv.pdf" target="_blank" rel="noopener">AI product developer ↓</a>
+            <a class="chip sk" data-sk="box" href="/cv/heritage-ajiboye-content-strategist-cv.pdf" target="_blank" rel="noopener">content strategist ↓</a>
+          </div>
+          <button class="turnhint" data-go="the-house-edge">turn the page for my current builds →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 CURRENT BUILDS: one page each -->
+    <section class="page build" data-id="the-house-edge" data-title="The House Edge" data-chapter="builds" data-tab="#b9e3a4">
+      <div class="label"><b>02</b> current builds · 1 of 4</div>
+      <div class="build-grid">
+        <a class="shotlink" href="https://thehouseedge.app" target="_blank" rel="noopener" aria-label="Visit The House Edge"><div class="shot big sk" data-sk="shot" data-art="edge" data-host="thehouseedge.app"></div></a>
+        <div>
+          <div class="status"><i class="live">● live since October 2026</i></div>
+          <h2>The House Edge</h2>
+          <p>A football and basketball forecast site. It publishes a probability for each match, then grades every published pick in public against the probability it was published with. A Telegram bot sends the picks out.</p>
+          <p>I wrote the product requirements, built the site with AI-assisted development and keep it running.</p>
+          <ul class="facts"><li>500+ monthly visitors</li><li>Basketball: 74.2% of 3,904 settled picks at 65% or higher came true</li><li>Football: 63.2% of 261 settled picks at 60% or higher came true since 6 November, against a model estimate of 66.5%</li></ul>
+          <a class="visit" href="https://thehouseedge.app" target="_blank" rel="noopener">thehouseedge.app ↗</a>
+          <p class="asof">figures from the public results page, 11 Dec 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page build" data-id="abeghr" data-title="AbegHR" data-chapter="builds">
+      <div class="label"><b>02</b> current builds · 2 of 4</div>
+      <div class="build-grid">
+        <a class="shotlink" href="https://abeghr.com" target="_blank" rel="noopener" aria-label="Visit AbegHR"><div class="shot big sk" data-sk="shot" data-art="abeg" data-host="abeghr.com"></div></a>
+        <div>
+          <div class="status"><i class="beta">● private beta</i></div>
+          <h2>AbegHR</h2>
+          <p>A job search tool with a public job board that anyone can browse without signing in. It gathers listings from company career pages and from job boards such as Greenhouse and Lever.</p>
+          <p>For a chosen job, AbegHR first flags gaps in the person's CV. It then drafts a CV and cover letter from their work history.</p>
+          <ul class="facts"><li>2,841 job listings from 90 sources (December 2026)</li><li>Uses the OpenAI API and a local Ollama model, with Gemini for draft revisions</li><li>I also wrote the pricing copy and worked on the mobile layout</li></ul>
+          <a class="visit" href="https://abeghr.com" target="_blank" rel="noopener">abeghr.com ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page build" data-id="clerkit" data-title="Clerkit" data-chapter="builds">
+      <div class="label"><b>02</b> current builds · 3 of 4</div>
+      <div class="build-grid">
+        <a class="shotlink" href="https://clerk-it-nine.vercel.app" target="_blank" rel="noopener" aria-label="Visit Clerkit"><div class="shot big sk" data-sk="shot" data-art="clerk" data-host="clerk-it-nine.vercel.app"></div></a>
+        <div>
+          <div class="status"><i class="beta">● project</i></div>
+          <h2>Clerkit</h2>
+          <p>An app for medical students to practise taking patient histories and presenting cases.</p>
+          <p>It works offline, so a student can write up a case on a phone without a network signal.</p>
+          <a class="visit" href="https://clerk-it-nine.vercel.app" target="_blank" rel="noopener">clerk-it-nine.vercel.app ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page build" data-id="mediqit" data-title="Mediqit" data-chapter="builds">
+      <div class="label"><b>02</b> current builds · 4 of 4</div>
+      <div class="build-grid">
+        <a class="shotlink" href="https://mediqit.com" target="_blank" rel="noopener" aria-label="Visit Mediqit"><div class="shot big sk" data-sk="shot" data-art="med" data-host="mediqit.com"></div></a>
+        <div>
+          <div class="status"><i class="beta">● preparing to launch</i></div>
+          <h2>Mediqit</h2>
+          <p>A home health equipment business preparing to launch in Nigeria.</p>
+          <p>I wrote the website and product copy and added an email sign-up for launch updates.</p>
+          <a class="visit" href="https://mediqit.com" target="_blank" rel="noopener">mediqit.com ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PRACTICE -->
+    <section class="page" data-id="practice" data-title="Practice" data-chapter="practice" data-tab="#f5c6a5">
+      <div class="label"><b>03</b> practice · 1 of 2</div>
+      <h2>Building products</h2>
+      <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
+      <div class="skills" id="skillList"></div>
+      <p class="tools">Tools: Codex, Claude, ChatGPT, the OpenAI and Gemini APIs, Ollama, GitHub and Vercel</p>
+    </section>
+
+    <section class="page" data-id="practice-2" data-title="Writing and research" data-chapter="practice">
+      <div class="label"><b>03</b> practice · 2 of 2</div>
+      <h2>Writing and research</h2>
+      <div class="scale-key"><span>☐ academic foundation</span><span>☐☐ developing</span><span>☐☐☐ proficient</span><span>☐☐☐☐ advanced</span></div>
+      <div class="skills" id="skillList2"></div>
+      <p class="tools">Tools: X Analytics, Google Analytics, Canva, CapCut, Kling AI and Sora</p>
+      <p class="fine">* my own rating, which I update as I learn</p>
+    </section>
+
+    <!-- 04 FIELD NOTES: three pages -->
+    <section class="page" data-id="notes" data-title="How I got here" data-chapter="notes" data-tab="#e3c6f0">
+      <div class="label"><b>04</b> field notes · 1 of 3</div>
+      <h2>How I got here</h2>
+      <div class="toc-wrap">
+        <div id="bgText"></div>
+        <div class="flipcard" id="flipcard" title="hover or tap to flip"><div class="tape"></div><svg id="flipsvg" viewBox="0 0 200 196"></svg><div class="cap">flip me ↻</div></div>
+      </div>
+    </section>
+
+    <section class="page" data-id="notes-2" data-title="Field notes" data-chapter="notes">
+      <div class="doodle sk" data-sk="doodle" data-d="dna" style="--r:8deg"><span class="cap">where it started</span></div>
+      <div class="label"><b>04</b> field notes · 2 of 3</div>
+      <h2>Field notes</h2>
+      <div class="log"><div class="path sk" data-sk="path"></div><div id="logList"></div></div>
+    </section>
+
+    <section class="page" data-id="notes-3" data-title="Field notes, continued" data-chapter="notes">
+      <div class="label"><b>04</b> field notes · 3 of 3</div>
+      <h2>Field notes, continued</h2>
+      <div class="log"><div class="path sk" data-sk="path"></div><div id="logList2"></div></div>
+    </section>
+
+    <!-- 06 LINKS -->
+    <section class="page" data-id="links" data-title="Links" data-chapter="links" data-tab="#a8e0e0">
+      <div class="label"><b>05</b> links</div>
+      <h2>Links worth keeping</h2>
+      <p class="lead">My CVs and writing are here, along with a link to each product.</p>
+      <div class="shelves" id="shelves"></div>
+    </section>
+
+    <!-- 07 RIGHT NOW -->
+    <section class="page" data-id="now" data-title="Right now" data-chapter="now" data-tab="#fff09a">
+      <div class="doodle sk" data-sk="doodle" data-d="pitch" style="--r:-3deg"><span class="cap">4-3-3, probably</span></div>
+      <div class="label"><b>06</b> right now</div>
+      <h2>Pinned to the desk</h2>
+      <div class="notes" id="pinned"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="page" data-id="contact" data-title="Contact" data-chapter="contact" data-tab="#ffc2d4">
+      <div class="doodle sk" data-sk="doodle" data-d="code" style="--r:3deg"></div>
+      <div class="label"><b>07</b> contact</div>
+      <h2>Write <span class="underlined sk" data-sk="under">to me</span>.</h2>
+      <div class="contact-grid">
+        <div id="formWrap">
+          <form id="form" novalidate>
+            <div class="field"><label for="f-name">your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-mail">your email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+            <div class="hp" aria-hidden="true"><label for="f-web">leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="field"><label for="f-msg">your note</label><textarea id="f-msg" name="message" required></textarea></div>
+            <button class="send sk" data-sk="box" type="submit">fold &amp; send ✈</button>
+            <div class="formnote" id="formnote" aria-live="polite"></div>
+          </form>
+        </div>
+        <div>
+          <p class="lead" id="xLead">The quickest way to reach me:</p>
+          <div id="xLink"></div>
+        </div>
+      </div>
+      <div class="sign">Heritage Ajiboye (PMONIO)</div>
+    </section>
+
+    <canvas id="doodle"></canvas>
+  </div>
+
+  <div class="nav" role="navigation" aria-label="Turn pages">
+    <button class="arrow" id="prevBtn" aria-label="Previous page">‹</button>
+    <button class="where" id="where" title="Go to a section" aria-haspopup="true" aria-expanded="false" aria-controls="menu"></button>
+    <div class="menu" id="menu" hidden role="menu" aria-label="Sections"></div>
+    <button class="arrow" id="nextBtn" aria-label="Next page">›</button>
+  </div>
+</div>
+
+<svg class="plane" id="plane" viewBox="0 0 70 50" aria-hidden="true"><path d="M2 24 L68 4 L30 34 Z M30 34 L36 48 L42 26" fill="#fffdf5" stroke="#2b2b2e" stroke-width="2" stroke-linejoin="round"/><path d="M30 34 L68 4" stroke="#2b2b2e" stroke-width="1.5" fill="none"/></svg>
+
+<script>
+/* =====================================================================
+   EDIT ME — all the words in the notebook live in this object.
+   ===================================================================== */
+const CV = {
+  name: "PMONIO",
+  // the Hello page (name, role, featured work, CV) is written straight into the HTML above
+  // the "where…" lines on the About page. [doodle, words]; <b> marks the second half.
+  meets: [
+    ["bio",   "physiology, applied to <b>health products</b>"],
+    ["math",  "probability, applied to <b>football and basketball</b>"],
+    ["cv",    "AI tools, applied to <b>job applications</b>"],
+    ["idea",  "new technology, explained for <b>general readers</b>"]
+  ],
+  // the "How I got here" page in Field notes. The About me page and the build pages are written straight into the HTML above.
+  about: [
+    "I hold a <span class='hl'>B.Sc. in Human Physiology</span> (2024) and I am studying for a <span class='hl'>Master of Public Health</span> at Lead City University, expected 2028. I started in content work in 2020 and began building my own products with AI tools in 2026. Much of my work sits <span class='hl pink'>between science and technology</span>:"
+  ],
+  interests: ["human physiology", "public health", "artificial intelligence", "robotics", "sports analytics", "crypto and Web3"],
+
+  // CURRENT BUILDS for the Links page. Each build also has its own page in the HTML above.
+  // art: edge | abeg | med | clerk | book (the sketch drawn on the card)
+  live: [
+    { name: "The House Edge", url: "https://thehouseedge.app", art: "edge",
+      text: "Football and basketball forecasts with every pick graded in public. Live since October 2026, with over 500 monthly visitors and a Telegram bot." },
+    { name: "AbegHR", url: "https://abeghr.com", art: "abeg",
+      text: "A job search tool in private beta. It gathers listings from 90 sources and flags gaps in a CV before drafting an application." },
+    { name: "Clerkit", url: "https://clerk-it-nine.vercel.app", art: "clerk",
+      text: "An offline app for medical students to practise taking patient histories and presenting cases." },
+    { name: "Mediqit", url: "https://mediqit.com", art: "med",
+      text: "A home health equipment business preparing to launch in Nigeria. I wrote the website and product copy." }
+  ],
+  // levels: 1 academic foundation, 2 developing, 3 proficient, 4 advanced
+  skills: [
+    ["Prompt design and AI-assisted development", 4], ["Product requirements and prototypes", 3], ["Probability models and data analysis", 3],
+    ["Running local AI models", 2], ["Web development with GitHub and Vercel", 2],
+    ["Topic and audience research", 4], ["Content planning, writing and editing", 4], ["Social publishing and replies", 4],
+    ["Analysis of post performance", 3], ["Human physiology research", 1]
+  ],
+  levelNames: ["", "academic foundation", "developing", "proficient", "advanced"],
+  log: [
+    ["2019", "Physiology degree", "Began a B.Sc. in Human Physiology at Ekiti State University."],
+    ["2020 to 2022", "Freelance blog writer", "Wrote articles for several blogs and took on freelance writing work for brands."],
+    ["2022 to 2024", "Social media manager, Cryptogem Hub", "Scheduled and published posts for a cryptocurrency audience and replied to followers. The brand grew from 10 to about 5,000 followers."],
+    ["2024", "Graduated", "B.Sc. Human Physiology, Second Class Upper. My final-year research looked at the effect of camel milk on liver enzymes in rats exposed to MSG."],
+    ["2025 to 2026", "Content strategist, Lunar Strategy", "Remote. Researched blockchain and AI topics and wrote about 50 replies a day for client accounts on X. Made about 120 campaign images and short videos with Kling AI and Sora."],
+    ["October 2025", "The Dawn of the Machine Economy", "An article on X about how AI is changing robotics. It drew 11,700 views."],
+    ["October 2026", "Independent AI product developer", "Launched The House Edge and opened a private beta of AbegHR. I build and run both."]
+  ],
+  // LINK LIBRARY. Each item: [title, url, short note]. Empty lists show "nothing pinned here yet".
+  links: {
+    content: [
+      ["The Dawn of the Machine Economy", "https://x.com/I_am_patrimonio/status/1979895336991662387", "my article on how AI is changing robotics, October 2025, 11,700 views"],
+      ["X · @I_am_patrimonio", "https://x.com/I_am_patrimonio", "about 16,800 followers, posts on Web3 and AI"]
+      // ["YouTube", "https://youtube.com/@...", "videos"],
+    ],
+    study: [
+      // ["Title of a course, paper or book", "https://...", "why it's worth your time"],
+    ],
+    builds: "live",  // "live" = reuse the current builds above. Or give your own list like the others.
+    cv: [
+      ["CV · AI product developer", "/cv/heritage-ajiboye-ai-product-developer-cv.pdf", "PDF, one page"],
+      ["CV · content strategist", "/cv/heritage-ajiboye-content-strategist-cv.pdf", "PDF, one page"],
+      ["GitHub · Pmonio", "https://github.com/Pmonio", "code for my public projects"]
+    ]
+  },
+  now: [
+    ["building", "The House Edge and AbegHR. Mediqit is a smaller side project."],
+    ["open to", "Remote roles in AI product work, content strategy or social media."],
+    ["reading about", "How AI is changing robotics and health care."]
+  ],
+  x: "https://x.com/I_am_patrimonio",
+  email: "pmonio@pmonio.com",
+  // Paste a form endpoint (e.g. Formspree) to switch the contact form on. Empty = form hidden.
+  formEndpoint: "/api/note"   // notes are saved privately; read them at pmonio.com/inbox
+};
+
+/* ---------- fill the pages ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const host = u => u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+const meetsHTML = `<div class="meets-wrap"><span class="meets-k">where that shows up…</span><ul class="meets">` + CV.meets.map(([d,t],i)=>`<li><span class="mi sk" data-sk="doodle" data-d="m_${d}" aria-hidden="true"></span><span>${t}</span></li>`).join("") + `</ul></div>`;
+$("bgText").innerHTML = CV.about.map(p=>`<p>${p}</p>`).join("") + meetsHTML + `<div class="interests">${CV.interests.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
+const skill = ([s,l])=>`<div class="skill"><span>${esc(s)}</span><div class="boxes sk" data-sk="boxes" data-lvl="${l}"></div><em>${esc(CV.levelNames[l])}</em></div>`;
+$("skillList").innerHTML = CV.skills.slice(0,5).map(skill).join("");
+$("skillList2").innerHTML = CV.skills.slice(5).map(skill).join("");
+const entry = ([y,h,t])=>`<div class="entry"><time>${esc(y)}</time><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`;
+$("logList").innerHTML = CV.log.slice(0,3).map(entry).join("");
+$("logList2").innerHTML = CV.log.slice(3).map(entry).join("");
+const shelf = (title, note, items) => !items.length ? "" : `<div class="shelf"><h3>${title} <small>${note}</small></h3>${items.length
+  ? `<ul>${items.map(([t,u,n])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>${n?`<small>${esc(n)}</small>`:""}</li>`).join("")}</ul>`
+  : `<div class="empty">nothing pinned here yet</div>`}</div>`;
+const buildLinks = CV.links.builds === "live" ? CV.live.map(b=>[b.name, b.url, host(b.url)]) : CV.links.builds;
+$("shelves").innerHTML = shelf("Writing", "read", CV.links.content) + shelf("CV &amp; code", "download · browse", CV.links.cv) + shelf("Study", "learn", CV.links.study) + shelf("Products &amp; builds", "use", buildLinks);
+$("pinned").innerHTML = CV.now.map(([h,t])=>`<div class="sticky"><b>${esc(h)}</b>${esc(t)}</div>`).join("");
+$("xLink").innerHTML = (CV.email ? `<a class="bigx sk" data-sk="under" href="mailto:${esc(CV.email)}">${esc(CV.email)}</a><p style="margin:6px 0 26px;font-size:16px;color:var(--lead)">email is the best way to reach me</p>` : "")
+  + `<a class="bigx sk" data-sk="under" href="${esc(CV.x)}" target="_blank" rel="noopener">DM me on X ↗</a><p style="margin-top:6px;font-size:16px;color:var(--lead)">@${esc(CV.x.split("/").pop())}</p>`;
+$("xLead").textContent = "Or reach me directly:";
+// no form service yet: the note is handed to the visitor's email app, addressed to CV.email
+if(!CV.formEndpoint && !CV.email){ $("formWrap").remove(); document.querySelector(".contact-grid").style.gridTemplateColumns = "1fr"; }
+
+/* ---------- tiny hand-drawn line engine (no libraries) ---------- */
+let seed = 1;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const j = a => (rnd() - .5) * 2 * a;
+const NS = "http://www.w3.org/2000/svg";
+const C = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function line(x1,y1,x2,y2,r=1.4){
+  const len = Math.hypot(x2-x1,y2-y1), a = Math.min(r*2.2, len*.04+.6);
+  const bx = x1+(x2-x1)*.3+j(a*1.6), by = y1+(y2-y1)*.3+j(a*1.6), cx = x1+(x2-x1)*.7+j(a*1.6), cy = y1+(y2-y1)*.7+j(a*1.6);
+  return `M${x1+j(a)} ${y1+j(a)} C${bx} ${by} ${cx} ${cy} ${x2+j(a)} ${y2+j(a)}`;
+}
+function poly(pts,r=1){ let d=""; for(let i=0;i<pts.length-1;i++) d += " " + line(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],r); return d; }
+function curve(pts){
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+    d += ` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+}
+function ellipse(cx,cy,w,h,r=1){
+  const a0 = rnd()*Math.PI*2, n = 18, pts = [];
+  for(let i=0;i<=n+2;i++){ const a = a0 + i/n*Math.PI*2*1.04; const k = 1 + j(.05*r) + i*.004;
+    pts.push([cx+Math.cos(a)*w/2*k, cy+Math.sin(a)*h/2*k]); }
+  return curve(pts);
+}
+function rect(x,y,w,h,r){ const o=3; return [line(x-o,y,x+w+o,y+j(1),r),line(x+w,y-o,x+w+j(1),y+h+o,r),line(x+w+o,y+h,x-o,y+h+j(1),r),line(x,y+h+o,x+j(1),y-o,r)]; }
+function hachure(x,y,w,h,gap=6){
+  const out=[];
+  for(let c=gap; c<w+h; c+=gap){
+    let x1=x+c, y1=y, x2=x+c-h, y2=y+h;
+    if(x1>x+w){ y1 = y + (x1-(x+w)); x1 = x+w; }
+    if(x2<x){ y2 = y + h - (x-x2); x2 = x; }
+    if(y2>y1+1) out.push(line(x1,y1,x2,y2,.5));
+  }
+  return out;
+}
+function add(svg, d, o={}){
+  const p = document.createElementNS(NS,"path");
+  p.setAttribute("d", d); p.setAttribute("stroke", o.c || C("--graphite")); p.setAttribute("stroke-width", o.w || 1.8);
+  if(o.op) p.setAttribute("opacity", o.op);
+  svg.appendChild(p); return p;
+}
+function txt(svg, x, y, s, size=18, o={}){
+  const t = document.createElementNS(NS,"text"); t.setAttribute("x",x); t.setAttribute("y",y); t.setAttribute("font-size",size);
+  if(o.c) t.style.fill = o.c; if(o.anchor) t.setAttribute("text-anchor",o.anchor);
+  t.textContent = s; t.classList.add("tx"); svg.appendChild(t); return t;
+}
+function twice(svg, ds, o){ [].concat(ds).forEach(d=>add(svg,d,o)); }
+const shade = (svg,x,y,w,h,g=5,c) => hachure(x,y,w,h,g).forEach(d=>add(svg,d,{w:1,c:c||C("--lead"),op:.6}));
+
+/* browser-window frame used on live build cards */
+function browser(s,w,h,hostname){
+  add(s, line(4,26,w-4,26,.6),{w:1.4});
+  [0,1,2].forEach(i=>add(s, ellipse(16+i*12,15,7,7),{w:1.1}));
+  twice(s, rect(56,8,Math.min(w-80,220),13,.4),{w:1.1,c:C("--lead")});
+  txt(s,62,19,hostname||"",14,{c:C("--ink")});
+}
+const ART = {
+  // small "this → that" doodles for the where… lines (about 62×38)
+  m_bio(s,w,h){ // a heartbeat that turns into bars
+    add(s, poly([[2,h*.55],[12,h*.55],[16,h*.25],[21,h*.85],[25,h*.55],[32,h*.55]],.6),{w:2,c:C("--accent")});
+    [[38,.55],[46,.35],[54,.15]].forEach(([x,t])=>twice(s, rect(x,h*t,5,h*(.9-t),.4),{w:1.5}));
+  },
+  m_math(s,w,h){ // Σ, then a ball
+    txt(s, 4, h*.8, "Σ", 26, {c:C("--ink")});
+    add(s, line(22,h*.5,32,h*.5,.6),{w:1.5}); add(s, poly([[29,h*.38],[33,h*.5],[29,h*.62]],.4),{w:1.5});
+    add(s, ellipse(48,h*.5,24,24,.8),{w:2}); add(s, poly([[44,h*.42],[48,h*.36],[52,h*.42],[50,h*.55],[46,h*.55],[44,h*.42]],.3),{w:1.4});
+  },
+  m_phone(s,w,h){ // tilted phone with motion marks
+    twice(s, rect(18,3,18,h-6,.6),{w:1.8}); add(s, line(24,h-7,30,h-7,.3),{w:1.5});
+    add(s, curve([[8,h*.3],[4,h*.5],[8,h*.7]]),{w:1.6,c:C("--accent")}); add(s, curve([[46,h*.3],[50,h*.5],[46,h*.7]]),{w:1.6,c:C("--accent")});
+    add(s, curve([[54,h*.22],[60,h*.5],[54,h*.78]]),{w:1.3,c:C("--accent"),op:.6});
+  },
+  m_cv(s,w,h){ // a page of lines, then a tick
+    twice(s, rect(6,3,22,h-6,.5),{w:1.8});
+    [.28,.45,.62].forEach(t=>add(s, line(10,h*t,24,h*t,.3),{w:1.2,c:C("--lead")}));
+    add(s, line(34,h*.5,42,h*.5,.5),{w:1.5}); add(s, poly([[39,h*.38],[43,h*.5],[39,h*.62]],.4),{w:1.5});
+    add(s, poly([[48,h*.52],[53,h*.72],[61,h*.25]],.4),{w:2.2,c:C("--accent")});
+  },
+  m_idea(s,w,h){ // a scribbly cloud becomes a star
+    const pts=[]; for(let i=0;i<=26;i++){ const a=i*.62, r=4+i*.45; pts.push([14+Math.cos(a)*r*.9, h*.5+Math.sin(a)*r*.7]); }
+    add(s, curve(pts),{w:1.5,c:C("--lead")});
+    const st=[]; for(let i=0;i<=10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?6:14; st.push([46+Math.cos(a)*r, h*.52+Math.sin(a)*r]); }
+    add(s, poly(st,.5),{w:2,c:C("--accent")});
+  },
+  edge(s,w,h,y0=0){
+    const H=h-y0, Y=v=>y0+H*v;
+    add(s, line(w*.08,Y(.86),w*.92,Y(.86),.8),{w:1.5}); add(s, line(w*.1,Y(.9),w*.1,Y(.1),.8),{w:1.5});
+    const pts=[]; for(let i=0;i<=24;i++){ const x=i/24; pts.push([w*(.12+x*.78), Y(.84 - .66*Math.exp(-((x-.55)**2)/.035))]); }
+    add(s, curve(pts),{w:2.4,c:C("--accent")});
+    const pts2=[]; for(let i=0;i<=24;i++){ const x=i/24; pts2.push([w*(.12+x*.78), Y(.84 - .4*Math.exp(-((x-.35)**2)/.05))]); }
+    add(s, curve(pts2),{w:1.6,c:C("--ink")});
+    shade(s,w*.47,Y(.5),w*.16,H*.35,5,C("--accent"));
+    txt(s,w*.66,Y(.5),"edge →",18,{c:C("--accent")});
+  },
+  gem(s,w,h,y0=0){
+    const cx=w*.5, H=h-y0, t=y0+H*.18, m=y0+H*.4, b=y0+H*.9, wd=Math.min(w*.3,H*.6);
+    add(s, poly([[cx-wd*.6,t],[cx+wd*.6,t],[cx+wd,m],[cx,b],[cx-wd,m],[cx-wd*.6,t]]),{w:2});
+    add(s, line(cx-wd,m,cx+wd,m,.5),{w:1.6});
+    add(s, poly([[cx-wd*.6,t],[cx-wd*.3,m],[cx,b]],.4)+poly([[cx+wd*.6,t],[cx+wd*.3,m],[cx,b]],.4)+poly([[cx-wd*.3,m],[cx,t],[cx+wd*.3,m]],.4),{w:1.2,c:C("--lead")});
+    [[cx+wd*1.3,t],[cx-wd*1.35,m+10],[cx+wd*1.1,b-14]].forEach(([x,y])=>add(s, line(x-7,y,x+7,y,.2)+" "+line(x,y-7,x,y+7,.2),{w:1.4,c:C("--accent")}));
+  },
+  med(s,w,h,y0=0){
+    const H=h-y0, Y=v=>y0+H*v;
+    twice(s, rect(w*.2,Y(.32),w*.38,H*.5,1),{w:2});
+    add(s, poly([[w*.2,Y(.32)],[w*.28,Y(.16)],[w*.66,Y(.16)],[w*.58,Y(.32)]]),{w:1.8}); add(s, line(w*.66,Y(.16),w*.66,Y(.66)),{w:1.8}); add(s, line(w*.66,Y(.66),w*.58,Y(.82)),{w:1.8});
+    add(s, line(w*.39,Y(.44),w*.39,Y(.7),.6),{w:5,c:C("--accent")}); add(s, line(w*.31,Y(.57),w*.47,Y(.57),.6),{w:5,c:C("--accent")});
+    add(s, line(w*.8,Y(.2),w*.8,Y(.66),.4),{w:7}); add(s, line(w*.8,Y(.2),w*.8,Y(.66),.4),{w:4,c:"#fffdf5"}); add(s, ellipse(w*.8,Y(.72),15,15),{w:2});
+    add(s, line(w*.8,Y(.45),w*.8,Y(.7),.2),{w:3,c:C("--accent")});
+  },
+  clerk(s,w,h,y0=0){ // clipboard with case lines and a heartbeat
+    const H=h-y0, Y=v=>y0+H*v;
+    twice(s, rect(w*.3,Y(.14),w*.4,H*.76,1),{w:2});
+    twice(s, rect(w*.42,Y(.08),w*.16,H*.1,.5),{w:2});
+    [.34,.44,.54].forEach((v,i)=>add(s, line(w*.36,Y(v),w*(i===2?.52:.64),Y(v),.5),{w:1.5,c:C("--lead")}));
+    add(s, poly([[w*.35,Y(.72)],[w*.43,Y(.72)],[w*.47,Y(.6)],[w*.52,Y(.84)],[w*.56,Y(.72)],[w*.65,Y(.72)]],.5),{w:2.4,c:C("--accent")});
+  },
+  abeg(s,w,h,y0=0){ // a CV with one line flagged, then a finished application
+    const H=h-y0, Y=v=>y0+H*v;
+    twice(s, rect(w*.16,Y(.12),w*.3,H*.78,1),{w:2});
+    [.28,.4,.52,.64,.76].forEach(v=>add(s, line(w*.21,Y(v),w*(v===.52?.33:.41),Y(v),.5),{w:1.4,c:C("--lead")}));
+    add(s, poly([[w*.36,Y(.47)],[w*.44,Y(.52)],[w*.36,Y(.57)],[w*.36,Y(.47)]],.3),{w:1.8,c:C("--accent")});
+    add(s, line(w*.5,Y(.5),w*.6,Y(.5),.6),{w:1.6}); add(s, poly([[w*.57,Y(.42)],[w*.61,Y(.5)],[w*.57,Y(.58)]],.4),{w:1.6});
+    twice(s, rect(w*.64,Y(.2),w*.22,H*.62,.8),{w:1.8});
+    [.34,.44,.54].forEach(v=>add(s, line(w*.68,Y(v),w*.82,Y(v),.4),{w:1.2,c:C("--lead")}));
+    add(s, poly([[w*.69,Y(.68)],[w*.73,Y(.74)],[w*.81,Y(.62)]],.4),{w:2.4,c:C("--accent")});
+  },
+  book(s,w,h,y0=0){
+    const H=h-y0, Y=v=>y0+H*v;
+    add(s, curve([[w*.5,Y(.2)],[w*.32,Y(.12)],[w*.1,Y(.18)]]),{w:2}); add(s, curve([[w*.5,Y(.2)],[w*.68,Y(.12)],[w*.9,Y(.18)]]),{w:2});
+    add(s, line(w*.1,Y(.18),w*.1,Y(.82)),{w:2}); add(s, line(w*.9,Y(.18),w*.9,Y(.82)),{w:2}); add(s, line(w*.5,Y(.2),w*.5,Y(.88)),{w:2});
+    add(s, curve([[w*.1,Y(.82)],[w*.32,Y(.76)],[w*.5,Y(.88)]]),{w:2}); add(s, curve([[w*.9,Y(.82)],[w*.68,Y(.76)],[w*.5,Y(.88)]]),{w:2});
+    [.34,.46,.58].forEach(y=>add(s, line(w*.16,Y(y),w*(.3+rnd()*.14),Y(y-.01),.4),{w:1.1,c:C("--lead")}));
+    txt(s,w*.57,Y(.46),"? → !",20,{c:C("--accent")});
+  },
+  run(s,w,h){
+    add(s, curve([[w*.05,h*.9],[w*.3,h*.55],[w*.42,h*.42]]),{w:1.6}); add(s, curve([[w*.95,h*.9],[w*.7,h*.55],[w*.58,h*.42]]),{w:1.6});
+    [.55,.7,.84].forEach(y=>add(s, line(w*.5,h*y,w*.5,h*(y+.06),.3),{w:2.2}));
+    const g = document.createElementNS(NS,"g"); g.setAttribute("transform",`rotate(-18 ${w*.5} ${h*.3})`); s.appendChild(g);
+    twice(g, rect(w*.38,h*.1,w*.24,h*.38,.8),{w:2});
+    add(g, poly([[w*.45,h*.33],[w*.5,h*.2],[w*.55,h*.33],[w*.45,h*.33]]),{w:1.6,c:C("--accent")});
+    txt(s,w*.08,h*.22,"tilt",18,{c:C("--ink")});
+  },
+  chain(s,w,h){
+    [[.14,.36,.28,1],[.26,.26,.24,0],[.38,.38,.2,1],[.5,.2,.26,1],[.62,.16,.18,0],[.74,.1,.22,1]].forEach(([x,y,hh,up])=>{
+      add(s, line(w*(x+.03),h*(y-.05),w*(x+.03),h*(y+hh+.05),.3),{w:1.2});
+      twice(s, rect(w*x,h*y,w*.06,h*hh,.4),{w:1.4}); if(up) shade(s,w*x,h*y,w*.06,h*hh,3,C("--graphite"));
+    });
+    [.2,.38,.56].forEach((x,i)=>add(s, ellipse(w*(x+.08),h*.84,w*.16,h*.12),{w:1.8,c:i%2?C("--accent"):C("--graphite")}));
+  },
+  ai(s,w,h){
+    twice(s, rect(w*.16,h*.1,w*.68,h*.56,1),{w:2});
+    add(s, poly([[w*.08,h*.84],[w*.16,h*.66],[w*.84,h*.66],[w*.92,h*.84],[w*.08,h*.84]]),{w:1.8});
+    const N=[[.3,.23],[.3,.38],[.3,.53],[.5,.28],[.5,.48],[.7,.38]];
+    [[0,3],[1,3],[1,4],[2,4],[0,4],[3,5],[4,5],[2,3]].forEach(([a,b])=>add(s, line(w*N[a][0],h*N[a][1],w*N[b][0],h*N[b][1],.4),{w:1,c:C("--lead")}));
+    N.forEach(([x,y],i)=>add(s, ellipse(w*x,h*y,11,11),{w:1.8,c:i===5?C("--accent"):C("--graphite")}));
+  },
+  bell(s,w,h){ ART.edge(s,w,h); txt(s,0,10,"P(A|B) = P(B|A)·P(A) / P(B)",14); },
+  arm(s,w,h){
+    twice(s, rect(w*.1,h*.82,w*.34,h*.1,.6),{w:1.8});
+    const J=[[w*.27,h*.8],[w*.42,h*.38],[w*.72,h*.24]];
+    add(s, line(...J[0],...J[1],.6),{w:1.8}); add(s, line(...J[1],...J[2],.6),{w:1.8});
+    J.forEach(p=>add(s, ellipse(p[0],p[1],14,14),{w:2}));
+    add(s, poly([[J[2][0],J[2][1]],[w*.84,h*.16],[w*.9,h*.24]]),{w:1.8}); add(s, poly([[J[2][0],J[2][1]],[w*.84,h*.34],[w*.9,h*.28]]),{w:1.8});
+    txt(s,w*.6,h*.66,"θ₂",17,{c:C("--ink")}); add(s, ellipse(w*.9,h*.6,w*.12,w*.12),{w:1.6,c:C("--accent")});
+  },
+  dna(s,w,h){
+    const a=[],b=[]; for(let i=0;i<=16;i++){ const y=h*(.06+i/16*.86); a.push([w*.3+Math.sin(i*.75)*w*.14,y]); b.push([w*.3-Math.sin(i*.75)*w*.14,y]); }
+    add(s, curve(a),{w:2}); add(s, curve(b),{w:2,c:C("--accent")});
+    a.forEach((p,i)=>{ if(i%2) add(s, line(p[0],p[1],b[i][0],b[i][1],.3),{w:1.1,c:C("--lead")}); });
+    const cx=w*.74, cy=h*.36; add(s, ellipse(cx,cy,26,22),{w:2}); shade(s,cx-8,cy-6,16,12,4);
+    [[-1,-1],[1,-1.2],[-1.2,.3],[.4,-1.5]].forEach(([dx,dy])=>add(s, curve([[cx+dx*12,cy+dy*10],[cx+dx*26,cy+dy*22],[cx+dx*36+j(4),cy+dy*34]]),{w:1.4}));
+    add(s, curve([[cx+4,cy+11],[cx+8,h*.6],[cx-6,h*.78],[cx+4,h*.92]]),{w:1.8});
+  },
+  pitch(s,w,h){
+    const g="#3d7a4a";
+    twice(s, rect(w*.06,h*.08,w*.88,h*.84,.8),{w:1.6,c:g});
+    add(s, line(w*.5,h*.08,w*.5,h*.92,.5),{w:1.4,c:g}); add(s, ellipse(w*.5,h*.5,w*.2,w*.2),{w:1.4,c:g});
+    [[.3,.25],[.3,.5],[.3,.75],[.46,.35],[.46,.65]].forEach(([x,y])=>txt(s,w*x,h*y+6,"o",20,{anchor:"middle"}));
+    [[.62,.3],[.62,.7],[.7,.5]].forEach(([x,y])=>txt(s,w*x,h*y+6,"x",20,{anchor:"middle",c:C("--accent")}));
+    add(s, curve([[w*.46,h*.38],[w*.56,h*.22],[w*.7,h*.2],[w*.8,h*.36]]),{w:1.6,c:C("--ink")});
+  },
+  code(s,w,h){
+    txt(s,w*.02,h*.16,"while (curious) {",17); txt(s,w*.1,h*.32,"research();",17); txt(s,w*.1,h*.48,"build();",17);
+    txt(s,w*.1,h*.64,"question(everything);",17,{c:C("--accent")}); txt(s,w*.02,h*.8,"}",17);
+  }
+};
+
+function drawSketch(el){
+  let svg = el.querySelector(":scope > svg.ink");
+  if(!svg){ svg = document.createElementNS(NS,"svg"); svg.setAttribute("class","ink"); el.prepend(svg); }
+  svg.innerHTML = "";
+  const w = el.offsetWidth, h = el.offsetHeight, t = el.dataset.sk;
+  if(!w || !h) return;
+  seed = (el.dataset.seed = el.dataset.seed || Math.floor(Math.random()*1e6)) | 0;
+  if(t==="box") twice(svg, rect(2,2,w-4,h-4,1.2), {w:2});
+  if(t==="circle") add(svg, ellipse(w/2,h/2+2,w+26,h+14,1.2),{w:2.4,c:C("--accent")});
+  if(t==="under"){ add(svg, line(-2,h-2,w+4,h-4+j(2),1.2),{w:2.6,c:C("--ink")}); add(svg, line(4,h+3,w-6,h+1,1),{w:1.6,c:C("--ink"),op:.7}); }
+  if(t==="shot"){
+    twice(svg, rect(2,2,w-4,h-4,1.3),{w:2.2});
+    if(el.dataset.host !== undefined){ browser(svg,w,h,el.dataset.host); ART[el.dataset.art]?.(svg,w,h,30); }
+    else ART[el.dataset.art]?.(svg,w,h);
+  }
+  if(t==="doodle") ART[el.dataset.d]?.(svg,w,h);
+  if(t==="boxes"){
+    const lv = +el.dataset.lvl, sz = h-6, gap = 9;
+    for(let i=0;i<4;i++){ const x = 3+i*(sz+gap);
+      twice(svg, rect(x,3,sz,sz,.6),{w:1.5});
+      if(i<lv) add(svg, poly([[x+4,3+sz*.55],[x+sz*.42,3+sz-3],[x+sz+4,-4]],.6),{w:2.5,c:C("--accent")});
+    }
+  }
+  if(t==="path"){
+    const pts=[]; for(let y=8;y<h-8;y+=40) pts.push([22+Math.sin(y/55)*12+j(3), y]);
+    if(pts.length>1) add(svg, curve(pts),{w:2.2,c:C("--lead")});
+    el.parentNode.querySelectorAll(".entry").forEach((en,i,all)=>{ const y = en.offsetTop+12, x = 22+Math.sin(y/55)*12;
+      add(svg, ellipse(x, y, 18, 18, 1.4),{w:2,c:C("--accent")});
+      if(i===all.length-1) add(svg, ellipse(x, y, 30, 30, 1.4),{w:1.4,c:C("--accent"),op:.6});
+      add(svg, line(x+10,y,52,y+2,.8),{w:1.5,c:C("--lead")}); });
+  }
+  const drawn = el.classList.contains("drawn");
+  [...svg.querySelectorAll("path")].forEach((p,i)=>{
+    const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = drawn ? 0 : L;
+    p.style.transition = `stroke-dashoffset ${Math.min(1,.25+L/600)}s ${Math.min(i*.025,1.2)}s ease-out`;
+  });
+  svg.querySelectorAll(".tx").forEach(x=>{ x.style.transition="opacity .6s .8s"; x.style.opacity = drawn ? 1 : 0; });
+}
+function inkIn(el){ el.classList.add("drawn"); el.querySelectorAll(":scope > svg.ink path").forEach(p=>p.style.strokeDashoffset=0); el.querySelectorAll(":scope > svg.ink .tx").forEach(x=>x.style.opacity=1); }
+
+/* ---------- flipbook: a researcher who kicks a ball ---------- */
+const flipsvg = $("flipsvg"); let fFrame = 0, fTimer = null;
+function drawFlip(){
+  flipsvg.innerHTML = ""; seed = 1000 + fFrame*7;
+  const f = fFrame % 14, cx = 82, gy = 160;
+  add(flipsvg, line(14,gy+6,186,gy+6,1),{w:2});
+  const kick = f<5 ? f/5 : f<7 ? 1 : Math.max(0,1-(f-7)/4);
+  add(flipsvg, ellipse(cx,gy-102,24,24,1.2),{w:2.2});
+  add(flipsvg, line(cx-11,gy-110,cx+9,gy-108,.4),{w:2.2});
+  add(flipsvg, ellipse(cx-4,gy-102,7,7,.6)+ellipse(cx+5,gy-102,7,7,.6),{w:1.3});
+  add(flipsvg, line(cx,gy-89,cx+2,gy-46,1),{w:2.2});
+  add(flipsvg, line(cx+1,gy-46,cx-10,gy+4,1),{w:2.2});
+  const lx = cx+1 + Math.sin(-.5+kick*1.9)*40, ly = gy-46 + Math.cos(-.5+kick*1.9)*46;
+  add(flipsvg, line(cx+1,gy-46,lx,ly,1),{w:2.2});
+  add(flipsvg, line(cx+1,gy-78,cx-24,gy-60-kick*12,1),{w:2.2}); add(flipsvg, line(cx+1,gy-78,cx+24,gy-62-kick*8,1),{w:2.2});
+  const bt = Math.max(0,f-5)/8, bx = f<=5 ? cx+38 : cx+38 + bt*90, by = f<=5 ? gy-2 : gy-2 - Math.sin(bt*Math.PI)*90;
+  add(flipsvg, ellipse(bx,by,15,15,1),{w:2,c:C("--accent")});
+  if(f>=11) txt(flipsvg,150,40,"p = 0.73",15,{c:C("--ink")});
+}
+function playFlip(n=28){ clearInterval(fTimer); let k=0; fTimer = setInterval(()=>{ fFrame++; drawFlip(); if(++k>=n) clearInterval(fTimer); }, 90); }
+$("flipcard").addEventListener("pointerenter", ()=>playFlip(28));
+$("flipcard").addEventListener("click", ()=>playFlip(28));
+drawFlip();
+
+/* ---------- the notebook: pages, turning, tabs ---------- */
+const pages = [...document.querySelectorAll(".page")];
+const ids = pages.map(p=>p.dataset.id);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur = -1, busy = false, pushNext = false;
+// clean URLs: pmonio.com/abeghr etc. The About me page lives at "/".
+const pathFor = i => ids[i]==="cover" ? "/" : "/"+ids[i];
+const oldIds = {hello:"about", contents:"about", builds:"the-house-edge", experiments:"practice"};   // links from before the rework
+const pageFromURL = () => {
+  let h = location.hash.slice(1), seg = location.pathname.replace(/^\/+|\/+$/g,"");
+  h = oldIds[h] || h; seg = oldIds[seg] || seg;
+  if(h && ids.includes(h)) return ids.indexOf(h);   // old #links still work
+  return seg && ids.includes(seg) ? ids.indexOf(seg) : -1;
+};
+// page numbers run 1, 2, 3… through the whole notebook
+pages.forEach((p,i)=>{ if(i===0) return; let n = p.querySelector(".pno"); if(!n){ n = document.createElement("div"); n.className = "pno"; p.appendChild(n); } n.textContent = i; });
+
+// contents + tabs
+// one tab per chapter, on the chapter's first page
+const chapterName = {about:"About me", builds:"Current builds", notes:"Field notes"};
+$("tabs").innerHTML = pages.map(p=> p.dataset.tab ? `<button data-go="${p.dataset.id}" data-ch="${p.dataset.chapter}" style="--c:${p.dataset.tab}">${esc(chapterName[p.dataset.chapter] || p.dataset.title)}</button>` : "").join("");
+$("menu").innerHTML = `<div class="mk">go to a section</div>` + pages.map(p=> p.dataset.tab ? `<button role="menuitem" data-go="${p.dataset.id}" data-ch="${p.dataset.chapter}" style="--c:${p.dataset.tab}"><i></i>${esc(chapterName[p.dataset.chapter] || p.dataset.title)}</button>` : "").join("");
+const small = matchMedia("(max-width:1080px)");
+const menuOpen = open => { $("menu").hidden = !open; $("where").setAttribute("aria-expanded", open); };
+document.addEventListener("click", e=>{ if(!$("menu").hidden && !e.target.closest("#menu,#where")) menuOpen(false); });
+document.addEventListener("click", e=>{ const b = e.target.closest("[data-go]"); if(b){ e.preventDefault(); menuOpen(false); goTo(ids.indexOf(b.dataset.go)); } });
+
+function prepare(p){
+  p.querySelectorAll(".sk").forEach(drawSketch);
+}
+function settle(p, i){
+  p.classList.add("seen");
+  p.querySelectorAll(".sk:not(.mi)").forEach((s,k)=>setTimeout(()=>inkIn(s), 250 + k*90));
+  if(p.querySelector(".meets")){ // write out the where… lines one by one, each with its doodle
+    const base = reduced ? 0 : 500;
+    p.querySelectorAll(".meets li").forEach((li,k)=>setTimeout(()=>{ li.classList.add("in"); inkIn(li.querySelector(".mi")); }, base + k*(reduced?0:600)));
+  }
+  if(p.dataset.id==="hello" && !p.classList.contains("written")){
+    p.classList.add("writing");
+    setTimeout(()=>{ p.classList.remove("writing"); p.classList.add("written"); }, 2700);
+  }
+  if(p.dataset.id==="notes") setTimeout(()=>playFlip(14), 500);
+}
+function after(){
+  const p = pages[cur];
+  pages.forEach((q,k)=>{ if(k!==cur) q.setAttribute("inert",""); else q.removeAttribute("inert"); });
+  $("where").innerHTML = cur===0 ? `PMONIO<span class="caret" aria-hidden="true">▾</span>` : `${esc(p.dataset.title)}<span class="caret" aria-hidden="true">▾</span><small>p. ${cur} of ${pages.length-1}</small>`;
+  document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("on", b.dataset.ch===p.dataset.chapter));
+  $("prevBtn").disabled = cur===0; $("nextBtn").disabled = cur===pages.length-1;
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.ch===p.dataset.chapter));
+  const url = pathFor(cur);
+  if(location.pathname !== url || location.hash){ (pushNext ? history.pushState : history.replaceState).call(history, {page:cur}, "", url); }
+  pushNext = true;
+  $("canon").href = "https://pmonio.com" + url;
+  document.title = cur<=1 ? "Heritage Ajiboye (PMONIO) · AI product developer and content strategist" : `${p.dataset.title} · PMONIO`;
+  settle(p, cur); redrawDoodles();
+}
+function goTo(n, animate=true){
+  n = Math.max(0, Math.min(pages.length-1, n));
+  if(n===cur || busy || n<0) return;
+  const a = pages[cur], b = pages[n];
+  if(cur<0 || !animate || reduced){
+    if(a) a.classList.remove("show");
+    b.classList.add("show"); b.scrollTop = 0; prepare(b); cur = n; after(); return;
+  }
+  busy = true; b.scrollTop = 0;
+  b.classList.add("show"); prepare(b);
+  const fwd = n > cur, mover = fwd ? a : b;
+  mover.classList.add("top", fwd ? "flip-out" : "flip-in");
+  (fwd ? b : a).classList.add("under");
+  let finished = false;
+  const done = () => { if(finished) return; finished = true;
+    a.classList.remove("show","top","under","flip-out","flip-in"); b.classList.remove("top","under","flip-in","flip-out");
+    busy = false; cur = n; after(); };
+  mover.addEventListener("animationend", done, {once:true});
+  setTimeout(done, 1000);
+}
+const next = () => goTo(cur+1), prev = () => goTo(cur-1);
+$("nextBtn").onclick = next; $("prevBtn").onclick = prev;
+$("where").onclick = () => small.matches ? menuOpen($("menu").hidden) : goTo(1);
+$("cover").onclick = () => { if(cur===0) next(); };
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape" && !$("menu").hidden){ menuOpen(false); $("where").focus(); return; }
+  if(e.target.closest("input,textarea")) return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); next(); }
+  if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); prev(); }
+  if(e.key==="Home") goTo(0); if(e.key==="End") goTo(pages.length-1);
+});
+// swipe (touch)
+// a touch swipe on a scrollable page fires pointercancel; fall back to touch events
+let tx=0, ty=0;
+$("book").addEventListener("touchstart", e=>{ if(pen) return; tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+$("book").addEventListener("touchend", e=>{ if(pen) return; const t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.6) (dx<0?next:prev)(); }, {passive:true});
+addEventListener("popstate", ()=>{ const i = pageFromURL(); pushNext = false; goTo(i>=0 ? i : 0); if(i===cur || busy) pushNext = true; });
+addEventListener("hashchange", ()=>{ const i = pageFromURL(); if(i>=0){ pushNext = false; goTo(i); } });
+let rt; addEventListener("resize", ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ if(cur>=0) prepare(pages[cur]); sizeDoodle(); }, 200); });
+
+/* ---------- doodle on the page (kept per page) ---------- */
+const cv = $("doodle"), ctx = cv.getContext("2d"), book = $("book");
+const strokes = {}; let curStroke = null, pen = false;
+function sizeDoodle(){ const r = devicePixelRatio||1; cv.width = book.offsetWidth*r; cv.height = book.offsetHeight*r; ctx.setTransform(r,0,0,r,0,0); redrawDoodles(); }
+function redrawDoodles(){
+  ctx.clearRect(0,0,cv.width,cv.height); ctx.lineCap = ctx.lineJoin = "round";
+  for(const s of (strokes[cur]||[])){ ctx.strokeStyle="rgba(43,43,46,.82)"; ctx.lineWidth=2.2; ctx.beginPath(); s.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); }
+}
+const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+cv.addEventListener("pointerdown", e=>{ if(!pen) return; curStroke=[pos(e)]; (strokes[cur] ||= []).push(curStroke); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e=>{ if(!curStroke) return; const p=pos(e); p[0]+=j(.4); p[1]+=j(.4); curStroke.push(p); redrawDoodles(); });
+addEventListener("pointerup", ()=>curStroke=null);
+sizeDoodle();
+
+/* ---------- contact form: posts to CV.formEndpoint, or opens an email to CV.email ---------- */
+const formOpened = Date.now();
+$("form")?.addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, note = $("formnote");
+  if(!f.name.value.trim() || !/\S+@\S+\.\S+/.test(f.email.value) || !f.message.value.trim()){ note.textContent = "Fill in all three lines first ✎"; return; }
+  const fly = () => { const p = $("plane"); p.classList.remove("go"); void p.offsetWidth; p.classList.add("go"); };
+  if(!CV.formEndpoint){
+    const body = `${f.message.value.trim()}\n\nFrom ${f.name.value.trim()} (${f.email.value.trim()})`;
+    location.href = `mailto:${CV.email}?subject=${encodeURIComponent("A note from " + f.name.value.trim())}&body=${encodeURIComponent(body)}`;
+    fly(); note.textContent = "Your email app should open with the note ready. Just press send ✈"; return;
+  }
+  note.textContent = "folding…";
+  try{
+    const r = await fetch(CV.formEndpoint, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+      body: JSON.stringify({name:f.name.value, email:f.email.value, message:f.message.value, website:f.website.value, t:formOpened})});
+    if(!r.ok) throw 0;
+    fly(); f.reset(); note.textContent = "Sent! Your note is on its way.";
+  }catch{ note.textContent = `That didn't send. Please try again, or email ${CV.email}.`; }
+});
+
+/* ---------- portrait: a pencil redraws each picture in turn ---------- */
+(function(){
+  const ph = $("ph"); if(!ph || reduced || !ph.animate) return;
+  const q = c => ph.querySelector(c), pencil = q(".phpencil");
+  const L = { a:{full:q(".full.a"), line:q(".line.a")}, b:{full:q(".full.b"), line:q(".line.b")} };
+  const ROWS = 9, DRAW = 1300, SHADE = 450, HOLD = 1900;
+  let showing = "a", z = 1;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function draw(to){
+    const from = showing, n = L[to], w = ph.clientWidth, h = ph.clientHeight;
+    n.line.style.zIndex = ++z; n.full.style.zIndex = ++z;
+    n.full.style.opacity = 0; n.line.style.opacity = 1;
+    // line art appears row by row, as if a pencil is scribbling it in
+    n.line.animate([{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)"}], {duration:DRAW, easing:`steps(${ROWS}, end)`, fill:"forwards"});
+    const path = []; for(let k=0;k<ROWS;k++){ const y = h*(k+.5)/ROWS; path.push({transform:`translate(${k%2?w:0}px,${y}px)`},{transform:`translate(${k%2?0:w}px,${y}px)`}); }
+    pencil.style.opacity = 1;
+    await pencil.animate(path, {duration:DRAW, easing:"linear"}).finished;
+    pencil.style.opacity = 0;
+    // then the shading comes in on top
+    await n.full.animate([{opacity:0},{opacity:1}], {duration:SHADE, easing:"ease-out", fill:"forwards"}).finished;
+    n.full.style.opacity = 1; n.line.style.opacity = 0;
+    L[from].full.getAnimations().forEach(x=>x.cancel()); L[from].full.style.opacity = 0;
+    n.line.getAnimations().forEach(x=>x.cancel());
+    showing = to;
+  }
+  async function loop(){
+    await wait(1500);
+    for(;;){
+      if(!document.hidden && ph.offsetParent){ await draw(showing === "a" ? "b" : "a"); }
+      await wait(HOLD);
+    }
+  }
+  loop();
+})();
+
+/* ---------- open the notebook ---------- */
+// open straight onto the page in the URL, or the Hello page; redraw sketches once the fonts load
+// at pmonio.com the leather cover shows first and opens by itself after a moment
+const start = pageFromURL();
+goTo(start >= 0 ? start : 0, false);
+if(start < 0) setTimeout(()=>{ if(cur===0) next(); }, reduced ? 1200 : 2200);
+if(document.fonts) document.fonts.ready.then(()=>{ if(cur>=0) prepare(pages[cur]); redrawDoodles(); });
+</script>
+</body>
+</html>
